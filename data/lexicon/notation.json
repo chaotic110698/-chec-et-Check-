@@ -1,0 +1,278 @@
+[
+ {
+  "id": "algebraic",
+  "see": [
+   "fen",
+   "pgn",
+   "annotation"
+  ],
+  "fr": {
+   "term": "Notation algébrique",
+   "def": "La façon d'écrire les coups : une lettre pour la pièce (K roi, Q dame, R tour, B fou, N cavalier ; rien pour un pion) suivie de la case d'arrivée. Une prise s'écrit avec « x », l'échec avec « + », le mat avec « # », le roque avec O-O et O-O-O. Ce site utilise les lettres anglaises, standard international (les livres français écrivent R, D, T, F, C).",
+   "alt": [
+    "notation"
+   ],
+   "example": "Nf3 : le cavalier va en f3. exd5 : le pion de la colonne e prend en d5."
+  },
+  "en": {
+   "term": "Algebraic notation",
+   "def": "The way moves are written: a letter for the piece (K king, Q queen, R rook, B bishop, N knight; nothing for a pawn) followed by the destination square. A capture uses \"x\", check \"+\", mate \"#\", castling O-O and O-O-O.",
+   "alt": [
+    "notation",
+    "SAN"
+   ],
+   "example": "Nf3: the knight goes to f3. exd5: the e-pawn captures on d5."
+  }
+ },
+ {
+  "id": "fen",
+  "see": [
+   "pgn",
+   "algebraic"
+  ],
+  "moves": [
+   "e4"
+  ],
+  "fr": {
+   "term": "FEN",
+   "def": "Une ligne de texte qui décrit une position complète : les pièces rangée par rangée (de la 8 à la 1), à qui le tour, les roques possibles, la case de prise en passant et les compteurs de coups.",
+   "example": "Après 1.e4 : rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"
+  },
+  "en": {
+   "term": "FEN",
+   "def": "A line of text describing a complete position: pieces rank by rank (from 8 to 1), side to move, castling rights, the en passant square and the move counters.",
+   "example": "After 1.e4: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"
+  }
+ },
+ {
+  "id": "pgn",
+  "see": [
+   "fen",
+   "algebraic"
+  ],
+  "fr": {
+   "term": "PGN",
+   "def": "Le format de fichier standard pour enregistrer une partie entière : quelques informations (joueurs, date, résultat) puis la liste des coups en notation algébrique."
+  },
+  "en": {
+   "term": "PGN",
+   "def": "The standard file format for recording a whole game: a few tags (players, date, result) then the list of moves in algebraic notation."
+  }
+ },
+ {
+  "id": "annotation",
+  "see": [
+   "algebraic",
+   "blunder"
+  ],
+  "fr": {
+   "term": "Symboles d'annotation",
+   "def": "Petits signes ajoutés après un coup : ! bon coup, !! excellent coup, ? erreur, ?? gaffe, !? coup intéressant, ?! coup douteux.",
+   "alt": [
+    "annotations"
+   ]
+  },
+  "en": {
+   "term": "Annotation symbols",
+   "def": "Small signs added after a move: ! good move, !! excellent move, ? mistake, ?? blunder, !? interesting move, ?! dubious move.",
+   "alt": [
+    "annotations"
+   ]
+  }
+ },
+ {
+  "id": "startpos",
+  "see": [
+   "fen"
+  ],
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "fr": {
+   "term": "Position initiale",
+   "def": "La disposition de départ : les blancs en bas, la dame sur sa couleur (dame blanche sur case blanche, dame noire sur case noire), les pions sur la deuxième rangée.",
+   "alt": [
+    "position de départ"
+   ]
+  },
+  "en": {
+   "term": "Starting position",
+   "def": "The initial layout: White at the bottom, each queen on its own colour (white queen on a light square, black queen on a dark one), pawns on the second rank.",
+   "alt": [
+    "initial position"
+   ]
+  }
+ },
+ {
+  "id": "centipawn",
+  "see": [
+   "evaluation",
+   "accuracy"
+  ],
+  "fr": {
+   "term": "Centipion",
+   "def": "L'unité d'évaluation des moteurs : un centième de pion. +100 centipions (noté +1,00) vaut à peu près un pion d'avantage ; 0,00 signifie position égale.",
+   "alt": [
+    "centipions"
+   ]
+  },
+  "en": {
+   "term": "Centipawn",
+   "def": "The engines' evaluation unit: one hundredth of a pawn. +100 centipawns (written +1.00) is worth about one pawn of advantage; 0.00 means an equal position.",
+   "alt": [
+    "centipawns"
+   ]
+  }
+ },
+ {
+  "id": "evaluation",
+  "see": [
+   "centipawn",
+   "engine"
+  ],
+  "fr": {
+   "term": "Évaluation",
+   "def": "Une estimation de qui est mieux dans une position et de combien, par un joueur ou par un moteur (en centipions)."
+  },
+  "en": {
+   "term": "Evaluation",
+   "def": "An estimate of who is better in a position and by how much, by a player or an engine (in centipawns).",
+   "alt": [
+    "eval"
+   ]
+  }
+ },
+ {
+  "id": "accuracy",
+  "see": [
+   "centipawn",
+   "blunder"
+  ],
+  "fr": {
+   "term": "Précision",
+   "def": "Un pourcentage qui mesure à quel point tes coups sont proches de ceux du moteur pendant une partie. 100 % : aucun coup n'a fait perdre de l'avantage."
+  },
+  "en": {
+   "term": "Accuracy",
+   "def": "A percentage measuring how close your moves are to the engine's choices over a game. 100% means no move lost any advantage."
+  }
+ },
+ {
+  "id": "engine",
+  "see": [
+   "evaluation",
+   "stockfish"
+  ],
+  "fr": {
+   "term": "Moteur",
+   "def": "Un programme qui joue et analyse les échecs, bien plus fort que n'importe quel humain.",
+   "alt": [
+    "moteur d'échecs"
+   ]
+  },
+  "en": {
+   "term": "Engine",
+   "def": "A program that plays and analyses chess, much stronger than any human.",
+   "alt": [
+    "chess engine"
+   ]
+  }
+ },
+ {
+  "id": "stockfish",
+  "see": [
+   "engine"
+  ],
+  "fr": {
+   "term": "Stockfish",
+   "def": "Un moteur d'échecs libre et gratuit, l'un des plus forts au monde. Ce site en embarque une version pour jouer contre toi et analyser tes parties."
+  },
+  "en": {
+   "term": "Stockfish",
+   "def": "A free, open chess engine, one of the strongest in the world. This site embeds a version to play against you and analyse your games."
+  }
+ },
+ {
+  "id": "variation",
+  "see": [
+   "main-line"
+  ],
+  "fr": {
+   "term": "Variante",
+   "def": "Une suite de coups possible qu'on envisage ou qu'on analyse, différente de ce qui s'est joué.",
+   "alt": [
+    "variantes"
+   ]
+  },
+  "en": {
+   "term": "Variation",
+   "def": "A possible sequence of moves that is considered or analysed, different from what was played.",
+   "alt": [
+    "line"
+   ]
+  }
+ },
+ {
+  "id": "main-line",
+  "see": [
+   "variation",
+   "theory"
+  ],
+  "fr": {
+   "term": "Ligne principale",
+   "def": "La suite de coups la plus souvent jouée et étudiée dans une ouverture."
+  },
+  "en": {
+   "term": "Main line",
+   "def": "The most often played and studied sequence of moves in an opening."
+  }
+ },
+ {
+  "id": "blunder",
+  "see": [
+   "annotation",
+   "accuracy"
+  ],
+  "fr": {
+   "term": "Gaffe",
+   "def": "Une grosse erreur qui fait perdre du matériel ou la partie d'un coup.",
+   "alt": [
+    "erreur grave"
+   ]
+  },
+  "en": {
+   "term": "Blunder",
+   "def": "A serious mistake that loses material or the game outright.",
+   "alt": [
+    "mistake"
+   ]
+  }
+ },
+ {
+  "id": "inaccuracy",
+  "see": [
+   "blunder",
+   "accuracy"
+  ],
+  "fr": {
+   "term": "Imprécision",
+   "def": "Un coup un peu moins bon que le meilleur, qui laisse filer un petit avantage sans être une vraie faute."
+  },
+  "en": {
+   "term": "Inaccuracy",
+   "def": "A move a little worse than the best one, letting a small advantage slip without being a real mistake."
+  }
+ },
+ {
+  "id": "eco",
+  "see": [
+   "opening"
+  ],
+  "fr": {
+   "term": "Code ECO",
+   "def": "Un classement des ouvertures par une lettre et deux chiffres (de A00 à E99). Par exemple C50 est l'Italienne."
+  },
+  "en": {
+   "term": "ECO code",
+   "def": "A classification of openings by a letter and two digits (A00 to E99). For example C50 is the Italian Game."
+  }
+ }
+]

@@ -1,0 +1,282 @@
+{
+ "id": "quiz",
+ "level": 1,
+ "title": {
+  "fr": "Quiz du niveau 1",
+  "en": "Level 1 quiz"
+ },
+ "intro": {
+  "fr": "12 questions sur les bases. Il faut au moins 9 bonnes réponses. Pas d'indice, une seule tentative par question.",
+  "en": "12 questions on the basics. You need at least 9 correct answers. No hints, one attempt per question."
+ },
+ "pass": 0.7,
+ "exercises": [
+  {
+   "id": "q-tap",
+   "type": "tap",
+   "tag": "board",
+   "prompt": {
+    "fr": "Touche la case **d5**.",
+    "en": "Tap the square **d5**."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "d5 : colonne d, rangée 5.",
+    "en": "d5: file d, rank 5."
+   },
+   "fen": "8/8/8/8/8/8/8/8",
+   "targets": [
+    "d5"
+   ]
+  },
+  {
+   "id": "q-queen-value",
+   "type": "mc",
+   "tag": "values",
+   "prompt": {
+    "fr": "Combien vaut la dame ?",
+    "en": "How much is the queen worth?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "La dame vaut 9 points.",
+    "en": "The queen is worth 9 points."
+   },
+   "options": [
+    "5",
+    "9",
+    "3",
+    "10"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q-bishop-3",
+   "type": "mc",
+   "tag": "values",
+   "prompt": {
+    "fr": "Quelle pièce vaut 3 points, comme un cavalier ?",
+    "en": "Which piece is worth 3 points, like a knight?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Le fou vaut 3 points, comme le cavalier.",
+    "en": "The bishop is worth 3 points, like the knight."
+   },
+   "options": [
+    {
+     "fr": "La tour",
+     "en": "The rook"
+    },
+    {
+     "fr": "Le fou",
+     "en": "The bishop"
+    },
+    {
+     "fr": "La dame",
+     "en": "The queen"
+    },
+    {
+     "fr": "Le pion",
+     "en": "The pawn"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q-reach-bishop",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque toutes les cases où le fou peut aller.",
+    "en": "Mark every square the bishop can go to."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Depuis c1, le fou a deux diagonales : b2-a3 et d2-e3-f4-g5-h6.",
+    "en": "From c1 the bishop has two diagonals: b2-a3 and d2-e3-f4-g5-h6."
+   },
+   "fen": "6k1/8/8/8/8/8/8/2B3K1 w - - 0 1",
+   "square": "c1"
+  },
+  {
+   "id": "q-mate-back",
+   "type": "find",
+   "tag": "mate",
+   "prompt": {
+    "fr": "Trouve le mat en 1 coup.",
+    "en": "Find mate in one."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Ra8# : mat du couloir, les pions f7-g7-h7 emprisonnent le roi.",
+    "en": "Ra8#: back-rank mate, the f7-g7-h7 pawns imprison the king."
+   },
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "q-ep",
+   "type": "find",
+   "tag": "enpassant",
+   "prompt": {
+    "fr": "Les noirs viennent de jouer c7-c5. Joue le bon coup en passant.",
+    "en": "Black has just played c7-c5. Play the en passant capture."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "dxc6 : prise en passant, le pion c5 est retiré.",
+    "en": "dxc6: en passant capture, the c5 pawn is removed."
+   },
+   "fen": "4k3/8/8/2pP4/8/8/8/4K3 w - c6 0 1",
+   "solutions": [
+    "dxc6"
+   ]
+  },
+  {
+   "id": "q-castle-long",
+   "type": "find",
+   "tag": "castling",
+   "prompt": {
+    "fr": "Roque du côté de la dame (grand roque).",
+    "en": "Castle queenside (long)."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "O-O-O : le roi va en c1 et la tour en d1. Le petit roque est bloqué par le cavalier g1.",
+    "en": "O-O-O: the king goes to c1 and the rook to d1. Short castling is blocked by the g1 knight."
+   },
+   "fen": "4k3/8/8/8/8/8/PPPPPPPP/R3K1NR w KQ - 0 1",
+   "solutions": [
+    "O-O-O"
+   ]
+  },
+  {
+   "id": "q-stalemate-mate",
+   "type": "mc",
+   "tag": "stalemate",
+   "prompt": {
+    "fr": "Les noirs sont au trait. Quel est le résultat ?",
+    "en": "Black to move. What is the result?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Pat : le roi n'est pas en échec, mais il n'a aucune case : la partie est nulle.",
+    "en": "Stalemate: the king is not in check but has no square: the game is a draw."
+   },
+   "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+   "expect": {
+    "status": "stalemate"
+   },
+   "options": [
+    {
+     "fr": "Les blancs gagnent par mat",
+     "en": "White wins by checkmate"
+    },
+    {
+     "fr": "Pat, partie nulle",
+     "en": "Stalemate, a draw"
+    },
+    {
+     "fr": "Les noirs jouent un coup",
+     "en": "Black plays a move"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q-fork",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Trouve la fourchette de cavalier qui gagne la dame.",
+    "en": "Find the knight fork that wins the queen."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Ne7+ attaque le roi g8 et la dame c8 en même temps.",
+    "en": "Ne7+ attacks the g8 king and the c8 queen at once."
+   },
+   "fen": "2q3k1/8/8/3N4/8/8/8/6K1 w - - 0 1",
+   "solutions": [
+    "Ne7+"
+   ]
+  },
+  {
+   "id": "q-promo",
+   "type": "find",
+   "tag": "promotion",
+   "prompt": {
+    "fr": "Promeus le pion en dame.",
+    "en": "Promote the pawn to a queen."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "g8=Q : une nouvelle dame !",
+    "en": "g8=Q: a new queen!"
+   },
+   "fen": "8/6P1/8/8/8/8/k7/4K3 w - - 0 1",
+   "solutions": [
+    "g8=Q"
+   ]
+  },
+  {
+   "id": "q-ooo",
+   "type": "mc",
+   "tag": "notation",
+   "prompt": {
+    "fr": "Que signifie **O-O-O** ?",
+    "en": "What does **O-O-O** mean?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "O-O-O désigne le grand roque, du côté de la dame.",
+    "en": "O-O-O is long castling, on the queen's side."
+   },
+   "options": [
+    {
+     "fr": "Le petit roque",
+     "en": "Short castling"
+    },
+    {
+     "fr": "Le grand roque",
+     "en": "Long castling"
+    },
+    {
+     "fr": "Un échec et mat",
+     "en": "A checkmate"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "q-first",
+   "type": "mc",
+   "tag": "general",
+   "prompt": {
+    "fr": "Qui joue le premier coup d'une partie ?",
+    "en": "Who plays the first move of a game?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Les blancs commencent toujours.",
+    "en": "White always starts."
+   },
+   "options": [
+    {
+     "fr": "Les blancs",
+     "en": "White"
+    },
+    {
+     "fr": "Les noirs",
+     "en": "Black"
+    },
+    {
+     "fr": "Au hasard",
+     "en": "Random"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

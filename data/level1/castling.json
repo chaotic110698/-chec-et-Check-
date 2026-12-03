@@ -1,0 +1,180 @@
+{
+ "id": "castling",
+ "level": 1,
+ "title": {
+  "fr": "Le roque",
+  "en": "Castling"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le **roque** est le seul coup où l'on déplace **deux pièces** à la fois : le roi avance de **deux cases** vers une tour, et la tour saute de l'autre côté du roi. Il met ton roi à l'abri et sort ta tour du coin.",
+    "en": "**Castling** is the only move where you move **two pieces** at once: the king moves **two squares** towards a rook, and the rook jumps to the other side of the king. It tucks your king away and brings your rook out of the corner."
+   },
+   "board": {
+    "fen": "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+    "caption": {
+     "fr": "Essaie : touche le roi, puis g1 (petit roque) ou c1 (grand roque).",
+     "en": "Try it: tap the king, then g1 (short castling) or c1 (long castling)."
+    },
+    "sandbox": "e1"
+   }
+  },
+  {
+   "text": {
+    "fr": "Pour roquer, il faut : que **ni le roi ni la tour** n'aient déjà bougé ; **aucune pièce** entre eux ; que le roi **ne soit pas en échec**, ne traverse **pas de case attaquée** et n'arrive pas sur une case attaquée.",
+    "en": "To castle you need: **neither the king nor the rook** has moved; **no piece** between them; the king is **not in check**, does **not pass through an attacked square** and does not land on one."
+   },
+   "board": {
+    "fen": "4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1",
+    "caption": {
+     "fr": "La tour noire attaque f1 : le petit roque est impossible, mais le grand roque reste permis.",
+     "en": "The black rook attacks f1: short castling is impossible, but long castling is still allowed."
+    },
+    "circles": [
+     [
+      "f1",
+      "red"
+     ]
+    ],
+    "sandbox": "e1"
+   }
+  },
+  {
+   "text": {
+    "fr": "En notation, le petit roque (côté roi) s'écrit **O-O** et le grand roque (côté dame) **O-O-O**.",
+    "en": "In notation, short castling (king's side) is written **O-O** and long castling (queen's side) **O-O-O**."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "castle-short",
+   "type": "find",
+   "tag": "castling",
+   "prompt": {
+    "fr": "Fais le **petit roque** (côté du roi).",
+    "en": "Castle **kingside** (short)."
+   },
+   "hint": {
+    "fr": "Déplace le roi de deux cases vers la tour h1.",
+    "en": "Move the king two squares towards the h1 rook."
+   },
+   "explain": {
+    "fr": "Le roi va en g1 et la tour en f1 : O-O.",
+    "en": "The king goes to g1 and the rook to f1: O-O."
+   },
+   "fen": "4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1",
+   "solutions": [
+    "O-O"
+   ]
+  },
+  {
+   "id": "castle-long-black",
+   "type": "find",
+   "tag": "castling",
+   "prompt": {
+    "fr": "Tu joues les noirs. Fais le **grand roque** (côté de la dame).",
+    "en": "You play Black. Castle **queenside** (long)."
+   },
+   "hint": {
+    "fr": "Le roi noir va en c8, la tour a8 saute en d8.",
+    "en": "The black king goes to c8, the a8 rook jumps to d8."
+   },
+   "explain": {
+    "fr": "Le roi va en c8 et la tour en d8 : O-O-O.",
+    "en": "The king goes to c8 and the rook to d8: O-O-O."
+   },
+   "fen": "r3k2r/8/8/8/8/8/8/4K3 b kq - 0 1",
+   "solutions": [
+    "O-O-O"
+   ]
+  },
+  {
+   "id": "castle-through-attack",
+   "type": "mc",
+   "tag": "castling",
+   "prompt": {
+    "fr": "Les blancs peuvent-ils roquer du côté du roi (petit roque) ?",
+    "en": "Can White castle kingside (short)?"
+   },
+   "hint": {
+    "fr": "Le roi traverse f1. Cette case est-elle attaquée ?",
+    "en": "The king passes through f1. Is that square attacked?"
+   },
+   "explain": {
+    "fr": "Non : la tour noire attaque f1, et un roi ne peut pas traverser une case attaquée.",
+    "en": "No: the black rook attacks f1, and a king cannot pass through an attacked square."
+   },
+   "fen": "4k3/8/8/8/8/8/5r2/R3K2R w KQ - 0 1",
+   "circles": [
+    [
+     "f1",
+     "red"
+    ]
+   ],
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "castle-check",
+   "type": "mc",
+   "tag": "castling",
+   "prompt": {
+    "fr": "Peut-on roquer pour sortir d'un échec ?",
+    "en": "Can you castle to get out of a check?"
+   },
+   "hint": {
+    "fr": "Une des conditions parle du roi en échec.",
+    "en": "One of the conditions mentions the king being in check."
+   },
+   "explain": {
+    "fr": "Non : on ne peut pas roquer quand le roi est en échec.",
+    "en": "No: you cannot castle while the king is in check."
+   },
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "castle-rook",
+   "type": "mc",
+   "tag": "castling",
+   "prompt": {
+    "fr": "Après le petit roque blanc, où se trouve la tour ?",
+    "en": "After White's short castling, where is the rook?"
+   },
+   "hint": {
+    "fr": "Elle saute de l'autre côté du roi.",
+    "en": "It jumps to the other side of the king."
+   },
+   "explain": {
+    "fr": "Le roi est en g1 et la tour en f1.",
+    "en": "The king is on g1 and the rook on f1."
+   },
+   "options": [
+    "f1",
+    "g1",
+    "h1"
+   ],
+   "answer": 0
+  }
+ ]
+}

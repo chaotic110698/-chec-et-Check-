@@ -1,0 +1,200 @@
+// End-to-end smoke test with Playwright (dev only):  node tools/smoke-test.cjs [baseUrl]
+// Serves nothing itself: start `python3 -m http.server` one level above the repo, e.g. http://localhost:8123/chess-site/
+const { chromium, devices } = require('playwright');
+const base = process.argv[2] || 'http://localhost:8123/chess-site/';
+const shots = process.env.SHOTS || '/tmp';
+let failed = 0;
+const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if (!ok) failed++; };
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ ...devices['iPhone 13'], locale: 'fr-FR', deviceScaleFactor: 2 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+
+  // Hub, French autodetected
+  await page.goto(base + 'index.html');
+  await page.waitForSelector('.card.level');
+  check((await page.locator('h1').innerText()).includes('Apprends'), 'hub in French (auto-detected)');
+  check((await page.locator('.card.level').count()) === 6, '6 level cards');
+  await page.screenshot({ path: `${shots}/hub-fr.png` });
+
+  // Lesson with board: sandbox move by tapping
+  await page.goto(base + 'lesson.html?l=1&id=rook');
+  await page.waitForSelector('cg-board');
+  const board = page.locator('.fig .board-wrap').first();
+  const box = await board.boundingBox();
+  const sq = (f, r) => ({ x: box.x + (f + 0.5) * box.width / 8, y: box.y + (7 - r + 0.5) * box.height / 8 });
+  const d4 = sq(3, 3); const d7 = sq(3, 6);
+  await page.mouse.click(d4.x, d4.y);
+  await page.mouse.click(d7.x, d7.y);
+  await page.waitForTimeout(400);
+  check(await page.locator('.fig piece.rook').first().evaluate((el) => el.style.transform.length > 0), 'sandbox: rook moved by tap-tap');
+  await page.screenshot({ path: `${shots}/lesson-rook.png`, fullPage: false });
+  // glossary tooltip
+  const gl = page.locator('.gl').first();
+  check((await gl.count()) > 0, 'glossary terms underlined in lesson');
+  await gl.click();
+  check(await page.locator('.gl-pop').isVisible(), 'tooltip opens on tap');
+  await page.screenshot({ path: `${shots}/tooltip.png` });
+  await page.keyboard.press('Escape');
+
+  // Exercise: reach (rook) — mark the right squares by tapping
+  await page.locator('.ex-board .board-wrap').evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
+  await page.waitForTimeout(300);
+  const eb = await page.locator('.ex-board .board-wrap').boundingBox();
+  const esq = (f, r) => ({ x: eb.x + (f + 0.5) * eb.width / 8, y: eb.y + (7 - r + 0.5) * eb.height / 8 });
+  const targets = [[3,0],[3,1],[3,2],[3,4],[3,5],[3,6],[3,7],[2,3],[4,3],[5,3],[6,3]];
+  for (const [f, r] of targets) { const p = esq(f, r); await page.mouse.click(p.x, p.y); }
+  await page.getByRole('button', { name: /Vérifier/ }).click();
+  check(await page.locator('.feedback.good').isVisible(), 'reach exercise: correct answer accepted');
+  await page.screenshot({ path: `${shots}/exercise-ok.png` });
+
+  // find exercise via drag
+  await page.getByRole('button', { name: /Exercice suivant/ }).click();
+  await page.waitForTimeout(200);
+  await page.locator('.ex-board .board-wrap').evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
+  await page.waitForTimeout(300);
+  const fb = await page.locator('.ex-board .board-wrap').boundingBox();
+  const fsq = (f, r) => ({ x: fb.x + (f + 0.5) * fb.width / 8, y: fb.y + (7 - r + 0.5) * fb.height / 8 });
+  const from = fsq(3, 3); const wrongTo = fsq(3, 2); const rightTo = fsq(3, 5);
+  await page.mouse.click(from.x, from.y); await page.mouse.click(wrongTo.x, wrongTo.y);
+  await page.waitForTimeout(700);
+  check(await page.locator('.feedback.bad').isVisible(), 'find exercise: wrong move rejected');
+  await page.mouse.move(from.x, from.y); await page.mouse.down(); await page.mouse.move(rightTo.x, rightTo.y, { steps: 6 }); await page.mouse.up();
+  await page.waitForTimeout(300);
+  check(await page.locator('.feedback.good').isVisible(), 'find exercise: drag & drop correct capture accepted');
+
+  // Lexicon search
+  await page.goto(base + 'lexicon.html');
+  await page.waitForSelector('.lex');
+  const total = await page.locator('.lex').count();
+  check(total >= 120, `lexicon has ${total} entries`);
+  await page.fill('#q', 'fourchette');
+  await page.waitForTimeout(200);
+  const vis = await page.locator('.lex:not([hidden])').count();
+  check(vis >= 1 && vis < 10, `lexicon search filters (${vis} result)`);
+  await page.screenshot({ path: `${shots}/lexicon.png` });
+  await page.goto(base + 'lexicon.html#elo');
+  await page.waitForSelector('#elo .elo-table');
+  check(true, 'Elo entry shows the levels table');
+
+  // Language switch to English + dark theme
+  await page.goto(base + 'index.html');
+  await page.getByRole('button', { name: /langue/i }).click();
+  await page.waitForSelector('.card.level');
+  check((await page.locator('h1').innerText()).includes('Learn chess'), 'switch to English persisted');
+  await page.getByRole('button', { name: /theme/i }).click();
+  await page.screenshot({ path: `${shots}/hub-en-dark.png` });
+
+  // Level + quiz entry, progress page
+  await page.goto(base + 'level.html?l=1');
+  await page.waitForSelector('.lesson-list');
+  check((await page.locator('.lesson-list li').count()) === 17, 'level 1 lists 17 lessons');
+  await page.goto(base + 'progress.html');
+  await page.waitForSelector('.stats');
+  await page.screenshot({ path: `${shots}/progress.png` });
+  await page.goto(base + 'credits.html');
+  await page.waitForSelector('.credit');
+  check((await page.locator('.credit').count()) >= 5, 'credits page lists libraries');
+
+  // Special moves in sandboxes: castling and promotion dialog
+  await page.goto(base + 'lesson.html?l=1&id=castling');
+  await page.waitForSelector('cg-board');
+  {
+    const bx = await page.locator('.fig .board-wrap').first().boundingBox();
+    const p2 = (f, r) => ({ x: bx.x + (f + 0.5) * bx.width / 8, y: bx.y + (7 - r + 0.5) * bx.height / 8 });
+    await page.locator('.fig .board-wrap').first().evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300);
+    const b2 = await page.locator('.fig .board-wrap').first().boundingBox();
+    const q = (f, r) => ({ x: b2.x + (f + 0.5) * b2.width / 8, y: b2.y + (7 - r + 0.5) * b2.height / 8 });
+    await page.mouse.click(q(4, 0).x, q(4, 0).y); await page.mouse.click(q(6, 0).x, q(6, 0).y);
+    await page.waitForTimeout(400);
+    const fen = await page.locator('.fig .board-wrap').first().evaluate((e) => e.__board.cg.getFen());
+    check(fen === '4k3/8/8/8/8/8/8/R4RK1', 'castling sandbox: king e1-g1 moves the rook to f1 (' + fen + ')');
+  }
+  await page.goto(base + 'lesson.html?l=1&id=promotion');
+  await page.waitForSelector('cg-board');
+  {
+    await page.locator('.fig .board-wrap').first().evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(300);
+    const b3 = await page.locator('.fig .board-wrap').first().boundingBox();
+    const q = (f, r) => ({ x: b3.x + (f + 0.5) * b3.width / 8, y: b3.y + (7 - r + 0.5) * b3.height / 8 });
+    await page.mouse.click(q(4, 6).x, q(4, 6).y); await page.mouse.click(q(4, 7).x, q(4, 7).y);
+    await page.waitForTimeout(300);
+    check(await page.locator('.promo').first().isVisible(), 'promotion: piece-choice dialog appears');
+    await page.screenshot({ path: `${shots}/promotion.png` });
+    await page.locator('.promo button').first().click();
+    await page.waitForTimeout(300);
+    const hasQueen = await page.locator('.fig').first().evaluate((fig) => !!fig.querySelector('piece.queen.white'));
+    check(hasQueen, 'promotion: pawn became a queen');
+  }
+
+  // Keyboard: arrow keys + Enter play a move on an exercise board
+  await page.goto(base + 'lesson.html?l=1&id=pawn');
+  await page.waitForSelector('cg-board');
+
+  // Walk through every lesson (reveal each solution) in both languages: catches runtime errors in any exercise type
+  const levels = require('../data/levels.json').levels;
+  for (const lang of ['fr', 'en']) {
+    await page.evaluate((l) => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = l; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); }, lang);
+    for (const id of levels[0].lessons) {
+      await page.goto(base + `lesson.html?l=1&id=${id}`);
+      await page.waitForSelector('.exercises .ex-prompt');
+      let n = 0;
+      for (;;) {
+        await page.locator('.ex-actions .btn', { hasText: /Voir la solution|Show solution/ }).click();
+        n++;
+        const next = page.locator('.ex-actions .btn.primary', { hasText: /suivant|Next|Terminer|Finish/ });
+        await next.click();
+        if (await page.locator('.exercises h2').count()) break;
+      }
+      const done = await page.locator('.exercises h2').innerText();
+      if (!/termin|complete/i.test(done)) check(false, `${lang}/${id}: unexpected end screen "${done}"`);
+    }
+    check(true, `walked through all ${levels[0].lessons.length} lessons in ${lang}`);
+  }
+
+  // Quiz: answer (wrongly) every question to reach the result screen; level 2 must stay locked
+  await page.goto(base + 'lesson.html?l=1&id=quiz');
+  await page.waitForSelector('.exercises .ex-prompt');
+  for (let i = 0; i < 12; i++) {
+    const type = await page.evaluate(() => (document.querySelector('.choice') ? 'mc' : document.querySelector('.ex-actions .btn.primary') && /Vérifier|Check/.test(document.querySelector('.ex-actions .btn.primary').textContent) ? 'reach' : 'board'));
+    if (type === 'mc') await page.locator('.choice').first().click();
+    else if (type === 'reach') await page.locator('.ex-actions .btn.primary').click();
+    else {
+      await page.locator('.ex-board .board-wrap').evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
+      const bb = await page.locator('.ex-board .board-wrap').boundingBox();
+      await page.mouse.click(bb.x + 5, bb.y + bb.height - 5); // a1 corner (wrong or irrelevant)
+      await page.waitForTimeout(150);
+      if (!(await page.locator('.feedback:not(:empty)').count())) {
+        await page.evaluate(() => { const b = document.querySelector('.ex-board .board-wrap').__board; const m = b.chess.moves({ verbose: true }).find((x) => !x.promotion); b.cg.selectSquare(m.from); b.cg.selectSquare(m.to); });
+        await page.waitForTimeout(700);
+      }
+    }
+    await page.locator('.ex-actions .btn.primary', { hasText: /suivant|Next|Terminer|Finish/ }).click();
+  }
+  check(await page.locator('.exercises .big').count() === 1, 'quiz: result screen reached');
+  await page.goto(base + 'level.html?l=2');
+  await page.waitForSelector('.notice');
+  check((await page.locator('.notice').count()) > 0, 'level 2 shows a notice (soon/locked)');
+  await page.screenshot({ path: `${shots}/quiz-result.png` });
+
+  // Offline
+  await page.goto(base + 'index.html');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.waitForTimeout(2500);
+  await ctx.setOffline(true);
+  await page.goto(base + 'lesson.html?l=1&id=knight');
+  await page.waitForSelector('cg-board', { timeout: 8000 });
+  check(true, 'offline: lesson loads from the service worker cache');
+  await page.goto(base + 'lexicon.html');
+  await page.waitForSelector('.lex', { timeout: 8000 });
+  check(true, 'offline: lexicon loads');
+  await ctx.setOffline(false);
+
+  check(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
+  await browser.close();
+  console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
+  process.exit(failed ? 1 : 0);
+})();

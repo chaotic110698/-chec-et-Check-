@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "Learn Chess"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Path",
+    "lexicon": "Glossary",
+    "progress": "Progress",
+    "settings": "Settings",
+    "credits": "Credits and licenses",
+    "theme": "Switch light/dark theme",
+    "sound": "Turn sounds on or off",
+    "language": "Change language",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "notFound": "Page or lesson not found."
+  },
+  "board": {
+    "aria": "Chessboard. Arrow keys move the cursor, Enter selects a square.",
+    "promote": "Choose the promotion piece"
+  },
+  "pieces": {
+    "k": "king",
+    "q": "queen",
+    "r": "rook",
+    "b": "bishop",
+    "n": "knight",
+    "p": "pawn"
+  },
+  "hub": {
+    "title": "Learn chess, step by step",
+    "lead": "From meeting the pieces to an advanced level. Short lessons, verified exercises, and a glossary always at your fingertip.",
+    "start": "Start",
+    "continue": "Continue",
+    "path": "The 6-level path",
+    "elo": "Approximate Elo level: {from} – {to}",
+    "soon": "Coming soon",
+    "locked": "Locked",
+    "streak": "Current streak: {n} day(s) 🔥"
+  },
+  "level": {
+    "heading": "Level {n}",
+    "soon": "This level is being prepared. It will arrive in a later step.",
+    "locked": "This level unlocks by passing the level {n} quiz. You can also unlock it by hand.",
+    "unlock": "Unlock anyway",
+    "done": "Lesson completed",
+    "quiz": "End-of-level quiz",
+    "quizText": "Pass the quiz (70% correct answers) to unlock the next level. No hints, one attempt per question.",
+    "quizBest": "Best score: {s}/{n}",
+    "startQuiz": "Start the quiz"
+  },
+  "lesson": {
+    "practice": "Your turn",
+    "reset": "Reset position",
+    "complete": "Lesson complete!",
+    "score": "Correct on the first try: {s}/{n}",
+    "next": "Next lesson",
+    "backToLevel": "Back to the level"
+  },
+  "quiz": {
+    "passed": "Quiz passed!",
+    "failed": "Quiz not passed",
+    "score": "Score: {s}/{n}",
+    "passedText": "Level {n} is unlocked.",
+    "failedText": "You need at least {pct}% correct answers. Review the lessons and try again.",
+    "retry": "Try again",
+    "nextLevel": "Next level"
+  },
+  "exercise": {
+    "progress": "Exercise {n} of {total}",
+    "hint": "Hint",
+    "solution": "Show solution",
+    "noHint": "No hint for this one: look closely at the position.",
+    "next": "Next exercise",
+    "finish": "Finish",
+    "correct": "Well done!",
+    "incorrect": "Missed.",
+    "shown": "Here is the solution.",
+    "wrong": "That's not it. Try again.",
+    "wrongMove": "That's not the right move. Try again.",
+    "notMate": "That move is not checkmate. Keep looking.",
+    "wrongSquare": "{sq} is not the right square.",
+    "check": "Check answer",
+    "reachFeedback": "Extra squares: {wrong}. Missed squares: {missing}.",
+    "reachHint": "There are {n} squares to mark. Tap a square to mark it, tap again to unmark."
+  },
+  "lexicon": {
+    "intro": "Every term used in the lessons. Inside a lesson, tap an underlined word to see its definition.",
+    "search": "Search a term…",
+    "letters": "Jump to a letter",
+    "count": "{n} of {total} term(s)",
+    "example": "Example:",
+    "see": "See also:",
+    "more": "See in the glossary",
+    "level": "Level"
+  },
+  "progress": {
+    "lessons": "lessons completed",
+    "exercises": "exercises solved",
+    "streak": "days in a row",
+    "levels": "By level",
+    "quiz": "quiz {s}/{n}",
+    "weak": "Weak points",
+    "weakText": "First-try success rate, from weakest to strongest.",
+    "noData": "Do a few exercises and your weak points will show up here."
+  },
+  "tags": {
+    "board": "Board and coordinates",
+    "pieces": "How pieces move",
+    "captures": "Captures",
+    "values": "Piece values",
+    "check": "Check",
+    "mate": "Checkmate",
+    "stalemate": "Stalemate and draws",
+    "castling": "Castling",
+    "enpassant": "En passant",
+    "promotion": "Promotion",
+    "notation": "Notation",
+    "opening": "Opening principles",
+    "firstmates": "First checkmates",
+    "general": "General"
+  },
+  "settings": {
+    "language": "Language",
+    "lang": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "themeLabel": "Theme",
+    "theme": {
+      "auto": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "sound": "Sounds",
+    "data": "My progress",
+    "dataText": "Your progress is saved on this device, in this browser. Export it to back it up or copy it to another device.",
+    "export": "Export",
+    "import": "Import",
+    "reset": "Erase everything",
+    "resetConfirm": "Erase all progress on this device?",
+    "resetDone": "Progress erased.",
+    "imported": "Progress imported.",
+    "importError": "Invalid file.",
+    "unlock": "Unlock levels",
+    "unlockText": "If you already know the basics, unlock a level directly."
+  },
+  "credits": {
+    "intro": "This site is free and open. It builds on the work of many authors, thank you to them.",
+    "license": "License:",
+    "author": "Author:",
+    "text": "license text",
+    "project": "This project",
+    "projectText": "The code and the content of this site are published under the GPL-3.0-or-later license. You may copy, study and modify them under the terms of that license.",
+    "fullLicense": "Full text of the GPL-3.0 license",
+    "item": {
+      "chessground": "Interactive chessboard (display, drag and drop, touch).",
+      "chessjs": "Rules of the game: legal moves, checkmate, FEN, PGN.",
+      "stockfish": "Chess engine running in the browser (WebAssembly, single thread). Used in a later step.",
+      "pieces": "Piece set shown on the board.",
+      "puzzles": "Tactics puzzle database (public domain, CC0). Used in a later step."
+    }
+  }
+}

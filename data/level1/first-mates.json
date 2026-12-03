@@ -1,0 +1,218 @@
+{
+ "id": "first-mates",
+ "level": 1,
+ "title": {
+  "fr": "Les premiers mats",
+  "en": "First checkmates"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un mat se prépare : on cherche un roi dont toutes les cases de fuite sont bloquées. Le plus fréquent est le **mat du couloir** : un roi coincé derrière ses propres pions, et une tour ou une dame arrive sur la dernière rangée.",
+    "en": "A mate is prepared: you look for a king whose escape squares are all blocked. The most common is the **back-rank mate**: a king stuck behind its own pawns, and a rook or queen arrives on the last rank."
+   },
+   "board": {
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "caption": {
+     "fr": "Rd8# est mat. Pour s'en protéger, on crée une case de fuite (un « luft »).",
+     "en": "Rd8# is mate. To protect yourself, make an escape square (a \"luft\")."
+    },
+    "arrows": [
+     [
+      "d1",
+      "d8",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "L'**échec du berger** est un piège très courant chez les débutants : la dame et le fou visent le point faible f7. Si les noirs défendent mal, c'est mat en 4 coups !",
+    "en": "The **scholar's mate** is a very common trap among beginners: the queen and bishop aim at the weak point f7. If Black defends badly, it is mate in 4 moves!"
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Bc4",
+     "Nc6",
+     "Qh5",
+     "Nf6",
+     "Qxf7#"
+    ],
+    "caption": {
+     "fr": "1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6?? 4.Qxf7#",
+     "en": "1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6?? 4.Qxf7#"
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Avec deux tours, on peut mater en « escalier » : une tour coupe la 7e rangée, l'autre donne mat sur la 8e.",
+    "en": "With two rooks you can mate in a \"ladder\": one rook cuts off the 7th rank, the other mates on the 8th."
+   },
+   "board": {
+    "fen": "k6R/7R/8/8/8/8/8/6K1 b - - 0 1",
+    "caption": {
+     "fr": "Le mat de l'escalier.",
+     "en": "The ladder mate."
+    },
+    "arrows": [
+     [
+      "h8",
+      "a8",
+      "red"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "mate-queen-back",
+   "type": "find",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Trouve le **mat du couloir** avec ta dame.",
+    "en": "Find the **back-rank mate** with your queen."
+   },
+   "hint": {
+    "fr": "La dame monte sur la colonne d.",
+    "en": "The queen goes up the d-file."
+   },
+   "explain": {
+    "fr": "Qd8# : la dame arrive sur la dernière rangée, le roi g8 est enfermé par ses pions.",
+    "en": "Qd8#: the queen reaches the last rank, the g8 king is locked in by its pawns."
+   },
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "scholars-mate",
+   "type": "find",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Les noirs ont mal défendu. **Mate en un coup !**",
+    "en": "Black defended badly. **Mate in one!**"
+   },
+   "hint": {
+    "fr": "Le point faible, c'est f7 : la dame et le fou le visent.",
+    "en": "The weak point is f7: the queen and bishop aim at it."
+   },
+   "explain": {
+    "fr": "Qxf7# : le fou protège la dame, le roi ne peut pas la prendre.",
+    "en": "Qxf7#: the bishop protects the queen, so the king cannot take her."
+   },
+   "moves": [
+    "e4",
+    "e5",
+    "Bc4",
+    "Nc6",
+    "Qh5",
+    "Nf6"
+   ],
+   "goal": "mate"
+  },
+  {
+   "id": "ladder-mate",
+   "type": "find",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Mat en un coup avec tes deux tours.",
+    "en": "Mate in one move with your two rooks."
+   },
+   "hint": {
+    "fr": "Une tour garde la 7e rangée. L'autre doit monter sur la 8e.",
+    "en": "One rook guards the 7th rank. The other must go up to the 8th."
+   },
+   "explain": {
+    "fr": "Rg8# : la tour h7 ferme la 7e rangée, la tour g8 donne échec sur la 8e.",
+    "en": "Rg8#: the h7 rook closes the 7th rank, the g8 rook checks along the 8th."
+   },
+   "fen": "k7/7R/8/8/8/8/8/6RK w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "arabian",
+   "type": "find",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Mat en un coup : la tour h1 et le cavalier f6 coopèrent.",
+    "en": "Mate in one move: the h1 rook and the f6 knight cooperate."
+   },
+   "hint": {
+    "fr": "La tour doit aller à côté du roi, protégée par le cavalier.",
+    "en": "The rook must go next to the king, protected by the knight."
+   },
+   "explain": {
+    "fr": "Rh7# est le **mat arabe** : le cavalier f6 protège la tour et contrôle g8.",
+    "en": "Rh7# is the **Arabian mate**: the f6 knight protects the rook and controls g8."
+   },
+   "fen": "7k/8/5N2/8/8/8/8/6KR w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "stop-scholar",
+   "type": "find",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Tu es les noirs. **Défends f7** contre l'échec du berger.",
+    "en": "You are Black. **Defend f7** against the scholar's mate."
+   },
+   "hint": {
+    "fr": "Joue Nf6?? et tu perds. Cherche un coup qui protège f7 ou chasse la dame.",
+    "en": "Playing Nf6?? loses. Look for a move that protects f7 or hits the queen."
+   },
+   "explain": {
+    "fr": "g6 attaque la dame, Qe7 et Qf6 protègent f7, Nh6 aussi. En revanche Nf6?? permet Qxf7#.",
+    "en": "g6 attacks the queen, Qe7 and Qf6 protect f7, and so does Nh6. But Nf6?? allows Qxf7#."
+   },
+   "moves": [
+    "e4",
+    "e5",
+    "Bc4",
+    "Nc6",
+    "Qh5"
+   ],
+   "solutions": [
+    "g6",
+    "Qe7",
+    "Qf6",
+    "Nh6"
+   ]
+  },
+  {
+   "id": "luft",
+   "type": "mc",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Comment éviter un mat du couloir ?",
+    "en": "How can you avoid a back-rank mate?"
+   },
+   "hint": {
+    "fr": "Il faut une case de fuite pour le roi.",
+    "en": "The king needs an escape square."
+   },
+   "explain": {
+    "fr": "On avance un pion devant le roi (par exemple h3 ou h6) pour créer un « luft ».",
+    "en": "You advance a pawn in front of the king (for example h3 or h6) to make a \"luft\"."
+   },
+   "options": [
+    {
+     "fr": "Avancer un pion pour donner une case de fuite au roi",
+     "en": "Advance a pawn to give the king an escape square"
+    },
+    {
+     "fr": "Sortir la dame le plus tôt possible",
+     "en": "Bring the queen out as early as possible"
+    },
+    {
+     "fr": "Ne jamais roquer",
+     "en": "Never castle"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

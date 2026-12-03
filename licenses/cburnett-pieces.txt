@@ -1,0 +1,8 @@
+Chess piece set "cburnett"
+Author: Colin M. L. Burnett (https://en.wikipedia.org/wiki/User:Cburnett)
+License: GNU General Public License, version 2 or (at your option) any later version.
+Source: Lichess (https://github.com/lichess-org/lila, file COPYING.md lists
+"public/piece/cburnett | Colin M.L. Burnett | GPLv2+"), embedded in chessground's
+chessground.cburnett.css, vendored in lib/chessground/.
+GPL-2.0-or-later is compatible with this project's GPL-3.0-or-later license.
+Full GPL-3.0 text: see ../LICENSE.

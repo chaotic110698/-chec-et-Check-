@@ -1,0 +1,162 @@
+{
+ "id": "stalemate",
+ "level": 1,
+ "title": {
+  "fr": "Le pat et les nulles",
+  "en": "Stalemate and draws"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Si le joueur qui a le trait **n'est pas en échec** mais n'a **aucun coup légal**, c'est **pat** : la partie est **nulle** (égalité). Attention, c'est la façon la plus bête de gâcher une partie gagnée !",
+    "en": "If the player to move is **not in check** but has **no legal move**, it is **stalemate**: the game is a **draw**. Careful: it is the silliest way to throw away a won game!"
+   },
+   "board": {
+    "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+    "caption": {
+     "fr": "Le roi noir n'est pas attaqué, mais toutes ses cases sont contrôlées : pat.",
+     "en": "The black king is not attacked, but every square is covered: stalemate."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Une partie peut aussi être nulle par **accord**, par **triple répétition** de la même position, par la **règle des 50 coups** (50 coups sans prise ni coup de pion) ou si le **matériel est insuffisant** pour mater, par exemple roi contre roi.",
+    "en": "A game can also be drawn by **agreement**, by **threefold repetition** of the same position, by the **fifty-move rule** (50 moves with no capture or pawn move), or when there is **insufficient material** to mate, for example king against king."
+   },
+   "board": {
+    "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+    "caption": {
+     "fr": "Roi contre roi : personne ne peut mater.",
+     "en": "King against king: nobody can mate."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "stale-or-mate",
+   "type": "mc",
+   "tag": "stalemate",
+   "prompt": {
+    "fr": "Les noirs sont au trait. Mat, pat, ou aucun des deux ?",
+    "en": "Black to move. Checkmate, stalemate, or neither?"
+   },
+   "hint": {
+    "fr": "Le roi noir est-il attaqué ? A-t-il une case libre ?",
+    "en": "Is the black king attacked? Does it have a free square?"
+   },
+   "explain": {
+    "fr": "Pat : le roi n'est pas en échec, mais g7, g8 et h7 sont contrôlées. Aucun coup légal, donc nulle.",
+    "en": "Stalemate: the king is not in check, but g7, g8 and h7 are controlled. No legal move, so a draw."
+   },
+   "fen": "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1",
+   "expect": {
+    "status": "stalemate"
+   },
+   "options": [
+    {
+     "fr": "Échec et mat",
+     "en": "Checkmate"
+    },
+    {
+     "fr": "Pat",
+     "en": "Stalemate"
+    },
+    {
+     "fr": "Ni l'un ni l'autre",
+     "en": "Neither"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "stale-corner",
+   "type": "mc",
+   "tag": "stalemate",
+   "prompt": {
+    "fr": "Les noirs sont au trait. Quel est le résultat ?",
+    "en": "Black to move. What is the result?"
+   },
+   "hint": {
+    "fr": "Regarde les cases a7, b7 et b8.",
+    "en": "Look at the squares a7, b7 and b8."
+   },
+   "explain": {
+    "fr": "Pat encore : le roi a8 n'est pas attaqué mais ne peut aller ni en a7, ni en b7, ni en b8.",
+    "en": "Stalemate again: the a8 king is not attacked but cannot go to a7, b7 or b8."
+   },
+   "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+   "expect": {
+    "status": "stalemate"
+   },
+   "options": [
+    {
+     "fr": "Les blancs gagnent",
+     "en": "White wins"
+    },
+    {
+     "fr": "Les noirs gagnent",
+     "en": "Black wins"
+    },
+    {
+     "fr": "Nulle",
+     "en": "Draw"
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "id": "avoid-stalemate",
+   "type": "find",
+   "tag": "stalemate",
+   "prompt": {
+    "fr": "Donne **mat** en un coup. Attention : certains coups tentants font **pat** !",
+    "en": "Give **mate** in one move. Careful: some tempting moves give **stalemate**!"
+   },
+   "hint": {
+    "fr": "Ton roi f6 protège g7. Place la dame en g7.",
+    "en": "Your f6 king protects g7. Put the queen on g7."
+   },
+   "explain": {
+    "fr": "Qg7# est mat, car le roi f6 protège la dame. Qg6?? serait pat : le roi h8 n'aurait aucune case mais ne serait pas attaqué.",
+    "en": "Qg7# is mate, because the f6 king protects the queen. Qg6?? would be stalemate: the h8 king would have no square but would not be attacked."
+   },
+   "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "kk-draw",
+   "type": "mc",
+   "tag": "stalemate",
+   "prompt": {
+    "fr": "Il ne reste que les deux rois. Qui gagne ?",
+    "en": "Only the two kings remain. Who wins?"
+   },
+   "hint": {
+    "fr": "Peut-on encore mater ?",
+    "en": "Can anyone still mate?"
+   },
+   "explain": {
+    "fr": "Personne : avec les deux rois seuls, le matériel est insuffisant, la partie est nulle.",
+    "en": "Nobody: with only the two kings, material is insufficient and the game is drawn."
+   },
+   "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+   "options": [
+    {
+     "fr": "Les blancs",
+     "en": "White"
+    },
+    {
+     "fr": "Les noirs",
+     "en": "Black"
+    },
+    {
+     "fr": "Nulle",
+     "en": "Draw"
+    }
+   ],
+   "answer": 2
+  }
+ ]
+}

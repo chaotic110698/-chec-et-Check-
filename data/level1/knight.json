@@ -1,0 +1,194 @@
+{
+ "id": "knight",
+ "level": 1,
+ "title": {
+  "fr": "Le cavalier",
+  "en": "The knight"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le **cavalier** se déplace en **« L »** : deux cases dans une direction, puis une case sur le côté. Il vaut 3 points. C'est la seule pièce qui **saute par-dessus** les autres.",
+    "en": "The **knight** moves in an **\"L\"**: two squares in one direction, then one square to the side. It is worth 3 points. It is the only piece that **jumps over** others."
+   },
+   "board": {
+    "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Au centre, un cavalier peut aller sur 8 cases.",
+     "en": "In the centre, a knight can go to 8 squares."
+    },
+    "arrows": [
+     [
+      "d4",
+      "b3",
+      "blue"
+     ],
+     [
+      "d4",
+      "b5",
+      "blue"
+     ],
+     [
+      "d4",
+      "c2",
+      "blue"
+     ],
+     [
+      "d4",
+      "c6",
+      "blue"
+     ],
+     [
+      "d4",
+      "e2",
+      "blue"
+     ],
+     [
+      "d4",
+      "e6",
+      "blue"
+     ],
+     [
+      "d4",
+      "f3",
+      "blue"
+     ],
+     [
+      "d4",
+      "f5",
+      "blue"
+     ]
+    ],
+    "sandbox": "d4"
+   }
+  },
+  {
+   "text": {
+    "fr": "Au départ, les cavaliers sautent par-dessus les pions : ils sont les seules pièces à pouvoir sortir tout de suite. Dans un coin, un cavalier n'a que 2 cases : place-les plutôt au **centre**.",
+    "en": "At the start, the knights jump over the pawns: they are the only pieces that can move straight away. In a corner a knight has only 2 squares: place them in the **centre** instead."
+   },
+   "board": {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "caption": {
+     "fr": "Les quatre premiers coups possibles des cavaliers blancs.",
+     "en": "The four possible first knight moves for White."
+    },
+    "arrows": [
+     [
+      "b1",
+      "a3",
+      "green"
+     ],
+     [
+      "b1",
+      "c3",
+      "green"
+     ],
+     [
+      "g1",
+      "f3",
+      "green"
+     ],
+     [
+      "g1",
+      "h3",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "reach-knight-centre",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque les cases où le cavalier peut aller.",
+    "en": "Mark the squares the knight can go to."
+   },
+   "hint": {
+    "fr": "Il y en a 8, toutes à un « L » du cavalier.",
+    "en": "There are 8, each one an \"L\" away from the knight."
+   },
+   "explain": {
+    "fr": "Depuis d4 : b3, b5, c2, c6, e2, e6, f3 et f5.",
+    "en": "From d4: b3, b5, c2, c6, e2, e6, f3 and f5."
+   },
+   "fen": "7k/8/8/8/3N4/8/8/K7 w - - 0 1",
+   "square": "d4"
+  },
+  {
+   "id": "reach-knight-corner",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Même question, mais le cavalier est dans le coin.",
+    "en": "Same question, but the knight is in the corner."
+   },
+   "hint": {
+    "fr": "Moins de place dans un coin : seulement 2 cases.",
+    "en": "Less room in a corner: only 2 squares."
+   },
+   "explain": {
+    "fr": "Depuis a1, le cavalier ne va qu'en b3 et c2. D'où la règle : « cavalier au bord, cavalier mort ».",
+    "en": "From a1 the knight only goes to b3 and c2. Hence the saying: \"a knight on the rim is dim\"."
+   },
+   "fen": "7k/8/8/8/8/8/8/N6K w - - 0 1",
+   "square": "a1"
+  },
+  {
+   "id": "fork-knight",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Trouve le coup de cavalier qui **attaque le roi et la tour** en même temps.",
+    "en": "Find the knight move that **attacks the king and the rook** at the same time."
+   },
+   "hint": {
+    "fr": "Cherche une case d'où le cavalier voit e8 et a8.",
+    "en": "Look for a square from which the knight sees both e8 and a8."
+   },
+   "explain": {
+    "fr": "Nc7+ est une **fourchette** : le roi doit bouger, et le cavalier prend la tour a8.",
+    "en": "Nc7+ is a **fork**: the king must move, and the knight takes the a8 rook."
+   },
+   "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+   "solutions": [
+    "Nc7+"
+   ]
+  },
+  {
+   "id": "jumps",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Quelle pièce peut sauter par-dessus les autres ?",
+    "en": "Which piece can jump over others?"
+   },
+   "hint": {
+    "fr": "Elle bouge en « L ».",
+    "en": "It moves in an \"L\"."
+   },
+   "explain": {
+    "fr": "Seul le cavalier saute. Toutes les autres pièces sont bloquées par ce qui est sur leur chemin.",
+    "en": "Only the knight jumps. All other pieces are blocked by whatever is in their way."
+   },
+   "options": [
+    {
+     "fr": "Le cavalier",
+     "en": "The knight"
+    },
+    {
+     "fr": "Le fou",
+     "en": "The bishop"
+    },
+    {
+     "fr": "La tour",
+     "en": "The rook"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "rook",
+ "level": 1,
+ "title": {
+  "fr": "La tour",
+  "en": "The rook"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "La **tour** se déplace en **ligne droite**, horizontalement ou verticalement, d'autant de cases qu'elle veut, tant que rien ne la bloque. Elle vaut 5 points.",
+    "en": "The **rook** moves in a **straight line**, horizontally or vertically, as many squares as it likes, as long as nothing blocks it. It is worth 5 points."
+   },
+   "board": {
+    "fen": "7k/8/8/8/3R4/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Essaie : touche la tour, puis une case marquée. Le bouton remet la position en place.",
+     "en": "Try it: tap the rook, then a marked square. The button resets the position."
+    },
+    "sandbox": "d4"
+   }
+  },
+  {
+   "text": {
+    "fr": "La tour ne saute pas par-dessus les pièces. Elle s'arrête devant une pièce amie, et elle peut **capturer** une pièce adverse en prenant sa place.",
+    "en": "The rook does not jump over pieces. It stops in front of a friendly piece, and it can **capture** an enemy piece by taking its square."
+   },
+   "board": {
+    "fen": "4k3/3p4/8/8/1P1R2p1/8/8/4K3 w - - 0 1",
+    "caption": {
+     "fr": "La tour peut prendre les pions d7 et g4, mais pas passer à travers son pion b4.",
+     "en": "The rook can take the pawns on d7 and g4, but cannot pass through its own pawn on b4."
+    },
+    "arrows": [
+     [
+      "d4",
+      "d7",
+      "red"
+     ],
+     [
+      "d4",
+      "g4",
+      "red"
+     ]
+    ],
+    "sandbox": "d4"
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "reach-blocked",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque **toutes les cases** où la tour (case jaune) peut aller. Puis touche « Vérifier ».",
+    "en": "Mark **every square** the rook (yellow square) can go to. Then tap \"Check answer\"."
+   },
+   "hint": {
+    "fr": "Pense au pion b4 qui la bloque à gauche, et au pion noir g4 qu'elle peut capturer.",
+    "en": "Think of the b4 pawn blocking it on the left, and the black pawn on g4 it can capture."
+   },
+   "explain": {
+    "fr": "La tour va jusqu'au bord sur la colonne d, jusqu'à c4 à gauche (le pion b4 est à elle), et jusqu'à g4 à droite en capturant le pion.",
+    "en": "The rook goes to the edge along the d-file, to c4 on the left (the b4 pawn is its own), and up to g4 on the right by capturing the pawn."
+   },
+   "fen": "6k1/8/8/8/1P1R2p1/8/8/6K1 w - - 0 1",
+   "square": "d4"
+  },
+  {
+   "id": "capture-bishop",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Capture la pièce noire **non protégée** avec ta tour.",
+    "en": "Capture the **unprotected** black piece with your rook."
+   },
+   "hint": {
+    "fr": "Un fou noir se trouve sur la même colonne que ta tour.",
+    "en": "A black bishop sits on the same file as your rook."
+   },
+   "explain": {
+    "fr": "Rxd6 gagne un fou gratuitement : aucune pièce noire ne peut reprendre.",
+    "en": "Rxd6 wins a bishop for free: no black piece can recapture."
+   },
+   "fen": "6k1/8/3b4/8/3R4/8/8/6K1 w - - 0 1",
+   "solutions": [
+    "Rxd6"
+   ]
+  },
+  {
+   "id": "check-rook",
+   "type": "find",
+   "tag": "check",
+   "prompt": {
+    "fr": "Donne **échec** au roi noir avec ta tour.",
+    "en": "Give **check** to the black king with your rook."
+   },
+   "hint": {
+    "fr": "Un roi est attaqué quand une pièce voit sa case : la rangée 8 est libre.",
+    "en": "A king is attacked when a piece sees its square: the 8th rank is clear."
+   },
+   "explain": {
+    "fr": "Ra8+ : la tour voit tout le long de la 8e rangée jusqu'au roi.",
+    "en": "Ra8+: the rook sees all along the 8th rank up to the king."
+   },
+   "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+   "solutions": [
+    "Ra8+"
+   ]
+  },
+  {
+   "id": "how-rook",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Comment se déplace la tour ?",
+    "en": "How does the rook move?"
+   },
+   "hint": {
+    "fr": "Pense à une croix « + ».",
+    "en": "Think of a \"+\" cross."
+   },
+   "explain": {
+    "fr": "La tour va en ligne droite : horizontalement ou verticalement.",
+    "en": "The rook goes in straight lines: horizontally or vertically."
+   },
+   "options": [
+    {
+     "fr": "En ligne droite, horizontalement ou verticalement",
+     "en": "In straight lines, horizontally or vertically"
+    },
+    {
+     "fr": "En diagonale",
+     "en": "Diagonally"
+    },
+    {
+     "fr": "En « L »",
+     "en": "In an \"L\""
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

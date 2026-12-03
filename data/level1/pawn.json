@@ -1,0 +1,153 @@
+{
+ "id": "pawn",
+ "level": 1,
+ "title": {
+  "fr": "Le pion",
+  "en": "The pawn"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le **pion** avance **tout droit** d'une case, jamais en arrière. Depuis sa case de départ, il peut avancer de **deux cases** d'un coup. Il vaut 1 point.",
+    "en": "The **pawn** moves **straight ahead** one square, never backwards. From its starting square it may advance **two squares** at once. It is worth 1 point."
+   },
+   "board": {
+    "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+    "caption": {
+     "fr": "Avance le pion : la première fois, il peut faire un ou deux pas.",
+     "en": "Advance the pawn: the first time, it can take one or two steps."
+    },
+    "sandbox": "e2"
+   }
+  },
+  {
+   "text": {
+    "fr": "Mais le pion **capture en diagonale**, une case devant lui. Face à une pièce qui lui barre la route, il est bloqué : il ne peut pas la prendre tout droit.",
+    "en": "But the pawn **captures diagonally**, one square ahead. Facing a piece that blocks its way, it is stuck: it cannot capture straight ahead."
+   },
+   "board": {
+    "fen": "7k/8/8/3p1p2/4P3/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Le pion e4 peut avancer en e5 ou capturer en d5 ou f5.",
+     "en": "The e4 pawn can advance to e5 or capture on d5 or f5."
+    },
+    "arrows": [
+     [
+      "e4",
+      "d5",
+      "red"
+     ],
+     [
+      "e4",
+      "f5",
+      "red"
+     ]
+    ],
+    "sandbox": "e4"
+   }
+  },
+  {
+   "text": {
+    "fr": "Un pion bloqué par une pièce devant lui ne peut plus avancer, même si c'est une pièce adverse.",
+    "en": "A pawn blocked by a piece in front of it cannot advance, even if it is an enemy piece."
+   },
+   "board": {
+    "fen": "7k/8/8/4p3/4P3/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Les deux pions se bloquent.",
+     "en": "The two pawns block each other."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "reach-pawn-start",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque les cases où le pion peut aller (il n'a pas encore bougé).",
+    "en": "Mark the squares the pawn can go to (it has not moved yet)."
+   },
+   "hint": {
+    "fr": "Un ou deux pas en avant.",
+    "en": "One or two steps forward."
+   },
+   "explain": {
+    "fr": "Depuis sa case de départ, le pion va en e3 ou e4.",
+    "en": "From its starting square the pawn goes to e3 or e4."
+   },
+   "fen": "7k/8/8/8/8/8/4P3/K7 w - - 0 1",
+   "square": "e2"
+  },
+  {
+   "id": "reach-pawn-capture",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque les cases où le pion peut aller, captures comprises.",
+    "en": "Mark the squares the pawn can go to, captures included."
+   },
+   "hint": {
+    "fr": "Un pas devant, et deux captures en diagonale.",
+    "en": "One step ahead, and two diagonal captures."
+   },
+   "explain": {
+    "fr": "Avancer en e5, ou capturer en d5 et f5.",
+    "en": "Advance to e5, or capture on d5 and f5."
+   },
+   "fen": "7k/8/8/3p1p2/4P3/8/8/K7 w - - 0 1",
+   "square": "e4"
+  },
+  {
+   "id": "pawn-capture",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Capture le pion noir avec ton pion.",
+    "en": "Capture the black pawn with your pawn."
+   },
+   "hint": {
+    "fr": "Un pion capture en diagonale.",
+    "en": "A pawn captures diagonally."
+   },
+   "explain": {
+    "fr": "exd5 : le pion de la colonne e prend le pion d5.",
+    "en": "exd5: the e-file pawn takes the d5 pawn."
+   },
+   "fen": "7k/8/8/3p4/4P3/8/8/K7 w - - 0 1",
+   "solutions": [
+    "exd5"
+   ]
+  },
+  {
+   "id": "pawn-blocked",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Le pion blanc peut-il capturer le pion noir juste devant lui ?",
+    "en": "Can the white pawn capture the black pawn right in front of it?"
+   },
+   "hint": {
+    "fr": "Dans quelle direction un pion capture-t-il ?",
+    "en": "In which direction does a pawn capture?"
+   },
+   "explain": {
+    "fr": "Non. Un pion capture en diagonale uniquement : face à face, les deux pions sont bloqués.",
+    "en": "No. A pawn only captures diagonally: face to face, both pawns are blocked."
+   },
+   "fen": "7k/8/8/4p3/4P3/8/8/K7 w - - 0 1",
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  }
+ ]
+}

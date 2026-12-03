@@ -1,0 +1,168 @@
+{
+  "app": {
+    "name": "Apprendre les échecs"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Parcours",
+    "lexicon": "Lexique",
+    "progress": "Progression",
+    "settings": "Réglages",
+    "credits": "Crédits et licences",
+    "theme": "Changer le thème clair/sombre",
+    "sound": "Activer ou couper les sons",
+    "language": "Changer de langue",
+    "skip": "Aller au contenu"
+  },
+  "common": {
+    "back": "Retour",
+    "cancel": "Annuler",
+    "notFound": "Page ou leçon introuvable."
+  },
+  "board": {
+    "aria": "Échiquier. Flèches pour déplacer le curseur, Entrée pour choisir une case.",
+    "promote": "Choisir la pièce de promotion"
+  },
+  "pieces": {
+    "k": "roi",
+    "q": "dame",
+    "r": "tour",
+    "b": "fou",
+    "n": "cavalier",
+    "p": "pion"
+  },
+  "hub": {
+    "title": "Apprends les échecs, pas à pas",
+    "lead": "De la découverte des pièces jusqu'au niveau avancé. Des leçons courtes, des exercices vérifiés, et un lexique toujours à portée de doigt.",
+    "start": "Commencer",
+    "continue": "Continuer",
+    "path": "Le parcours en 6 niveaux",
+    "elo": "Niveau Elo indicatif : {from} – {to}",
+    "soon": "Bientôt disponible",
+    "locked": "Verrouillé",
+    "streak": "Série en cours : {n} jour(s) 🔥"
+  },
+  "level": {
+    "heading": "Niveau {n}",
+    "soon": "Ce niveau est en préparation. Il arrivera dans une prochaine étape.",
+    "locked": "Ce niveau se déverrouille en réussissant le quiz du niveau {n}. Tu peux aussi le déverrouiller à la main.",
+    "unlock": "Déverrouiller quand même",
+    "done": "Leçon terminée",
+    "quiz": "Quiz de fin de niveau",
+    "quizText": "Réussis le quiz (70 % de bonnes réponses) pour déverrouiller le niveau suivant. Pas d'indice, une seule tentative par question.",
+    "quizBest": "Meilleur score : {s}/{n}",
+    "startQuiz": "Lancer le quiz"
+  },
+  "lesson": {
+    "practice": "À toi de jouer",
+    "reset": "Remettre en place",
+    "complete": "Leçon terminée !",
+    "score": "Réussi du premier coup : {s}/{n}",
+    "next": "Leçon suivante",
+    "backToLevel": "Retour au niveau"
+  },
+  "quiz": {
+    "passed": "Quiz réussi !",
+    "failed": "Quiz non réussi",
+    "score": "Score : {s}/{n}",
+    "passedText": "Le niveau {n} est déverrouillé.",
+    "failedText": "Il faut au moins {pct} % de bonnes réponses. Relis les leçons et réessaie.",
+    "retry": "Réessayer",
+    "nextLevel": "Niveau suivant"
+  },
+  "exercise": {
+    "progress": "Exercice {n} sur {total}",
+    "hint": "Indice",
+    "solution": "Voir la solution",
+    "noHint": "Pas d'indice pour celui-ci : regarde bien la position.",
+    "next": "Exercice suivant",
+    "finish": "Terminer",
+    "correct": "Bravo !",
+    "incorrect": "Raté.",
+    "shown": "Voici la solution.",
+    "wrong": "Ce n'est pas ça. Essaie encore.",
+    "wrongMove": "Ce n'est pas le bon coup. Essaie encore.",
+    "notMate": "Ce coup ne donne pas échec et mat. Cherche encore.",
+    "wrongSquare": "{sq} n'est pas la bonne case.",
+    "check": "Vérifier",
+    "reachFeedback": "Cases en trop : {wrong}. Cases oubliées : {missing}.",
+    "reachHint": "Il y a {n} cases à marquer. Touche une case pour la marquer, touche-la encore pour l'enlever."
+  },
+  "lexicon": {
+    "intro": "Tous les termes utilisés dans les leçons. Dans une leçon, touche un mot souligné pour voir sa définition.",
+    "search": "Rechercher un terme…",
+    "letters": "Aller à une lettre",
+    "count": "{n} terme(s) sur {total}",
+    "example": "Exemple :",
+    "see": "Voir aussi :",
+    "more": "Voir dans le lexique",
+    "level": "Niveau"
+  },
+  "progress": {
+    "lessons": "leçons terminées",
+    "exercises": "exercices réussis",
+    "streak": "jours de suite",
+    "levels": "Par niveau",
+    "quiz": "quiz {s}/{n}",
+    "weak": "Points faibles",
+    "weakText": "Taux de réussite au premier essai, du plus faible au plus fort.",
+    "noData": "Fais quelques exercices et tes points faibles apparaîtront ici."
+  },
+  "tags": {
+    "board": "Échiquier et coordonnées",
+    "pieces": "Déplacement des pièces",
+    "captures": "Captures",
+    "values": "Valeur des pièces",
+    "check": "Échec",
+    "mate": "Échec et mat",
+    "stalemate": "Pat et nulle",
+    "castling": "Roque",
+    "enpassant": "Prise en passant",
+    "promotion": "Promotion",
+    "notation": "Notation",
+    "opening": "Principes d'ouverture",
+    "firstmates": "Premiers mats",
+    "general": "Général"
+  },
+  "settings": {
+    "language": "Langue",
+    "lang": {
+      "fr": "Français",
+      "en": "English"
+    },
+    "themeLabel": "Thème",
+    "theme": {
+      "auto": "Automatique",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "sound": "Sons",
+    "data": "Ma progression",
+    "dataText": "Ta progression est enregistrée sur cet appareil, dans ce navigateur. Exporte-la pour la sauvegarder ou la copier sur un autre appareil.",
+    "export": "Exporter",
+    "import": "Importer",
+    "reset": "Tout effacer",
+    "resetConfirm": "Effacer toute la progression de cet appareil ?",
+    "resetDone": "Progression effacée.",
+    "imported": "Progression importée.",
+    "importError": "Fichier invalide.",
+    "unlock": "Déverrouiller des niveaux",
+    "unlockText": "Si tu connais déjà les bases, déverrouille directement un niveau."
+  },
+  "credits": {
+    "intro": "Ce site est libre et gratuit. Il repose sur le travail de nombreux auteurs, merci à eux.",
+    "license": "Licence :",
+    "author": "Auteur :",
+    "text": "texte de la licence",
+    "project": "Ce projet",
+    "projectText": "Le code et les contenus de ce site sont publiés sous licence GPL-3.0-or-later. Tu peux les copier, les étudier et les modifier selon les termes de cette licence.",
+    "fullLicense": "Texte complet de la licence GPL-3.0",
+    "item": {
+      "chessground": "Plateau d'échecs interactif (affichage, glisser-déposer, toucher).",
+      "chessjs": "Règles du jeu : coups légaux, échec et mat, FEN, PGN.",
+      "stockfish": "Moteur d'échecs exécuté dans le navigateur (WebAssembly, un seul fil). Utilisé dans une prochaine étape.",
+      "pieces": "Jeu de pièces affiché sur l'échiquier.",
+      "puzzles": "Base de problèmes tactiques (domaine public, CC0). Utilisée dans une prochaine étape."
+    }
+  }
+}

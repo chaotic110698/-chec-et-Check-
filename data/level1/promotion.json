@@ -1,0 +1,135 @@
+{
+ "id": "promotion",
+ "level": 1,
+ "title": {
+  "fr": "La promotion",
+  "en": "Promotion"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Quand un pion atteint la **dernière rangée**, il est **promu** : il se transforme en **dame, tour, fou ou cavalier** de sa couleur, au choix. Presque toujours, on choisit la dame, la plus forte.",
+    "en": "When a pawn reaches the **last rank**, it is **promoted**: it transforms into a **queen, rook, bishop or knight** of its colour, at your choice. Almost always you pick the queen, the strongest."
+   },
+   "board": {
+    "fen": "7k/4P3/8/8/8/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Fais avancer le pion et choisis la pièce.",
+     "en": "Advance the pawn and pick the piece."
+    },
+    "sandbox": "e7"
+   }
+  },
+  {
+   "text": {
+    "fr": "Un pion promu peut aussi **capturer** en arrivant sur la dernière rangée. Et parfois, on choisit une autre pièce qu'une dame : c'est la **sous-promotion**, par exemple en cavalier pour faire une fourchette.",
+    "en": "A promoting pawn can also **capture** on arrival. And sometimes you choose something other than a queen: that is **underpromotion**, for example to a knight to make a fork."
+   },
+   "board": {
+    "fen": "8/3q1P1k/8/8/8/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Ici, f8 en cavalier donne échec au roi h7 et attaque la dame d7 !",
+     "en": "Here, f8 as a knight checks the h7 king and attacks the d7 queen!"
+    },
+    "sandbox": "f7"
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "promote-queen",
+   "type": "find",
+   "tag": "promotion",
+   "prompt": {
+    "fr": "Promeus le pion en **dame**.",
+    "en": "Promote the pawn to a **queen**."
+   },
+   "hint": {
+    "fr": "Avance le pion en e8, puis choisis la dame.",
+    "en": "Advance the pawn to e8, then choose the queen."
+   },
+   "explain": {
+    "fr": "e8=Q+ : la dame donne même échec sur la 8e rangée.",
+    "en": "e8=Q+: the queen even gives check along the 8th rank."
+   },
+   "fen": "7k/4P3/8/8/8/8/8/K7 w - - 0 1",
+   "solutions": [
+    "e8=Q"
+   ]
+  },
+  {
+   "id": "promote-capture",
+   "type": "find",
+   "tag": "promotion",
+   "prompt": {
+    "fr": "Capture la tour **en promouvant** le pion en dame.",
+    "en": "Capture the rook **while promoting** the pawn to a queen."
+   },
+   "hint": {
+    "fr": "Le pion capture en diagonale : vers d8.",
+    "en": "The pawn captures diagonally: towards d8."
+   },
+   "explain": {
+    "fr": "exd8=Q+ : tu prends la tour et tu obtiens une dame, avec échec.",
+    "en": "exd8=Q+: you take the rook and get a queen, with check."
+   },
+   "fen": "3r3k/4P3/8/8/8/8/8/K7 w - - 0 1",
+   "solutions": [
+    "exd8=Q"
+   ]
+  },
+  {
+   "id": "promote-knight",
+   "type": "find",
+   "tag": "promotion",
+   "prompt": {
+    "fr": "Une sous-promotion gagne la dame noire ! Joue f8 en choisissant la bonne pièce.",
+    "en": "An underpromotion wins the black queen! Play f8 picking the right piece."
+   },
+   "hint": {
+    "fr": "Quelle pièce attaque à la fois h7 et d7 depuis f8 ?",
+    "en": "Which piece attacks both h7 and d7 from f8?"
+   },
+   "explain": {
+    "fr": "f8=N+ : le cavalier donne échec au roi h7 et attaque la dame d7. Après le coup de roi, Nxd7.",
+    "en": "f8=N+: the knight checks the h7 king and attacks the d7 queen. After the king moves, Nxd7."
+   },
+   "fen": "8/3q1P1k/8/8/8/8/8/K7 w - - 0 1",
+   "solutions": [
+    "f8=N"
+   ]
+  },
+  {
+   "id": "promote-options",
+   "type": "mc",
+   "tag": "promotion",
+   "prompt": {
+    "fr": "En quelles pièces un pion peut-il être promu ?",
+    "en": "Into which pieces can a pawn be promoted?"
+   },
+   "hint": {
+    "fr": "Pas le roi, pas un pion.",
+    "en": "Not a king, not a pawn."
+   },
+   "explain": {
+    "fr": "En dame, tour, fou ou cavalier, au choix.",
+    "en": "Queen, rook, bishop or knight, at your choice."
+   },
+   "options": [
+    {
+     "fr": "Dame, tour, fou ou cavalier",
+     "en": "Queen, rook, bishop or knight"
+    },
+    {
+     "fr": "Seulement en dame",
+     "en": "Only a queen"
+    },
+    {
+     "fr": "Dame, tour, fou, cavalier ou roi",
+     "en": "Queen, rook, bishop, knight or king"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

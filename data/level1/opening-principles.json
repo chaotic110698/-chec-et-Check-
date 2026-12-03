@@ -1,0 +1,202 @@
+{
+ "id": "opening-principles",
+ "level": 1,
+ "title": {
+  "fr": "Les principes d'ouverture",
+  "en": "Opening principles"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "L'**ouverture** désigne les premiers coups. Trois règles d'or : **1. Contrôler le centre** avec les pions e et d. **2. Développer** ses pièces (cavaliers puis fous) vers des cases actives. **3. Mettre son roi à l'abri** avec le roque.",
+    "en": "The **opening** is the first moves. Three golden rules: **1. Control the centre** with the e- and d-pawns. **2. Develop** your pieces (knights, then bishops) to active squares. **3. Put your king in safety** by castling."
+   },
+   "board": {
+    "fen": "4k3/8/8/8/3PP3/8/8/4K3 w - - 0 1",
+    "caption": {
+     "fr": "Les quatre cases du centre : d4, e4, d5, e5.",
+     "en": "The four central squares: d4, e4, d5, e5."
+    },
+    "circles": [
+     [
+      "d4",
+      "green"
+     ],
+     [
+      "e4",
+      "green"
+     ],
+     [
+      "d5",
+      "blue"
+     ],
+     [
+      "e5",
+      "blue"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "Voici un bon début : les deux camps développent leurs pièces et se préparent à roquer.",
+    "en": "Here is a good start: both sides develop their pieces and prepare to castle."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bc4",
+     "Bc5",
+     "O-O",
+     "Nf6"
+    ],
+    "caption": {
+     "fr": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6",
+     "en": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6"
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "À éviter : sortir la **dame** trop tôt, **bouger plusieurs fois la même pièce**, faire trop de coups de pions, ou **oublier de roquer**. Ici les blancs ont perdu du temps avec leur dame, et les noirs se développent avec des coups utiles.",
+    "en": "To avoid: bringing the **queen** out too early, **moving the same piece several times**, making too many pawn moves, or **forgetting to castle**. Here White wasted time with the queen, while Black develops with useful moves."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Qh5",
+     "Nc6",
+     "Bc4",
+     "g6",
+     "Qf3",
+     "Nf6"
+    ],
+    "caption": {
+     "fr": "1.e4 e5 2.Qh5 Nc6 3.Bc4 g6 4.Qf3 Nf6 : la dame a bougé trois fois.",
+     "en": "1.e4 e5 2.Qh5 Nc6 3.Bc4 g6 4.Qf3 Nf6: the queen has moved three times."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "first-move",
+   "type": "mc",
+   "tag": "opening",
+   "prompt": {
+    "fr": "Quel est un bon premier coup, qui contrôle le centre ?",
+    "en": "Which is a good first move, controlling the centre?"
+   },
+   "hint": {
+    "fr": "Un pion central avance de deux cases.",
+    "en": "A central pawn advances two squares."
+   },
+   "explain": {
+    "fr": "1.e4 (ou 1.d4) prend le centre et ouvre des lignes pour le fou et la dame.",
+    "en": "1.e4 (or 1.d4) takes the centre and opens lines for the bishop and queen."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "options": [
+    "e4",
+    "a4",
+    "Nh3",
+    "h4"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "develop-knight",
+   "type": "find",
+   "tag": "opening",
+   "prompt": {
+    "fr": "Les blancs ont joué e4, les noirs e5. **Développe un cavalier** vers le centre.",
+    "en": "White played e4, Black e5. **Develop a knight** towards the centre."
+   },
+   "hint": {
+    "fr": "Les cavaliers sortent en f3 ou c3.",
+    "en": "Knights come out on f3 or c3."
+   },
+   "explain": {
+    "fr": "Nf3 ou Nc3 : le cavalier contrôle le centre. Nf3 attaque aussi le pion e5.",
+    "en": "Nf3 or Nc3: the knight controls the centre. Nf3 also attacks the e5 pawn."
+   },
+   "moves": [
+    "e4",
+    "e5"
+   ],
+   "solutions": [
+    "Nf3",
+    "Nc3"
+   ]
+  },
+  {
+   "id": "castle-now",
+   "type": "find",
+   "tag": "opening",
+   "prompt": {
+    "fr": "Tes pièces sont développées. **Mets ton roi à l'abri.**",
+    "en": "Your pieces are developed. **Put your king in safety.**"
+   },
+   "hint": {
+    "fr": "Le roi va de deux cases vers la tour h1.",
+    "en": "The king moves two squares towards the h1 rook."
+   },
+   "explain": {
+    "fr": "O-O : le roi est à l'abri en g1 et la tour h1 est activée en f1.",
+    "en": "O-O: the king is safe on g1 and the h1 rook is activated on f1."
+   },
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5"
+   ],
+   "solutions": [
+    "O-O"
+   ]
+  },
+  {
+   "id": "early-queen",
+   "type": "mc",
+   "tag": "opening",
+   "prompt": {
+    "fr": "Pourquoi 2.Qh5 est-il discutable ?",
+    "en": "Why is 2.Qh5 questionable?"
+   },
+   "hint": {
+    "fr": "Les pièces mineures adverses peuvent l'attaquer.",
+    "en": "The opponent's minor pieces can attack her."
+   },
+   "explain": {
+    "fr": "La dame sort trop tôt : elle perd du temps à fuir, pendant que l'adversaire développe ses pièces.",
+    "en": "The queen comes out too early: she loses time running away while the opponent develops."
+   },
+   "moves": [
+    "e4",
+    "e5",
+    "Qh5"
+   ],
+   "options": [
+    {
+     "fr": "La dame sort trop tôt et perdra du temps",
+     "en": "The queen comes out too early and will lose time"
+    },
+    {
+     "fr": "Elle est trop lente",
+     "en": "She is too slow"
+    },
+    {
+     "fr": "C'est un coup interdit",
+     "en": "It is an illegal move"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

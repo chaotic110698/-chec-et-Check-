@@ -1,0 +1,130 @@
+{
+ "id": "bishop",
+ "level": 1,
+ "title": {
+  "fr": "Le fou",
+  "en": "The bishop"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le **fou** se déplace en **diagonale**, d'autant de cases qu'il veut, tant que rien ne le bloque. Il vaut 3 points.",
+    "en": "The **bishop** moves **diagonally**, as many squares as it likes, as long as nothing blocks it. It is worth 3 points."
+   },
+   "board": {
+    "fen": "7k/8/8/8/4B3/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Essaie de déplacer le fou.",
+     "en": "Try moving the bishop."
+    },
+    "sandbox": "e4"
+   }
+  },
+  {
+   "text": {
+    "fr": "Un fou reste **toute la partie sur la même couleur de cases**. Chaque camp a donc un fou de cases claires et un fou de cases foncées : ils se complètent.",
+    "en": "A bishop stays **on the same square colour for the whole game**. So each side has a light-squared bishop and a dark-squared bishop: they complement each other."
+   },
+   "board": {
+    "fen": "4k3/8/8/8/8/8/8/2B1KB2 w - - 0 1",
+    "caption": {
+     "fr": "Le fou c1 (cases foncées) et le fou f1 (cases claires).",
+     "en": "The c1 bishop (dark squares) and the f1 bishop (light squares)."
+    },
+    "arrows": [
+     [
+      "c1",
+      "h6",
+      "blue"
+     ],
+     [
+      "f1",
+      "a6",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "reach-bishop",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque toutes les cases où le fou peut aller.",
+    "en": "Mark every square the bishop can go to."
+   },
+   "hint": {
+    "fr": "Quatre diagonales partent du fou. Le roi blanc en g1 en bloque une.",
+    "en": "Four diagonals start from the bishop. The white king on g1 blocks one."
+   },
+   "explain": {
+    "fr": "Le fou voit les quatre diagonales, mais s'arrête devant son propre roi en g1 : il peut aller en e3 et f2, pas en g1.",
+    "en": "The bishop sees all four diagonals but stops before its own king on g1: it can go to e3 and f2, not g1."
+   },
+   "fen": "6k1/8/8/8/3B4/8/8/6K1 w - - 0 1",
+   "square": "d4"
+  },
+  {
+   "id": "capture-rook-bishop",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Capture la tour noire avec ton fou.",
+    "en": "Capture the black rook with your bishop."
+   },
+   "hint": {
+    "fr": "Le fou b3 regarde vers le haut à droite : b3, c4, d5, e6…",
+    "en": "The b3 bishop looks up and to the right: b3, c4, d5, e6…"
+   },
+   "explain": {
+    "fr": "Bxe6+ prend une tour et donne même échec : la diagonale continue vers g8.",
+    "en": "Bxe6+ wins a rook and even gives check: the diagonal continues to g8."
+   },
+   "fen": "6k1/8/4r3/8/8/1B6/8/6K1 w - - 0 1",
+   "solutions": [
+    "Bxe6"
+   ]
+  },
+  {
+   "id": "colour-locked",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Le fou en c1 est sur une case foncée. Pourra-t-il un jour aller en f1 (cercle rouge) ?",
+    "en": "The bishop on c1 stands on a dark square. Will it ever be able to reach f1 (red circle)?"
+   },
+   "hint": {
+    "fr": "Une case claire ou une case foncée ?",
+    "en": "A light or a dark square?"
+   },
+   "explain": {
+    "fr": "f1 est une case claire : un fou de cases foncées n'y ira jamais.",
+    "en": "f1 is a light square: a dark-squared bishop will never get there."
+   },
+   "fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
+   "circles": [
+    [
+     "c1",
+     "blue"
+    ],
+    [
+     "f1",
+     "red"
+    ]
+   ],
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  }
+ ]
+}

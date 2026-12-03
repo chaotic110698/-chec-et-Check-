@@ -1,0 +1,166 @@
+{
+ "id": "king",
+ "level": 1,
+ "title": {
+  "fr": "Le roi",
+  "en": "The king"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le **roi** se déplace d'**une seule case** dans toutes les directions. C'est la pièce la plus importante : on ne peut pas la capturer, mais si elle est attaquée sans issue, la partie est perdue. Il ne vaut pas de points car on ne peut jamais l'échanger.",
+    "en": "The **king** moves **one square** in any direction. It is the most important piece: it cannot be captured, but if it is attacked with no way out, the game is lost. It has no point value because it can never be traded."
+   },
+   "board": {
+    "fen": "k7/8/8/7r/3K4/8/8/8 w - - 0 1",
+    "caption": {
+     "fr": "Le roi ne peut pas aller sur une case attaquée : la tour noire contrôle toute la 5e rangée.",
+     "en": "The king cannot step onto an attacked square: the black rook controls the whole 5th rank."
+    },
+    "circles": [
+     [
+      "c5",
+      "red"
+     ],
+     [
+      "d5",
+      "red"
+     ],
+     [
+      "e5",
+      "red"
+     ]
+    ],
+    "sandbox": "d4"
+   }
+  },
+  {
+   "text": {
+    "fr": "Deux rois ne peuvent jamais être **côte à côte** : chacun attaquerait l'autre. Le roi peut capturer une pièce adverse, à condition qu'elle ne soit pas protégée.",
+    "en": "Two kings can never stand **next to each other**: each would attack the other. The king may capture an enemy piece, as long as it is not protected."
+   },
+   "board": {
+    "fen": "8/8/8/3k4/8/3K4/8/8 w - - 0 1",
+    "caption": {
+     "fr": "La case d4 est interdite aux deux rois.",
+     "en": "The square d4 is forbidden to both kings."
+    },
+    "circles": [
+     [
+      "d4",
+      "red"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "reach-king",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque les cases où le roi blanc peut aller.",
+    "en": "Mark the squares the white king can go to."
+   },
+   "hint": {
+    "fr": "Il a 8 voisines, mais la tour noire en h5 en contrôle 3.",
+    "en": "It has 8 neighbours, but the black rook on h5 controls 3 of them."
+   },
+   "explain": {
+    "fr": "Le roi ne peut pas aller en c5, d5 ni e5 (attaquées par la tour). Il reste c3, d3, e3, c4 et e4.",
+    "en": "The king cannot go to c5, d5 or e5 (attacked by the rook). That leaves c3, d3, e3, c4 and e4."
+   },
+   "fen": "k7/8/8/7r/3K4/8/8/8 w - - 0 1",
+   "square": "d4"
+  },
+  {
+   "id": "king-captures",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Capture le pion noir avec ton roi.",
+    "en": "Capture the black pawn with your king."
+   },
+   "hint": {
+    "fr": "Le pion est juste en dessous de ton roi.",
+    "en": "The pawn is right below your king."
+   },
+   "explain": {
+    "fr": "Kxd3 : le pion n'est pas protégé, le roi peut le prendre sans danger.",
+    "en": "Kxd3: the pawn is not protected, so the king can take it safely."
+   },
+   "fen": "k7/8/8/8/3K4/3p4/8/8 w - - 0 1",
+   "solutions": [
+    "Kxd3"
+   ]
+  },
+  {
+   "id": "king-attacked",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Le roi blanc peut-il aller sur la case e5 (cercle rouge) ?",
+    "en": "Can the white king go to e5 (red circle)?"
+   },
+   "hint": {
+    "fr": "Regarde la tour noire.",
+    "en": "Look at the black rook."
+   },
+   "explain": {
+    "fr": "Non : la tour noire attaque e5. Un roi ne peut jamais aller sur une case attaquée.",
+    "en": "No: the black rook attacks e5. A king can never move onto an attacked square."
+   },
+   "fen": "k7/8/8/7r/3K4/8/8/8 w - - 0 1",
+   "circles": [
+    [
+     "e5",
+     "red"
+    ]
+   ],
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "king-step",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "De combien de cases le roi peut-il avancer à chaque coup ?",
+    "en": "How many squares can the king move each turn?"
+   },
+   "hint": {
+    "fr": "C'est la pièce la plus lente.",
+    "en": "It is the slowest piece."
+   },
+   "explain": {
+    "fr": "D'une seule case, dans n'importe quelle direction.",
+    "en": "One square only, in any direction."
+   },
+   "options": [
+    {
+     "fr": "Une seule",
+     "en": "Just one"
+    },
+    {
+     "fr": "Autant qu'il veut en ligne droite",
+     "en": "As many as it wants in a straight line"
+    },
+    {
+     "fr": "Deux",
+     "en": "Two"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

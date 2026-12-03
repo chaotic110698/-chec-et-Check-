@@ -1,0 +1,167 @@
+{
+ "id": "enpassant",
+ "level": 1,
+ "title": {
+  "fr": "La prise en passant",
+  "en": "En passant"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un pion qui avance de **deux cases** peut échapper à la capture d'un pion adverse. La **prise en passant** corrige cela : le pion adverse peut le prendre **comme s'il n'avait avancé que d'une case**.",
+    "en": "A pawn that advances **two squares** could escape capture by an enemy pawn. **En passant** fixes this: the enemy pawn may capture it **as if it had advanced only one square**."
+   },
+   "board": {
+    "fen": "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1",
+    "caption": {
+     "fr": "Les noirs vont jouer d7-d5, juste à côté du pion e5 blanc.",
+     "en": "Black is going to play d7-d5, right next to the white e5 pawn."
+    },
+    "arrows": [
+     [
+      "d7",
+      "d5",
+      "blue"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "La prise n'est possible que **tout de suite**, au coup suivant. Le pion capturé est retiré, et le pion qui prend arrive sur la case que l'autre a **traversée**.",
+    "en": "The capture is only possible **immediately**, on the very next move. The captured pawn is removed, and the capturing pawn lands on the square the other one **passed over**."
+   },
+   "board": {
+    "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+    "caption": {
+     "fr": "Essaie : e5 prend en d6, et le pion d5 disparaît.",
+     "en": "Try it: e5 captures on d6, and the d5 pawn disappears."
+    },
+    "arrows": [
+     [
+      "e5",
+      "d6",
+      "green"
+     ]
+    ],
+    "sandbox": "e5"
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ep-white",
+   "type": "find",
+   "tag": "enpassant",
+   "prompt": {
+    "fr": "Les noirs viennent de jouer d7-d5. **Prends en passant.**",
+    "en": "Black has just played d7-d5. **Capture en passant.**"
+   },
+   "hint": {
+    "fr": "Ton pion e5 va sur la case que le pion noir a traversée.",
+    "en": "Your e5 pawn goes to the square the black pawn passed over."
+   },
+   "explain": {
+    "fr": "exd6 : ton pion arrive en d6 et le pion d5 est retiré de l'échiquier.",
+    "en": "exd6: your pawn lands on d6 and the d5 pawn is removed from the board."
+   },
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+   "solutions": [
+    "exd6"
+   ]
+  },
+  {
+   "id": "ep-black",
+   "type": "find",
+   "tag": "enpassant",
+   "prompt": {
+    "fr": "Les blancs viennent de jouer e2-e4. Tu es les noirs : **prends en passant.**",
+    "en": "White has just played e2-e4. You are Black: **capture en passant.**"
+   },
+   "hint": {
+    "fr": "Ton pion d4 va sur e3.",
+    "en": "Your d4 pawn goes to e3."
+   },
+   "explain": {
+    "fr": "dxe3 : le pion noir arrive en e3 et le pion e4 blanc disparaît.",
+    "en": "dxe3: the black pawn lands on e3 and the white e4 pawn disappears."
+   },
+   "fen": "4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1",
+   "solutions": [
+    "dxe3"
+   ]
+  },
+  {
+   "id": "ep-reach",
+   "type": "reach",
+   "tag": "enpassant",
+   "prompt": {
+    "fr": "Marque toutes les cases où le pion e5 peut aller.",
+    "en": "Mark every square the e5 pawn can go to."
+   },
+   "hint": {
+    "fr": "Avancer, et une prise en passant.",
+    "en": "Advance, and one en passant capture."
+   },
+   "explain": {
+    "fr": "e6 en avançant, et d6 en prenant en passant.",
+    "en": "e6 by advancing, and d6 by capturing en passant."
+   },
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+   "square": "e5"
+  },
+  {
+   "id": "ep-late",
+   "type": "mc",
+   "tag": "enpassant",
+   "prompt": {
+    "fr": "Le pion d5 est déjà là depuis longtemps. Les blancs peuvent-ils prendre en passant ?",
+    "en": "The d5 pawn has been there for a long time. May White capture en passant?"
+   },
+   "hint": {
+    "fr": "Il faut que le pion vienne juste d'avancer de deux cases.",
+    "en": "The pawn must have just advanced two squares."
+   },
+   "explain": {
+    "fr": "Non : la prise en passant n'est possible que juste après l'avance de deux cases.",
+    "en": "No: en passant is only possible right after the two-square advance."
+   },
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - - 0 1",
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "ep-which",
+   "type": "mc",
+   "tag": "enpassant",
+   "prompt": {
+    "fr": "Après exd6 en passant, quel pion est retiré de l'échiquier ?",
+    "en": "After exd6 en passant, which pawn is removed from the board?"
+   },
+   "hint": {
+    "fr": "Ce n'est pas celui sur la case d'arrivée.",
+    "en": "It is not the one on the landing square."
+   },
+   "explain": {
+    "fr": "Le pion d5 : celui qui vient d'avancer de deux cases.",
+    "en": "The d5 pawn: the one that has just advanced two squares."
+   },
+   "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+   "options": [
+    "d6",
+    "d5",
+    "e5"
+   ],
+   "answer": 1
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+# CLAUDE.md — conventions du projet
+
+Site statique **bilingue FR/EN** pour apprendre les échecs de zéro à ~2200 Elo, hébergé sur **GitHub Pages**, mobile d'abord, PWA hors-ligne. L'utilisateur ne code pas : Claude écrit tout, explique brièvement ses choix et teste lui-même.
+
+## Règles d'or
+1. **100 % statique**, chemins **relatifs** uniquement (le site vit sous `/nom-du-depot/`). Aucun CDN : tout est dans `lib/`.
+2. **JS en modules ES natifs**, pas de build. Node n'est utilisé que pour les outils (`tools/`).
+3. **Aucun texte en dur** dans le code ou le HTML : interface dans `i18n/fr.json` + `i18n/en.json` (mêmes clés), contenu pédagogique dans `data/` avec champs `{ "fr": "...", "en": "..." }`.
+4. **Notation** : lettres anglaises (K Q R B N) partout, dans les deux langues (c'est ce que produit chess.js). Les coups sont identiques FR/EN, seuls les textes changent.
+5. **Qualité du contenu (règle stricte)** : toute position et toute ligne est validée par `node tools/validate.js` **avant chaque commit**. Pas d'invention pour les ouvertures : lignes théoriques connues seulement ; signaler ce dont on n'est pas sûr au lieu de l'inventer.
+6. Licence **GPL-3.0-or-later** (`LICENSE`, page Crédits). Tout nouvel élément tiers : vérifier la licence, la copier dans `licenses/`, l'ajouter à `data/credits.json` + clés `credits.item.*` dans les deux i18n.
+7. Accessibilité : contraste, cibles tactiles ≥ 44 px, navigation clavier (le plateau se pilote aux flèches + Entrée), `aria-live` pour les retours.
+
+## Structure
+```
+index.html level.html lesson.html lexicon.html progress.html settings.html credits.html   pages (coquilles vides, tout est rendu par JS)
+sw.js  manifest.webmanifest  precache.json (généré)   PWA / hors-ligne
+js/app.js          coquille commune (langue, thème, en-tête, SW)
+js/i18n.js         t(clé), L({fr,en}), détection de langue
+js/storage.js      progression localStorage + export/import JSON
+js/board.js        plateau = chessground + chess.js (positionOf accepte fen OU moves)
+js/exercise.js     moteur d'exercices : find, line, reach, tap, mc
+js/glossary.js     soulignement automatique des termes du lexique + infobulle
+js/dom.js sound.js paths.js theme-init.js
+js/pages/*.js      une page = un fichier
+css/style.css      thème clair/sombre via variables CSS
+data/levels.json   les 6 niveaux (titre, Elo, liste ordonnée des leçons, statut ready|soon)
+data/levelN/<id>.json   leçons ; data/levelN/quiz.json = quiz de fin de niveau
+data/lexicon/*.json     lexique (index.json liste les fichiers)
+data/credits.json
+i18n/fr.json en.json
+lib/               chessground, chess.js, stockfish (vendorisés)   licenses/
+tools/validate.js  porte de qualité (obligatoire avant commit)
+tools/build-precache.js  génère precache.json (appelé par validate.js)
+tools/smoke-test.cjs     test E2E Playwright (mobile, hors-ligne, FR/EN) — voir README
+```
+
+## Formats de données
+**Leçon** : `{ id, level, title{fr,en}, sections:[{ heading?, text{fr,en}, board?:{ fen | moves, orientation?, arrows?, circles?, sandbox?, caption? } }], exercises:[...] }` — 3 à 10 exercices.
+- `text` accepte `**gras**`, `*italique*`, listes `- `, paragraphes séparés par une ligne vide.
+- `board.moves` = liste de coups SAN depuis la position initiale (vérifiés) ; `board.sandbox:"d4"` = la pièce de cette case se déplace librement.
+- `arrows: [["e2","e4","green"]]`, `circles: [["e4","red"]]` (couleurs : green, red, blue, yellow).
+
+**Exercice** (commun) : `id` (unique), `type`, `tag` (clé de `tags.*` dans i18n, sert aux points faibles), `prompt`, `hint`, `explain` (tous `{fr,en}`).
+- `find` : `fen`|`moves` + `solutions:["Nf3"]` **ou** `goal:"mate"` (tout mat accepté).
+- `line` : `fen` + `line:["e4","e5","Nf3"]` (le joueur joue les coups pairs, l'app répond).
+- `reach` : `fen` + `square` → marquer toutes les cases atteignables (la réponse est **calculée** par chess.js).
+- `tap` : `targets:["e4"]`, `fen` (placement seul accepté), `orientation?`.
+- `mc` : `options:[...]` (chaînes neutres ou `{fr,en}`), `answer` (index), `fen?`, `expect?:{status}` (vérifié par validate.js : checkmate|stalemate|check|none).
+
+**Lexique** : `{ id, fen|moves?, expect?, arrows?, circles?, see?:[ids], fr:{term,def,alt?,example?,noPlural?}, en:{…} }`. `alt` = variantes reconnues par les infobulles. Minimum 120 entrées.
+
+## Workflow
+1. Écrire/modifier du contenu ou du code.
+2. `node tools/validate.js` → doit afficher `✓ OK`.
+3. Tester : `python3 -m http.server` (depuis le dossier **parent** du dépôt, pour tester sous un sous-chemin), puis `node tools/smoke-test.cjs <url>`.
+4. Commit clair (FR ou EN), branche de travail `claude/chess-learning-site-xmi107`. Pas de PR sans demande.
+5. Fin de phase : résumé en français (fait / à vérifier par l'utilisateur) et **attendre son feu vert** avant la phase suivante.
+
+## Le plan (6 niveaux, Elo indicatif)
+1. Les bases (0–800) · 2. Tactique (800–1200) · 3. Finales et ouvertures de base (1200–1500) · 4. Ouvertures sérieuses avec comment les contrer, mode entraînement, répétition espacée (1500–1800) · 5. Stratégie (1800–2000) · 6. Avancé (2000–2200+).
+Chaque leçon : explication courte + position interactive + 3 à 10 exercices vérifiés (indice + solution commentée). Quiz de fin de niveau → déverrouille le suivant (déverrouillage manuel possible).
+
+## Phases
+- **Phase 1 (faite)** : squelette, i18n, plateau, hub, lexique (≥120), infobulles, PWA, déploiement, niveau 1 complet.
+- **Phase 2** : niveau 2 (tactique) + puzzles Lichess (CC0, JSON compacts par thème, `data/puzzles/`) + jouer contre Stockfish (`lib/stockfish`, lite mono-thread, analyse après partie).
+- **Phase 3** : niveaux 3 à 6 un par un + mode répertoire d'ouvertures (explorateur d'arbre, entraînement, répétition espacée).

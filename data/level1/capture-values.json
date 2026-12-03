@@ -1,0 +1,155 @@
+{
+ "id": "capture-values",
+ "level": 1,
+ "title": {
+  "fr": "Prendre et la valeur des pièces",
+  "en": "Capturing and piece values"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Pour **capturer**, on pose sa pièce sur la case d'une pièce adverse, qui est retirée du jeu. Pour savoir si une capture est bonne, on compte : **pion 1, cavalier 3, fou 3, tour 5, dame 9**.",
+    "en": "To **capture**, you put your piece on the square of an enemy piece, which is removed from the game. To know whether a capture is good, you count: **pawn 1, knight 3, bishop 3, rook 5, queen 9**."
+   },
+   "board": {
+    "fen": "8/8/8/8/8/8/8/QRBNP3",
+    "caption": {
+     "fr": "Dame 9, tour 5, fou 3, cavalier 3, pion 1.",
+     "en": "Queen 9, rook 5, bishop 3, knight 3, pawn 1."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Si la pièce que tu prends est **protégée**, l'adversaire peut reprendre : c'est un **échange**. Il est bon si tu gagnes plus que tu ne perds.",
+    "en": "If the piece you take is **protected**, the opponent can recapture: that is a **trade**. It is good if you win more than you lose."
+   },
+   "board": {
+    "fen": "4k3/8/3p4/4r3/8/3N4/8/4K3 w - - 0 1",
+    "caption": {
+     "fr": "Nxe5 dxe5 : tu donnes un cavalier (3) et tu gagnes une tour (5). Bilan : +2.",
+     "en": "Nxe5 dxe5: you give a knight (3) and win a rook (5). Net: +2."
+    },
+    "arrows": [
+     [
+      "d3",
+      "e5",
+      "green"
+     ],
+     [
+      "d6",
+      "e5",
+      "red"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "value-rook",
+   "type": "mc",
+   "tag": "values",
+   "prompt": {
+    "fr": "Combien vaut une tour ?",
+    "en": "How much is a rook worth?"
+   },
+   "hint": {
+    "fr": "Entre un fou et une dame.",
+    "en": "Between a bishop and a queen."
+   },
+   "explain": {
+    "fr": "Tour = 5 points.",
+    "en": "Rook = 5 points."
+   },
+   "options": [
+    "3",
+    "5",
+    "9"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "rook-vs-minors",
+   "type": "mc",
+   "tag": "values",
+   "prompt": {
+    "fr": "Qu'est-ce qui vaut le plus : une tour, ou un fou et un cavalier ?",
+    "en": "Which is worth more: a rook, or a bishop and a knight?"
+   },
+   "hint": {
+    "fr": "Additionne : 3 + 3.",
+    "en": "Add up: 3 + 3."
+   },
+   "explain": {
+    "fr": "Fou + cavalier = 6 points, une tour = 5. Les deux pièces valent un peu plus.",
+    "en": "Bishop + knight = 6 points, a rook = 5. The two pieces are worth a bit more."
+   },
+   "options": [
+    {
+     "fr": "Une tour",
+     "en": "A rook"
+    },
+    {
+     "fr": "Un fou et un cavalier",
+     "en": "A bishop and a knight"
+    },
+    {
+     "fr": "Pareil",
+     "en": "The same"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "good-trade",
+   "type": "mc",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Prendre la tour e5 avec le cavalier est-il une bonne idée, même si elle est protégée par un pion ?",
+    "en": "Is taking the e5 rook with the knight a good idea, even though a pawn protects it?"
+   },
+   "hint": {
+    "fr": "Compare ce que tu gagnes et ce que tu perds.",
+    "en": "Compare what you win and what you lose."
+   },
+   "explain": {
+    "fr": "Oui : un cavalier (3) contre une tour (5), tu gagnes 2 points.",
+    "en": "Yes: a knight (3) for a rook (5), you gain 2 points."
+   },
+   "fen": "4k3/8/3p4/4r3/8/3N4/8/4K3 w - - 0 1",
+   "options": [
+    {
+     "fr": "Oui, on gagne 5 en perdant 3",
+     "en": "Yes, we win 5 and lose 3"
+    },
+    {
+     "fr": "Non, le cavalier est perdu pour rien",
+     "en": "No, the knight is lost for nothing"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "best-capture",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Plusieurs captures sont possibles. Choisis celle qui **rapporte le plus**.",
+    "en": "Several captures are possible. Pick the one that **gains the most**."
+   },
+   "hint": {
+    "fr": "La dame vaut plus que la tour. Les deux se protègent l'une l'autre.",
+    "en": "The queen is worth more than the rook. They protect each other."
+   },
+   "explain": {
+    "fr": "Nxd5 : on gagne la dame (9) pour un cavalier (3) après Rxd5. Nxf5 gagnerait seulement une tour.",
+    "en": "Nxd5: we win the queen (9) for a knight (3) after Rxd5. Nxf5 would win only a rook."
+   },
+   "fen": "4k3/8/8/3q1r2/8/4N3/8/4K3 w - - 0 1",
+   "solutions": [
+    "Nxd5"
+   ]
+  }
+ ]
+}

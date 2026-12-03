@@ -1,0 +1,146 @@
+{
+ "id": "check",
+ "level": 1,
+ "title": {
+  "fr": "L'échec",
+  "en": "Check"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Quand une pièce attaque le roi adverse, on dit qu'il est en **échec**. On l'annonce par « échec ! » (ou « + » dans la notation). Le joueur en échec **doit** immédiatement parer la menace : il n'a pas le droit de jouer autre chose.",
+    "en": "When a piece attacks the enemy king, the king is in **check**. It is announced as \"check!\" (or \"+\" in notation). The player in check **must** parry the threat immediately: no other move is allowed."
+   },
+   "board": {
+    "fen": "4k3/8/8/8/8/8/4R3/4K3 b - - 0 1",
+    "caption": {
+     "fr": "La tour blanche donne échec au roi noir.",
+     "en": "The white rook gives check to the black king."
+    },
+    "arrows": [
+     [
+      "e2",
+      "e8",
+      "red"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "Il y a **trois façons** de parer un échec : **déplacer le roi** sur une case sûre, **capturer** la pièce qui attaque, ou **s'interposer** entre elle et le roi (impossible contre un cavalier, qui saute).",
+    "en": "There are **three ways** to answer a check: **move the king** to a safe square, **capture** the attacking piece, or **block** between it and the king (impossible against a knight, which jumps)."
+   },
+   "board": {
+    "fen": "4k3/8/8/1B6/8/8/8/4K3 b - - 0 1",
+    "caption": {
+     "fr": "Ici, le roi noir peut aller en d8, e7, f7 ou f8.",
+     "en": "Here the black king can go to d8, e7, f7 or f8."
+    },
+    "arrows": [
+     [
+      "b5",
+      "e8",
+      "red"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "escape-check",
+   "type": "find",
+   "tag": "check",
+   "prompt": {
+    "fr": "Tu joues les noirs et ton roi est en échec. **Déplace ton roi** sur une case sûre.",
+    "en": "You play Black and your king is in check. **Move your king** to a safe square."
+   },
+   "hint": {
+    "fr": "Le fou attaque la diagonale b5-e8. Évite-la.",
+    "en": "The bishop attacks the b5–e8 diagonal. Avoid it."
+   },
+   "explain": {
+    "fr": "Quatre cases sont sûres : d8, e7, f7, f8. En d7, le fou t'attaquerait encore.",
+    "en": "Four squares are safe: d8, e7, f7, f8. On d7 the bishop would still attack you."
+   },
+   "fen": "4k3/8/8/1B6/8/8/8/4K3 b - - 0 1",
+   "solutions": [
+    "Kd8",
+    "Ke7",
+    "Kf7",
+    "Kf8"
+   ]
+  },
+  {
+   "id": "capture-checker",
+   "type": "find",
+   "tag": "check",
+   "prompt": {
+    "fr": "Ton roi blanc est en échec. **Capture la pièce** qui le menace.",
+    "en": "Your white king is in check. **Capture the piece** that is attacking it."
+   },
+   "hint": {
+    "fr": "Le fou noir est en c3. Qui peut le prendre ?",
+    "en": "The black bishop is on c3. Who can take it?"
+   },
+   "explain": {
+    "fr": "Nxc3 : le cavalier prend le fou et l'échec disparaît.",
+    "en": "Nxc3: the knight takes the bishop and the check disappears."
+   },
+   "fen": "4k3/8/8/8/8/2b5/4N3/4K3 w - - 0 1",
+   "solutions": [
+    "Nxc3"
+   ]
+  },
+  {
+   "id": "block-check",
+   "type": "find",
+   "tag": "check",
+   "prompt": {
+    "fr": "Ton roi blanc est en échec par la tour noire. **Interpose** ton fou.",
+    "en": "Your white king is in check from the black rook. **Block** with your bishop."
+   },
+   "hint": {
+    "fr": "Place le fou entre la tour e8 et ton roi e1, sur la colonne e.",
+    "en": "Put the bishop between the e8 rook and your e1 king, on the e-file."
+   },
+   "explain": {
+    "fr": "Be3 coupe la colonne e : la tour ne voit plus le roi.",
+    "en": "Be3 cuts the e-file: the rook can no longer see the king."
+   },
+   "fen": "4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1",
+   "solutions": [
+    "Be3"
+   ]
+  },
+  {
+   "id": "ignore-check",
+   "type": "mc",
+   "tag": "check",
+   "prompt": {
+    "fr": "Peut-on ignorer un échec et jouer un autre coup ?",
+    "en": "May you ignore a check and play another move?"
+   },
+   "hint": {
+    "fr": "Le roi ne doit jamais rester attaqué.",
+    "en": "The king must never be left attacked."
+   },
+   "explain": {
+    "fr": "Non : il faut toujours parer l'échec tout de suite.",
+    "en": "No: you must always answer the check immediately."
+   },
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  }
+ ]
+}

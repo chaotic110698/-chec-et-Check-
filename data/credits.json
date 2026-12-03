@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "chessground",
+      "name": "chessground",
+      "version": "9.2.1",
+      "author": "Lichess contributors (lichess-org)",
+      "license": "GPL-3.0-or-later",
+      "url": "https://github.com/lichess-org/chessground",
+      "file": "licenses/chessground-GPL-3.0.txt"
+    },
+    {
+      "id": "chessjs",
+      "name": "chess.js",
+      "version": "1.4.0",
+      "author": "Jeff Hlywa",
+      "license": "BSD-2-Clause",
+      "url": "https://github.com/jhlywa/chess.js",
+      "file": "licenses/chess.js-BSD-2-Clause.txt"
+    },
+    {
+      "id": "stockfish",
+      "name": "Stockfish.js (Stockfish 19, lite, single-thread)",
+      "version": "19.0.1",
+      "author": "Nathan Rugg; The Stockfish developers",
+      "license": "GPL-3.0-or-later",
+      "url": "https://github.com/nmrugg/stockfish.js",
+      "file": "licenses/stockfish-GPL-3.0.txt"
+    },
+    {
+      "id": "pieces",
+      "name": "cburnett piece set",
+      "author": "Colin M. L. Burnett (via Lichess)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces",
+      "file": "licenses/cburnett-pieces.txt"
+    },
+    {
+      "id": "puzzles",
+      "name": "Lichess puzzle database",
+      "author": "Lichess.org",
+      "license": "CC0 1.0",
+      "url": "https://database.lichess.org/#puzzles"
+    }
+  ]
+}

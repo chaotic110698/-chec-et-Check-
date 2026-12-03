@@ -1,0 +1,193 @@
+{
+ "id": "board",
+ "level": 1,
+ "title": {
+  "fr": "L'échiquier",
+  "en": "The board"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "L'échiquier a **64 cases**, alternativement claires et foncées. On le place toujours avec une case **claire en bas à droite** de chaque joueur. Les blancs jouent en bas, les noirs en haut.",
+    "en": "The chessboard has **64 squares**, alternately light and dark. It is always placed with a **light square at each player's bottom right**. White plays at the bottom, Black at the top."
+   },
+   "board": {
+    "fen": "8/8/8/8/8/8/8/8",
+    "caption": {
+     "fr": "Un échiquier vide.",
+     "en": "An empty board."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Les lignes verticales sont les **colonnes**, notées **a à h**. Les lignes horizontales sont les **rangées**, numérotées **1 à 8**. Le nom d'une case, c'est sa colonne puis sa rangée : **e4**.",
+    "en": "The vertical lines are **files**, labelled **a to h**. The horizontal lines are **ranks**, numbered **1 to 8**. A square's name is its file then its rank: **e4**."
+   },
+   "board": {
+    "fen": "8/8/8/8/8/8/8/8",
+    "caption": {
+     "fr": "La colonne e, la rangée 4 et leur croisement : la case e4.",
+     "en": "The e-file, the 4th rank and where they meet: the square e4."
+    },
+    "arrows": [
+     [
+      "e1",
+      "e8",
+      "blue"
+     ],
+     [
+      "a4",
+      "h4",
+      "green"
+     ]
+    ],
+    "circles": [
+     [
+      "e4",
+      "red"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "Au départ, chaque camp a 16 pièces : 8 pions devant, et derrière eux roi, dame, deux tours, deux fous et deux cavaliers. La **dame** se place sur sa couleur : la dame blanche sur une case blanche (d1), la dame noire sur une case noire (d8).",
+    "en": "At the start, each side has 16 units: 8 pawns in front, and behind them a king, a queen, two rooks, two bishops and two knights. The **queen** starts on her own colour: the white queen on a light square (d1), the black queen on a dark square (d8)."
+   },
+   "board": {
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "caption": {
+     "fr": "La position initiale.",
+     "en": "The starting position."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "tap-e4",
+   "type": "tap",
+   "tag": "board",
+   "prompt": {
+    "fr": "Touche la case **e4**.",
+    "en": "Tap the square **e4**."
+   },
+   "hint": {
+    "fr": "Colonne e (la cinquième), rangée 4.",
+    "en": "File e (the fifth), rank 4."
+   },
+   "explain": {
+    "fr": "e4 est à l'intersection de la colonne e et de la rangée 4.",
+    "en": "e4 is where the e-file meets the 4th rank."
+   },
+   "fen": "8/8/8/8/8/8/8/8",
+   "targets": [
+    "e4"
+   ]
+  },
+  {
+   "id": "tap-a8",
+   "type": "tap",
+   "tag": "board",
+   "prompt": {
+    "fr": "Touche la case **a8**.",
+    "en": "Tap the square **a8**."
+   },
+   "hint": {
+    "fr": "C'est un coin, tout en haut à gauche pour les blancs.",
+    "en": "It is a corner, top left from White's side."
+   },
+   "explain": {
+    "fr": "a8 est le coin en haut à gauche (vu du côté des blancs).",
+    "en": "a8 is the top-left corner (from White's side)."
+   },
+   "fen": "8/8/8/8/8/8/8/8",
+   "targets": [
+    "a8"
+   ]
+  },
+  {
+   "id": "tap-g2-black",
+   "type": "tap",
+   "tag": "board",
+   "prompt": {
+    "fr": "Le plateau est vu du côté des **noirs**. Touche la case **g2**.",
+    "en": "The board is seen from **Black's** side. Tap the square **g2**."
+   },
+   "hint": {
+    "fr": "Lis les lettres et les chiffres sur les bords : ici ils sont inversés.",
+    "en": "Read the letters and numbers on the edges: here they are reversed."
+   },
+   "explain": {
+    "fr": "Les coordonnées restent les mêmes, c'est seulement la vue qui est retournée.",
+    "en": "The coordinates stay the same; only the view is flipped."
+   },
+   "fen": "8/8/8/8/8/8/8/8",
+   "targets": [
+    "g2"
+   ],
+   "orientation": "black"
+  },
+  {
+   "id": "colour-h1",
+   "type": "mc",
+   "tag": "board",
+   "prompt": {
+    "fr": "De quelle couleur est la case **h1** (cercle rouge) ?",
+    "en": "What colour is the square **h1** (red circle)?"
+   },
+   "hint": {
+    "fr": "Rappelle-toi : une case claire en bas à droite.",
+    "en": "Remember: a light square at the bottom right."
+   },
+   "explain": {
+    "fr": "h1 est en bas à droite pour les blancs, donc une case claire.",
+    "en": "h1 is at White's bottom right, so it is a light square."
+   },
+   "fen": "8/8/8/8/8/8/8/8",
+   "circles": [
+    [
+     "h1",
+     "red"
+    ]
+   ],
+   "options": [
+    {
+     "fr": "Claire",
+     "en": "Light"
+    },
+    {
+     "fr": "Foncée",
+     "en": "Dark"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "queen-start",
+   "type": "mc",
+   "tag": "board",
+   "prompt": {
+    "fr": "Sur quelle case la dame blanche commence-t-elle ?",
+    "en": "On which square does the white queen start?"
+   },
+   "hint": {
+    "fr": "Elle est sur sa couleur : case blanche.",
+    "en": "She starts on her own colour: a light square."
+   },
+   "explain": {
+    "fr": "La dame blanche est en d1, la dame noire en d8. Le roi est à côté, en e1 / e8.",
+    "en": "The white queen is on d1, the black queen on d8. The king is next to her, on e1 / e8."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "options": [
+    "d1",
+    "e1",
+    "d8",
+    "a1"
+   ],
+   "answer": 0
+  }
+ ]
+}

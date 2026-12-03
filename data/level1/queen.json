@@ -1,0 +1,128 @@
+{
+ "id": "queen",
+ "level": 1,
+ "title": {
+  "fr": "La dame",
+  "en": "The queen"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "La **dame** est la pièce la plus puissante : elle se déplace comme une **tour et un fou réunis** (en ligne droite et en diagonale). Elle vaut 9 points.",
+    "en": "The **queen** is the most powerful piece: it moves like a **rook and a bishop combined** (in straight lines and diagonally). It is worth 9 points."
+   },
+   "board": {
+    "fen": "7k/8/8/8/4Q3/8/8/K7 w - - 0 1",
+    "caption": {
+     "fr": "Déplace la dame partout où tu veux.",
+     "en": "Move the queen wherever you like."
+    },
+    "sandbox": "e4"
+   }
+  },
+  {
+   "text": {
+    "fr": "Attention : la dame est précieuse. La sortir trop tôt est dangereux, car l'adversaire peut l'attaquer avec des pièces moins chères et gagner du temps. Et ne la donne jamais pour un pion !",
+    "en": "Careful: the queen is precious. Bringing her out too early is risky, because the opponent can attack her with cheaper pieces and gain time. And never give her for a pawn!"
+   },
+   "board": {
+    "fen": "4k3/8/8/8/8/8/8/3QK3 w - - 0 1",
+    "caption": {
+     "fr": "Depuis d1, la dame voit la colonne et deux diagonales.",
+     "en": "From d1, the queen sees the file and two diagonals."
+    },
+    "arrows": [
+     [
+      "d1",
+      "d8",
+      "green"
+     ],
+     [
+      "d1",
+      "h5",
+      "green"
+     ],
+     [
+      "d1",
+      "a4",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "reach-queen",
+   "type": "reach",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Marque toutes les cases où la dame peut aller.",
+    "en": "Mark every square the queen can go to."
+   },
+   "hint": {
+    "fr": "Ses propres pions a3 et b2 la bloquent : regarde bien.",
+    "en": "Her own pawns on a3 and b2 block her: look carefully."
+   },
+   "explain": {
+    "fr": "Elle ne va qu'en a2 (le pion a3 est devant) et sur la 1re rangée jusqu'en f1 (le roi est en g1). Son pion b2 bloque la diagonale.",
+    "en": "She only goes to a2 (the a3 pawn is in front) and along the 1st rank up to f1 (the king is on g1). Her b2 pawn blocks the diagonal."
+   },
+   "fen": "6k1/8/8/8/8/P7/1P6/Q5K1 w - - 0 1",
+   "square": "a1"
+  },
+  {
+   "id": "capture-rook-queen",
+   "type": "find",
+   "tag": "captures",
+   "prompt": {
+    "fr": "Prends la tour noire avec ta dame.",
+    "en": "Take the black rook with your queen."
+   },
+   "hint": {
+    "fr": "Ta dame et la tour sont sur la même colonne.",
+    "en": "Your queen and the rook are on the same file."
+   },
+   "explain": {
+    "fr": "Qxd5+ : la dame prend une tour non protégée, et donne échec par la diagonale vers g8.",
+    "en": "Qxd5+: the queen takes an unprotected rook and gives check along the diagonal to g8."
+   },
+   "fen": "6k1/8/8/3r4/8/8/8/K2Q4 w - - 0 1",
+   "solutions": [
+    "Qxd5"
+   ]
+  },
+  {
+   "id": "queen-is",
+   "type": "mc",
+   "tag": "pieces",
+   "prompt": {
+    "fr": "Comment se déplace la dame ?",
+    "en": "How does the queen move?"
+   },
+   "hint": {
+    "fr": "Elle réunit deux autres pièces.",
+    "en": "She combines two other pieces."
+   },
+   "explain": {
+    "fr": "La dame = tour + fou : lignes droites et diagonales.",
+    "en": "Queen = rook + bishop: straight lines and diagonals."
+   },
+   "options": [
+    {
+     "fr": "Comme une tour et un fou réunis",
+     "en": "Like a rook and a bishop combined"
+    },
+    {
+     "fr": "Comme une tour et un cavalier réunis",
+     "en": "Like a rook and a knight combined"
+    },
+    {
+     "fr": "D'une seule case dans toutes les directions",
+     "en": "One square in every direction"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

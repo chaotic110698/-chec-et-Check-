@@ -1,0 +1,191 @@
+{
+ "id": "checkmate",
+ "level": 1,
+ "title": {
+  "fr": "L'échec et mat",
+  "en": "Checkmate"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Si le roi est en échec et qu'**aucune des trois parades** n'est possible, c'est **échec et mat** : la partie est terminée et le camp qui a donné mat **gagne**. C'est le but du jeu.",
+    "en": "If the king is in check and **none of the three answers** is possible, it is **checkmate**: the game is over and the side that gave mate **wins**. That is the goal of the game."
+   },
+   "board": {
+    "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+    "caption": {
+     "fr": "Le roi noir est en échec, et rien ne peut le sauver : échec et mat.",
+     "en": "The black king is in check and nothing can save it: checkmate."
+    },
+    "arrows": [
+     [
+      "g7",
+      "h8",
+      "red"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "Voici un vrai mat, le **mat du couloir** : la tour donne échec, et les pions du roi lui ferment toutes les cases de fuite.",
+    "en": "Here is a real mate, the **back-rank mate**: the rook gives check, and the king's own pawns close all its escape squares."
+   },
+   "board": {
+    "fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+    "caption": {
+     "fr": "Le roi ne peut ni fuir, ni capturer la tour, ni s'interposer.",
+     "en": "The king can neither flee, capture the rook, nor block."
+    },
+    "arrows": [
+     [
+      "a8",
+      "g8",
+      "red"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "Le mat le plus court du jeu s'appelle le **mat du fou** : en 2 coups seulement. Il arrive quand on affaiblit son roi dès le début.",
+    "en": "The shortest mate in chess is called the **fool's mate**: just 2 moves. It happens when you weaken your own king at the very start."
+   },
+   "board": {
+    "moves": [
+     "f3",
+     "e5",
+     "g4",
+     "Qh4#"
+    ],
+    "caption": {
+     "fr": "1.f3 e5 2.g4 Qh4#",
+     "en": "1.f3 e5 2.g4 Qh4#"
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "is-mate",
+   "type": "mc",
+   "tag": "mate",
+   "prompt": {
+    "fr": "Est-ce un échec et mat ? (les noirs sont au trait)",
+    "en": "Is it checkmate? (Black to move)"
+   },
+   "hint": {
+    "fr": "Compte les cases de fuite du roi noir.",
+    "en": "Count the black king's escape squares."
+   },
+   "explain": {
+    "fr": "Oui : le roi est en échec, g7/f7/h7 sont occupées par ses pions, f8 et h8 sont attaquées par la tour. Personne ne peut capturer la tour ni s'interposer.",
+    "en": "Yes: the king is in check, g7/f7/h7 are occupied by its pawns, f8 and h8 are attacked by the rook. Nobody can capture the rook or block."
+   },
+   "fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1",
+   "expect": {
+    "status": "checkmate"
+   },
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "not-mate",
+   "type": "mc",
+   "tag": "mate",
+   "prompt": {
+    "fr": "Et ici, est-ce un échec et mat ?",
+    "en": "And here, is it checkmate?"
+   },
+   "hint": {
+    "fr": "Le pion h7 manque : le roi a-t-il une case ?",
+    "en": "The h7 pawn is missing: does the king have a square?"
+   },
+   "explain": {
+    "fr": "Non : le roi est en échec mais peut s'enfuir en h7. Ce n'est qu'un échec.",
+    "en": "No: the king is in check but can escape to h7. It is only a check."
+   },
+   "fen": "R5k1/5pp1/8/8/8/8/8/6K1 b - - 0 1",
+   "expect": {
+    "status": "check"
+   },
+   "options": [
+    {
+     "fr": "Oui",
+     "en": "Yes"
+    },
+    {
+     "fr": "Non",
+     "en": "No"
+    }
+   ],
+   "answer": 1
+  },
+  {
+   "id": "mate1-rook",
+   "type": "find",
+   "tag": "mate",
+   "prompt": {
+    "fr": "Trouve le **mat en 1 coup** pour les blancs.",
+    "en": "Find **mate in 1** for White."
+   },
+   "hint": {
+    "fr": "Les pions noirs enferment leur roi : la rangée 8 est ouverte.",
+    "en": "The black pawns lock their own king in: the 8th rank is open."
+   },
+   "explain": {
+    "fr": "Ra8# : mat du couloir, le roi n'a aucune fuite.",
+    "en": "Ra8#: back-rank mate, the king has no escape."
+   },
+   "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "mate1-queen",
+   "type": "find",
+   "tag": "mate",
+   "prompt": {
+    "fr": "Trouve le **mat en 1 coup** : ton roi est tout près.",
+    "en": "Find **mate in 1**: your king is close by."
+   },
+   "hint": {
+    "fr": "La dame doit donner échec sur la 8e rangée.",
+    "en": "The queen must check along the 8th rank."
+   },
+   "explain": {
+    "fr": "Qa8# : le roi g6 contrôle g7 et h7, la dame contrôle toute la 8e rangée.",
+    "en": "Qa8#: the g6 king controls g7 and h7, the queen controls the whole 8th rank."
+   },
+   "fen": "7k/8/6K1/8/8/8/8/Q7 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "mate1-backrank",
+   "type": "find",
+   "tag": "mate",
+   "prompt": {
+    "fr": "Encore un mat du couloir : trouve-le.",
+    "en": "Another back-rank mate: find it."
+   },
+   "hint": {
+    "fr": "La tour de d1 peut monter sur la colonne d.",
+    "en": "The d1 rook can go up the d-file."
+   },
+   "explain": {
+    "fr": "Rd8# : la tour arrive sur la dernière rangée, et les pions f7, g7, h7 bloquent le roi.",
+    "en": "Rd8#: the rook arrives on the last rank, and the f7, g7, h7 pawns box the king in."
+   },
+   "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+   "goal": "mate"
+  }
+ ]
+}
