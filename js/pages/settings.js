@@ -13,6 +13,12 @@ const langSel = h('select', { onchange: (e) => setLang(e.target.value) }, LANGS.
 const themeSel = h('select', { onchange: (e) => { store.set('theme', e.target.value); applyTheme(); } },
   ['auto', 'light', 'dark'].map((v) => h('option', { value: v, selected: v === s.theme }, t('settings.theme.' + v))));
 const soundBox = h('input', { type: 'checkbox', checked: s.sound, onchange: (e) => store.set('sound', e.target.checked) });
+const SKINS = { brown: ['#f0d9b5', '#b58863'], green: ['#ebecd0', '#739552'], blue: ['#dee3e6', '#8ca2ad'], gray: ['#e4e4e4', '#8e8e8e'], purple: ['#ece6f2', '#9078a8'], coral: ['#f6e3d3', '#c8755a'], contrast: ['#ffffff', '#3a3a3a'] };
+const skinBtns = Object.entries(SKINS).map(([id, [l, d]]) => h('button', { type: 'button', class: 'skin', role: 'radio', 'aria-checked': String((s.board || 'brown') === id), 'data-skin': id,
+  onclick: () => { store.set('board', id); applyTheme(); skinBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.skin === id))); } },
+  h('span', { class: 'sw', style: '--l:' + l + ';--d:' + d, 'aria-hidden': 'true' }), t('settings.skin.' + id)));
+const coordsBox = h('input', { type: 'checkbox', checked: s.coords !== false, onchange: (e) => store.set('coords', e.target.checked) });
+const hintsBox = h('input', { type: 'checkbox', checked: s.hints !== false, onchange: (e) => store.set('hints', e.target.checked) });
 const msg = h('p', { class: 'notice', role: 'status', hidden: true });
 const flash = (txt) => { msg.hidden = false; msg.textContent = txt; };
 
@@ -28,7 +34,10 @@ const exportBtn = h('button', { type: 'button', class: 'btn', onclick: () => {
 
 main.append(
   h('h1', null, t('nav.settings')),
-  h('div', { class: 'settings' }, row(t('settings.language'), langSel), row(t('settings.themeLabel'), themeSel), row(t('settings.sound'), soundBox)),
+  h('div', { class: 'settings' }, row(t('settings.language'), langSel), row(t('settings.themeLabel'), themeSel), row(t('settings.sound'), soundBox), row(t('settings.coords'), coordsBox), row(t('settings.hints'), hintsBox)),
+  h('h2', null, t('settings.board')),
+  h('p', null, t('settings.boardHelp')),
+  h('div', { class: 'skin-grid', role: 'radiogroup', 'aria-label': t('settings.board') }, skinBtns),
   h('h2', null, t('settings.data')),
   h('p', null, t('settings.dataText')),
   h('div', { class: 'row' }, exportBtn, h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, t('settings.import')), file,

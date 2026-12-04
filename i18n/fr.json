@@ -64,7 +64,10 @@
     "complete": "Leçon terminée !",
     "score": "Réussi du premier coup : {s}/{n}",
     "next": "Leçon suivante",
-    "backToLevel": "Retour au niveau"
+    "backToLevel": "Retour au niveau",
+    "position": "Leçon {i} sur {n}",
+    "prevShort": "← Précédente",
+    "nextShort": "Suivante →"
   },
   "quiz": {
     "passed": "Quiz réussi !",
@@ -159,7 +162,20 @@
     "imported": "Progression importée.",
     "importError": "Fichier invalide.",
     "unlock": "Déverrouiller des niveaux",
-    "unlockText": "Si tu connais déjà les bases, déverrouille directement un niveau."
+    "unlockText": "Si tu connais déjà les bases, déverrouille directement un niveau.",
+    "board": "Aspect de l'échiquier",
+    "boardHelp": "Choisis les couleurs des cases (valable partout dans le site).",
+    "coords": "Afficher les coordonnées (a-h, 1-8)",
+    "hints": "Montrer les cases possibles quand je touche une pièce",
+    "skin": {
+      "brown": "Bois classique",
+      "green": "Vert",
+      "blue": "Bleu",
+      "gray": "Gris",
+      "purple": "Violet",
+      "coral": "Corail",
+      "contrast": "Contraste élevé"
+    }
   },
   "credits": {
     "intro": "Ce site est libre et gratuit. Il repose sur le travail de nombreux auteurs, merci à eux.",

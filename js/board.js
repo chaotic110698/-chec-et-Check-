@@ -3,6 +3,7 @@ import { Chessground } from '../lib/chessground/chessground.js';
 import { Chess } from '../lib/chess.js/chess.js';
 import { t } from './i18n.js';
 import * as sound from './sound.js';
+import * as store from './storage.js';
 
 const FILES = 'abcdefgh';
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
@@ -42,12 +43,12 @@ export class Board {
     this.cg = Chessground(this.stage, {
       fen: opts.fen || START_FEN,
       orientation: this.orientation,
-      coordinates: true,
+      coordinates: store.get().coords !== false,
       animation: { enabled: true, duration: 180 },
       highlight: { lastMove: true, check: true },
       draggable: { enabled: true, showGhost: true },
       selectable: { enabled: true },
-      movable: { free: false, color: undefined, showDests: true, events: { after: (o, d) => this.#handleMove(o, d) } },
+      movable: { free: false, color: undefined, showDests: store.get().hints !== false, events: { after: (o, d) => this.#handleMove(o, d) } },
       premovable: { enabled: false },
       drawable: { enabled: false, visible: true },
     });
@@ -55,7 +56,7 @@ export class Board {
     this.setPosition(opts.fen || START_FEN);
     // Re-measure when the board gets its real size (first layout, rotation, window resize).
     if ('ResizeObserver' in window) {
-      this.ro = new ResizeObserver(() => this.cg.redrawAll());
+      this.ro = new ResizeObserver(() => { this.cg.redrawAll(); if (this.shapesPending && this.stage.clientWidth) this.drawShapes(this.lastExtra || []); });
       this.ro.observe(this.stage);
     }
   }
@@ -108,6 +109,10 @@ export class Board {
       const [sq, brush] = Array.isArray(c) ? c : [c, 'blue'];
       shapes.push({ orig: sq, brush });
     }
+    this.lastExtra = extra;
+    // A hidden/not-yet-laid-out board has zero size: drawing arrows then yields NaN coordinates. Defer until it has a size.
+    if (!this.stage.clientWidth) { this.shapesPending = true; return; }
+    this.shapesPending = false;
     this.cg.setAutoShapes(shapes.concat(extra));
   }
   setMovable(on) {

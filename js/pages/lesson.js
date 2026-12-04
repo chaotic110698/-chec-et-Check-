@@ -26,6 +26,12 @@ if (!data || !lvl) {
   main.append(
     h('a', { class: 'back', href: url('level.html') + '?l=' + lvlId }, '← ' + L(lvl.title)),
     h('h1', null, L(data.title)));
+  const pos = lvl.lessons.indexOf(id);
+  if (pos >= 0) {
+    const lk = (i, key) => (lvl.lessons[i] ? h('a', { class: 'btn small', href: url('lesson.html') + '?l=' + lvlId + '&id=' + lvl.lessons[i] }, t(key)) : null);
+    main.append(h('nav', { class: 'lesson-nav', 'aria-label': t('lesson.position', { i: pos + 1, n: lvl.lessons.length }) },
+      lk(pos - 1, 'lesson.prevShort'), h('span', { class: 'muted' }, t('lesson.position', { i: pos + 1, n: lvl.lessons.length })), lk(pos + 1, 'lesson.nextShort')));
+  }
   const boards = [];
   if (!isQuiz) {
     for (const sec of data.sections) {

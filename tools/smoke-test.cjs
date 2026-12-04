@@ -12,7 +12,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error') errors.push('console@' + page.url().split('/').pop() + ': ' + m.text()); });
 
   // Hub, French autodetected
   await page.goto(base + 'index.html');
@@ -99,6 +99,18 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.goto(base + 'credits.html');
   await page.waitForSelector('.credit');
   check((await page.locator('.credit').count()) >= 5, 'credits page lists libraries');
+
+  // Board skins: choose one in settings, it applies and persists on a lesson board
+  await page.goto(base + 'settings.html');
+  await page.waitForSelector('.skin');
+  await page.click('.skin[data-skin="green"]');
+  check((await page.evaluate(() => document.documentElement.dataset.board)) === 'green', 'settings: board skin applied');
+  await page.goto(base + 'lesson.html?l=1&id=castling');
+  await page.waitForSelector('cg-board');
+  check((await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sq-dark').trim())) === '#739552', 'board skin persists on lessons');
+  check((await page.locator('.lesson-nav').count()) === 1, 'lesson: position + prev/next navigation');
+  await page.goto(base + 'settings.html');
+  await page.click('.skin[data-skin="brown"]');
 
   // Special moves in sandboxes: castling and promotion dialog
   await page.goto(base + 'lesson.html?l=1&id=castling');

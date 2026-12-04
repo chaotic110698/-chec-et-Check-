@@ -64,7 +64,10 @@
     "complete": "Lesson complete!",
     "score": "Correct on the first try: {s}/{n}",
     "next": "Next lesson",
-    "backToLevel": "Back to the level"
+    "backToLevel": "Back to the level",
+    "position": "Lesson {i} of {n}",
+    "prevShort": "← Previous",
+    "nextShort": "Next →"
   },
   "quiz": {
     "passed": "Quiz passed!",
@@ -159,7 +162,20 @@
     "imported": "Progress imported.",
     "importError": "Invalid file.",
     "unlock": "Unlock levels",
-    "unlockText": "If you already know the basics, unlock a level directly."
+    "unlockText": "If you already know the basics, unlock a level directly.",
+    "board": "Board look",
+    "boardHelp": "Pick the square colours (used everywhere on the site).",
+    "coords": "Show coordinates (a-h, 1-8)",
+    "hints": "Show legal squares when I touch a piece",
+    "skin": {
+      "brown": "Classic wood",
+      "green": "Green",
+      "blue": "Blue",
+      "gray": "Gray",
+      "purple": "Purple",
+      "coral": "Coral",
+      "contrast": "High contrast"
+    }
   },
   "credits": {
     "intro": "This site is free and open. It builds on the work of many authors, thank you to them.",

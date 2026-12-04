@@ -20,6 +20,7 @@ export async function boot(page, { titleKey, glossary = true } = {}) {
 
 export function applyTheme() {
   const th = store.get().theme;
+  document.documentElement.dataset.board = store.get().board || 'brown';
   if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th;
   else delete document.documentElement.dataset.theme;
 }
