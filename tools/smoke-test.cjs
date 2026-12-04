@@ -181,8 +181,8 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.screenshot({ path: `${shots}/quiz-result.png` });
 
   // ---- Phase 2: level 2 lessons (puzzle exercises), puzzle trainer, play vs engine, analysis ----
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true, 3: true, 4: true, 5: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
-  for (const li of [1, 2, 3, 4]) for (const id of levels[li].lessons) {
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true, 3: true, 4: true, 5: true, 6: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
+  for (const li of [1, 2, 3, 4, 5]) for (const id of levels[li].lessons) {
     await page.goto(base + `lesson.html?l=${li + 1}&id=${id}`);
     await page.waitForSelector('.exercises .ex-prompt');
     for (;;) {

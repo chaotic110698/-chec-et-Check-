@@ -115,7 +115,12 @@ async function engineMove(myGen) {
   if (myGen !== gen || over) return;
   thinking = false;
   if (!res.best) { const r = gameResult(); if (r) finish(r); return; }
-  board.playUci(res.best);
+  let best = res.best;
+  if (lv.err && Math.random() < lv.err) {
+    const mvs = board.chess.moves({ verbose: true });
+    if (mvs.length) { const m = mvs[Math.floor(Math.random() * mvs.length)]; best = m.from + m.to + (m.promotion || ''); }
+  }
+  board.playUci(best);
   const r = gameResult();
   if (r) { finish(r); return; }
   board.setMovable(true);

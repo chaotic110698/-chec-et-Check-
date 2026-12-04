@@ -1,0 +1,167 @@
+{
+ "id": "dynamics",
+ "level": 6,
+ "title": {
+  "fr": "Dynamique contre statique",
+  "en": "Dynamics vs statics"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Les **facteurs statiques** sont durables : structure de pions, cases faibles, paire de fous, colonnes ouvertes. Les **facteurs dynamiques** sont passagers : avance de développement, initiative, menaces, sécurité du roi.\n\nUn avantage dynamique **s'évapore** si on ne le transforme pas : il faut agir **vite**, ou le convertir en avantage statique (gagner un pion, ruiner la structure). À l'inverse, celui qui a l'avantage statique **n'a pas à se presser** : il doit surtout **éteindre le jeu adverse**.",
+    "en": "**Static factors** are lasting: pawn structure, weak squares, the bishop pair, open files. **Dynamic factors** are temporary: development lead, initiative, threats, king safety.\n\nA dynamic advantage **evaporates** if you don't convert it: act **quickly**, or convert it into a static one (win a pawn, ruin the structure). Conversely, the side with the static edge **needn't hurry**: its main job is to **extinguish the opponent's play**."
+   },
+   "heading": {
+    "fr": "Deux sortes d'avantages",
+    "en": "Two kinds of advantage"
+   }
+  },
+  {
+   "text": {
+    "fr": "**Le principe de Steinitz** : on n'attaque qu'avec un **avantage** ; sinon, le centre et le jeu positionnel. **Le sacrifice dynamique** n'est justifié que si l'initiative dure. Quand tu es **moins bien**, cherche le **contre-jeu** : crée des complications ou active tes pièces au lieu de défendre passivement.",
+    "en": "**Steinitz's principle**: you may attack only with an **advantage**; otherwise play in the centre and positionally. **Dynamic sacrifices** are justified only if the initiative lasts. When you stand **worse**, look for **counterplay**: create complications or activate your pieces rather than defending passively."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "dy-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Lequel est un facteur statique ?",
+    "en": "Which is a static factor?"
+   },
+   "hint": {
+    "fr": "Statique = durable.",
+    "en": "Static = lasting."
+   },
+   "explain": {
+    "fr": "La structure de pions ne change que lentement ; l'avance de développement s'évapore.",
+    "en": "Pawn structure changes slowly; a development lead evaporates."
+   },
+   "options": [
+    {
+     "fr": "La structure de pions",
+     "en": "The pawn structure"
+    },
+    {
+     "fr": "L'avance de développement",
+     "en": "A development lead"
+    },
+    {
+     "fr": "Une menace immédiate",
+     "en": "An immediate threat"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "dy-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Avec un avantage dynamique, que faire ?",
+    "en": "With a dynamic advantage, what should you do?"
+   },
+   "hint": {
+    "fr": "Il disparaît avec le temps.",
+    "en": "It disappears with time."
+   },
+   "explain": {
+    "fr": "Sinon l'adversaire finit son développement et l'avantage s'évapore.",
+    "en": "Otherwise the opponent finishes developing and the edge evaporates."
+   },
+   "options": [
+    {
+     "fr": "Agir vite ou le convertir",
+     "en": "Act fast or convert it"
+    },
+    {
+     "fr": "Attendre calmement",
+     "en": "Wait calmly"
+    },
+    {
+     "fr": "Tout échanger",
+     "en": "Trade everything"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "dy-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quand tu es moins bien, une bonne idée est…",
+    "en": "When you stand worse, a good idea is…"
+   },
+   "hint": {
+    "fr": "Rester passif est rarement la meilleure défense.",
+    "en": "Passivity is rarely the best defence."
+   },
+   "explain": {
+    "fr": "Le contre-jeu actif défend souvent mieux que la passivité.",
+    "en": "Active counterplay often defends better than passivity."
+   },
+   "options": [
+    {
+     "fr": "De chercher du contre-jeu actif",
+     "en": "To seek active counterplay"
+    },
+    {
+     "fr": "De défendre passivement",
+     "en": "To defend passively"
+    },
+    {
+     "fr": "D'abandonner l'initiative",
+     "en": "To give up the initiative"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "dy-i1",
+   "type": "puzzle",
+   "theme": "interference",
+   "fen": "r2n4/1pp2k1p/p2p1qp1/2NP4/5pbP/PP1BQ3/5KP1/R6R w - - 0 22",
+   "uci": [
+    "e3d2",
+    "f6d4",
+    "f2f1",
+    "d4a1"
+   ],
+   "rating": 1923
+  },
+  {
+   "id": "dy-x1",
+   "type": "puzzle",
+   "theme": "xRayAttack",
+   "fen": "8/3R3k/p1r3p1/2P2p1p/1rq1pQ2/8/1R4PP/7K b - - 1 46",
+   "uci": [
+    "h7g8",
+    "f4b8",
+    "b4b8",
+    "b2b8",
+    "c6c8",
+    "b8c8"
+   ],
+   "rating": 1782
+  },
+  {
+   "id": "dy-d1",
+   "type": "puzzle",
+   "theme": "discoveredAttack",
+   "fen": "4qr1k/pp4pp/5n2/4rN2/2Q5/6PP/PPP1n1BK/3R1R2 w - - 5 24",
+   "uci": [
+    "d1e1",
+    "e2g3",
+    "f5g3",
+    "e5e1",
+    "f1e1",
+    "e8e1"
+   ],
+   "rating": 2106
+  }
+ ]
+}

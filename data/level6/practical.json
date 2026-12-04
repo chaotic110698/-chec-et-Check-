@@ -1,0 +1,144 @@
+{
+ "id": "practical",
+ "level": 6,
+ "title": {
+  "fr": "Jeu pratique : temps, préparation, analyse",
+  "en": "Practical play: time, preparation, analysis"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Au-delà de 2000 Elo, ce qui sépare les joueurs, c'est surtout la **gestion de la partie**.\n\n- **Gestion du temps** : dépense du temps aux moments **critiques** (position tendue, sortie de théorie), pas dans les positions où le coup est évident. Garde une réserve.\n- **Préparation** : connais **ton répertoire** à fond (surtout les coups « moches » de l'adversaire) et prépare des **plans**, pas seulement des coups.\n- **Analyse de tes parties** : après chaque partie, trouve **où le tournant** s'est produit, puis note l'erreur **récurrente** (calcul ? finale ? ouverture ?) et entraîne-la.\n- **État d'esprit** : après une erreur, **rejoue le meilleur coup suivant** ; ne laisse pas le tilt faire une seconde erreur.",
+    "en": "Beyond 2000 Elo, what separates players is mostly **managing the game**.\n\n- **Time management**: spend time at **critical** moments (tense positions, leaving theory), not where the move is obvious. Keep a reserve.\n- **Preparation**: know **your repertoire** thoroughly (especially the opponent's \"ugly\" moves) and prepare **plans**, not just moves.\n- **Analysing your games**: after each game, find **the turning point**, then note your **recurring** mistake (calculation? endgames? openings?) and train it.\n- **Mindset**: after a mistake, **play the best next move**; don't let tilt cause a second one."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pp-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quand dépenser le plus de temps ?",
+    "en": "When should you spend the most time?"
+   },
+   "hint": {
+    "fr": "Pas partout.",
+    "en": "Not everywhere."
+   },
+   "explain": {
+    "fr": "Les positions critiques méritent le temps ; les coups évidents non.",
+    "en": "Critical positions deserve the time; obvious moves don't."
+   },
+   "options": [
+    {
+     "fr": "Aux moments critiques",
+     "en": "At critical moments"
+    },
+    {
+     "fr": "Dans les coups évidents",
+     "en": "On obvious moves"
+    },
+    {
+     "fr": "Tout au début de la partie",
+     "en": "All at the start"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pp-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que faire après chaque partie ?",
+    "en": "What should you do after every game?"
+   },
+   "hint": {
+    "fr": "Apprendre de ses erreurs.",
+    "en": "Learn from your mistakes."
+   },
+   "explain": {
+    "fr": "C'est la source de progrès la plus rentable.",
+    "en": "It is the most rewarding source of improvement."
+   },
+   "options": [
+    {
+     "fr": "Trouver le tournant et l'erreur récurrente",
+     "en": "Find the turning point and the recurring mistake"
+    },
+    {
+     "fr": "L'oublier",
+     "en": "Forget it"
+    },
+    {
+     "fr": "Rejouer la même ouverture sans y penser",
+     "en": "Replay the same opening without thinking"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pp-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que préparer en ouverture ?",
+    "en": "What should you prepare in the opening?"
+   },
+   "hint": {
+    "fr": "La théorie finit un jour.",
+    "en": "Theory ends one day."
+   },
+   "explain": {
+    "fr": "Comprendre les plans aide quand l'adversaire sort de la théorie.",
+    "en": "Understanding plans helps when the opponent leaves theory."
+   },
+   "options": [
+    {
+     "fr": "Des plans, pas seulement des coups",
+     "en": "Plans, not just moves"
+    },
+    {
+     "fr": "Seulement des coups par cœur",
+     "en": "Only memorised moves"
+    },
+    {
+     "fr": "Rien",
+     "en": "Nothing"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pp-d1",
+   "type": "puzzle",
+   "theme": "defensiveMove",
+   "fen": "4k3/1R6/4P1P1/8/P7/7P/rp2pK2/8 b - - 0 43",
+   "uci": [
+    "e2e1q",
+    "f2e1",
+    "a2a1",
+    "e1f2"
+   ],
+   "rating": 2130
+  },
+  {
+   "id": "pp-e1",
+   "type": "puzzle",
+   "theme": "exposedKing",
+   "fen": "r6r/1b1k1R2/ppnP3p/2p3q1/2P5/2N1Q1P1/PP6/R5K1 b - - 1 25",
+   "uci": [
+    "d7c8",
+    "e3e6",
+    "c8b8",
+    "f7b7",
+    "b8b7",
+    "e6d7",
+    "b7b8",
+    "d7c7"
+   ],
+   "rating": 2183
+  }
+ ]
+}

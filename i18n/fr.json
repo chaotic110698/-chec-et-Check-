@@ -133,7 +133,8 @@
     "rookend": "Finales de tours",
     "repertoire": "Ouvertures",
     "strategy": "Stratégie",
-    "structure": "Structure de pions"
+    "structure": "Structure de pions",
+    "calculation": "Calcul"
   },
   "settings": {
     "language": "Langue",

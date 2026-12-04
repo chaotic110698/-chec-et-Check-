@@ -1,0 +1,173 @@
+{
+ "id": "opera-game",
+ "level": 6,
+ "title": {
+  "fr": "Une partie modèle : l'Opéra",
+  "en": "A model game: the Opera Game"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**Morphy – Duc de Brunswick et comte Isouard, Paris, 1858** (jouée à l'Opéra). C'est une démonstration idéale des principes : **développement rapide**, **contrôle du centre**, **initiative**, et une attaque qui **ne laisse aucun répit** à l'adversaire. Les blancs n'ont fait que développer leurs pièces avec des menaces.",
+    "en": "**Morphy – Duke of Brunswick and Count Isouard, Paris, 1858** (played at the Opera). A perfect demonstration of principles: **rapid development**, **central control**, **initiative**, and an attack that gives the opponent **no respite**. White simply developed pieces with threats."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "d6",
+     "d4",
+     "Bg4",
+     "dxe5",
+     "Bxf3",
+     "Qxf3",
+     "dxe5",
+     "Bc4",
+     "Nf6"
+    ],
+    "caption": {
+     "fr": "Jusqu'à 6...Nf6 : les blancs ont ouvert le centre, ont échangé le fou pour un cavalier, et Qb3 va attaquer f7 et b7.",
+     "en": "Up to 6...Nf6: White opened the centre, traded off the bishop for a knight, and Qb3 will hit f7 and b7."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Le moment-clé** : 10.Nxb5! sacrifie un cavalier pour ouvrir la colonne b et activer les pièces. Après 12.O-O-O, la tour d1 et le fou g5 paralysent les noirs. Le final, **16.Qb8+!! Nxb8 17.Rd8#**, est un sacrifice de dame pour un mat net.",
+    "en": "**The key moment**: 10.Nxb5! sacrifices a knight to open the b-file and activate the pieces. After 12.O-O-O, the d1 rook and g5 bishop paralyse Black. The finish, **16.Qb8+!! Nxb8 17.Rd8#**, is a queen sacrifice for a clean mate."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "d6",
+     "d4",
+     "Bg4",
+     "dxe5",
+     "Bxf3",
+     "Qxf3",
+     "dxe5",
+     "Bc4",
+     "Nf6",
+     "Qb3",
+     "Qe7",
+     "Nc3",
+     "c6",
+     "Bg5",
+     "b5",
+     "Nxb5",
+     "cxb5",
+     "Bxb5+",
+     "Nbd7",
+     "O-O-O",
+     "Rd8",
+     "Rxd7",
+     "Rxd7",
+     "Rd1",
+     "Qe6",
+     "Bxd7+",
+     "Nxd7",
+     "Qb8+",
+     "Nxb8"
+    ],
+    "caption": {
+     "fr": "Position finale avant le mat : 16.Qb8+! Nxb8 et 17.Rd8#.",
+     "en": "Position before the mate: 16.Qb8+! Nxb8 and 17.Rd8#."
+    },
+    "arrows": [
+     [
+      "b3",
+      "b8",
+      "red"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "og-1",
+   "type": "find",
+   "tag": "general",
+   "prompt": {
+    "fr": "Les blancs jouent. Quel sacrifice de dame mène à un mat forcé ?",
+    "en": "White to move. Which queen sacrifice leads to a forced mate?"
+   },
+   "hint": {
+    "fr": "Un échec qui attire une pièce adverse.",
+    "en": "A check that drags an enemy piece away."
+   },
+   "explain": {
+    "fr": "Qb8+! Nxb8 (forcé) Rd8#. Les noirs n'ont aucune défense.",
+    "en": "Qb8+! Nxb8 (forced) Rd8#. Black has no defence."
+   },
+   "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+   "solutions": [
+    "Qb8+"
+   ]
+  },
+  {
+   "id": "og-2",
+   "type": "line",
+   "tag": "opening",
+   "prompt": {
+    "fr": "Rejoue l'ouverture de l'Opéra côté blanc : 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3.",
+    "en": "Replay the Opera opening as White: 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3."
+   },
+   "hint": {
+    "fr": "Développe avec tempo.",
+    "en": "Develop with tempo."
+   },
+   "explain": {
+    "fr": "C'est la défense Philidor avec Bg4 ; les blancs gagnent un temps avec Qxf3.",
+    "en": "This is the Philidor Defence with Bg4; White gains a tempo with Qxf3."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Bg4",
+    "dxe5",
+    "Bxf3",
+    "Qxf3"
+   ]
+  },
+  {
+   "id": "og-3",
+   "type": "mc",
+   "tag": "general",
+   "prompt": {
+    "fr": "Quel principe illustre la partie de l'Opéra ?",
+    "en": "Which principle does the Opera Game illustrate?"
+   },
+   "hint": {
+    "fr": "Pas de coup perdu.",
+    "en": "No wasted moves."
+   },
+   "explain": {
+    "fr": "Les blancs développent avec menaces, les noirs n'ont pas le temps de sortir leurs pièces.",
+    "en": "White develops with threats, Black has no time to bring out pieces."
+   },
+   "options": [
+    {
+     "fr": "Développement rapide et initiative",
+     "en": "Rapid development and initiative"
+    },
+    {
+     "fr": "Sécurité du roi avant tout",
+     "en": "King safety above all"
+    },
+    {
+     "fr": "Gagner un pion en finale",
+     "en": "Winning a pawn in the endgame"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

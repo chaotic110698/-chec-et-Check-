@@ -133,7 +133,8 @@
     "rookend": "Rook endings",
     "repertoire": "Openings",
     "strategy": "Strategy",
-    "structure": "Pawn structure"
+    "structure": "Pawn structure",
+    "calculation": "Calculation"
   },
   "settings": {
     "language": "Language",

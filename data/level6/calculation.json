@@ -1,0 +1,167 @@
+{
+ "id": "calculation",
+ "level": 6,
+ "title": {
+  "fr": "Le calcul de variantes",
+  "en": "Calculating variations"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Calculer, c'est **voir plusieurs coups à l'avance, avec méthode**. À ton niveau, les erreurs viennent rarement d'un manque de connaissances, mais d'un calcul bâclé.\n\n**La méthode des coups forcés** : examine d'abord, dans cet ordre, les **échecs**, les **captures**, puis les **menaces**. Ces coups limitent les réponses adverses et rendent l'arbre de variantes petit.\n\n- Liste tes **coups candidats** (2 à 4), sans en rejeter trop vite.\n- Calcule chaque ligne **jusqu'à une position calme**, puis évalue.\n- **Ne revois pas la même ligne** dix fois : si tu doutes, passe à un autre candidat.\n- **Vérifie la réponse adverse la plus forte**, pas celle qui t'arrange.",
+    "en": "Calculating means **seeing several moves ahead, with a method**. At your level, mistakes rarely come from missing knowledge but from sloppy calculation.\n\n**The forcing-moves method**: look first, in this order, at **checks**, **captures**, then **threats**. They limit the opponent's replies and keep the tree of variations small.\n\n- List your **candidate moves** (2 to 4), without discarding too fast.\n- Calculate each line **until a quiet position**, then evaluate.\n- **Don't re-check the same line** ten times: if in doubt, move on to another candidate.\n- **Check the opponent's strongest reply**, not the one that suits you."
+   },
+   "heading": {
+    "fr": "La méthode",
+    "en": "The method"
+   }
+  },
+  {
+   "text": {
+    "fr": "**Erreurs classiques** : voir sa propre idée sans regarder la réponse adverse (« l'œil de tunnel »), s'arrêter **un coup trop tôt** sur une capture (la pièce est reprise), oublier un **échec intermédiaire**. Avant de jouer, fais une dernière **vérification de sécurité** : « Quelle pièce reste sans défense ? Quel échec ou quelle capture ai-je oublié ? »",
+    "en": "**Classic mistakes**: seeing only your own idea without checking the reply (\"tunnel vision\"), stopping **one move too early** on a capture (the piece gets recaptured), overlooking an **in-between check**. Before moving, do one last **blunder check**: \"Which piece is left undefended? Which check or capture did I forget?\""
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ca-1",
+   "type": "mc",
+   "tag": "calculation",
+   "prompt": {
+    "fr": "Dans quel ordre examiner les coups forcés ?",
+    "en": "In what order should you examine forcing moves?"
+   },
+   "hint": {
+    "fr": "Pense à ce qui force la réponse adverse le plus.",
+    "en": "Think about what forces the reply the most."
+   },
+   "explain": {
+    "fr": "Les échecs imposent la réponse, puis les captures, puis les menaces.",
+    "en": "Checks force the reply, then captures, then threats."
+   },
+   "options": [
+    {
+     "fr": "Échecs, captures, menaces",
+     "en": "Checks, captures, threats"
+    },
+    {
+     "fr": "Coups calmes, puis échecs",
+     "en": "Quiet moves, then checks"
+    },
+    {
+     "fr": "Au hasard",
+     "en": "At random"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ca-2",
+   "type": "mc",
+   "tag": "calculation",
+   "prompt": {
+    "fr": "Combien de coups candidats lister en général ?",
+    "en": "How many candidate moves should you generally list?"
+   },
+   "hint": {
+    "fr": "Ni trop peu, ni tout.",
+    "en": "Neither too few nor all."
+   },
+   "explain": {
+    "fr": "Peu, mais sans rejeter trop vite : cela garde le calcul clair.",
+    "en": "A few, without discarding too fast: it keeps the calculation clear."
+   },
+   "options": [
+    {
+     "fr": "2 à 4",
+     "en": "2 to 4"
+    },
+    {
+     "fr": "Un seul",
+     "en": "Just one"
+    },
+    {
+     "fr": "Tous les coups légaux",
+     "en": "Every legal move"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ca-3",
+   "type": "mc",
+   "tag": "calculation",
+   "prompt": {
+    "fr": "Qu'est-ce que l'« œil de tunnel » ?",
+    "en": "What is \"tunnel vision\"?"
+   },
+   "hint": {
+    "fr": "C'est un défaut de calcul, pas de vitesse.",
+    "en": "It is a calculation flaw, not about speed."
+   },
+   "explain": {
+    "fr": "On s'enferme dans son plan et on oublie la défense adverse.",
+    "en": "You lock into your plan and forget the opponent's defence."
+   },
+   "options": [
+    {
+     "fr": "Ne voir que son idée sans regarder la meilleure réponse adverse",
+     "en": "Seeing only your own idea and not the opponent's best reply"
+    },
+    {
+     "fr": "Jouer très vite",
+     "en": "Playing very fast"
+    },
+    {
+     "fr": "Calculer trop de variantes",
+     "en": "Calculating too many variations"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ca-m1",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "r1b2rk1/1pp2ppp/8/7Q/p1BqP3/1P6/P4PPP/3R1RK1 b - - 0 17",
+   "uci": [
+    "d4e4",
+    "h5f7",
+    "f8f7",
+    "d1d8",
+    "e4e8",
+    "d8e8"
+   ],
+   "rating": 1939
+  },
+  {
+   "id": "ca-m2",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "1Q3r1k/6p1/P6p/1Q6/2r1q3/1R4P1/5b1P/5RK1 w - - 0 43",
+   "uci": [
+    "f1f2",
+    "e4e1",
+    "g1g2",
+    "e1f2",
+    "g2h3",
+    "f2f1"
+   ],
+   "rating": 2170
+  },
+  {
+   "id": "ca-s1",
+   "type": "puzzle",
+   "theme": "sacrifice",
+   "fen": "r2q1rk1/5pp1/2b1p3/pppPP1p1/4N3/3P4/PP4PP/R1Q2RK1 b - - 0 17",
+   "uci": [
+    "c6d5",
+    "e4f6",
+    "g7f6",
+    "e5f6"
+   ],
+   "rating": 2105
+  }
+ ]
+}

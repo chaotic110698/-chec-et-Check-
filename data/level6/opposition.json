@@ -1,0 +1,189 @@
+{
+ "id": "opposition",
+ "level": 6,
+ "title": {
+  "fr": "Finales de pions : opposition",
+  "en": "Pawn endings: the opposition"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Dans un finale de rois et pions, le **gain d'un temps** décide de tout. L'**opposition** : les deux rois se font face avec **une case entre eux** ; celui qui **doit jouer** cède le passage. On dit alors qu'il est **en zugzwang**.\n\n- Avec un seul pion, le roi doit atteindre une **case clé** (devant le pion) : si le roi fort y arrive, c'est gagné.\n- **Pion de tour** (colonne a/h) : souvent nul si le roi adverse atteint le coin.\n- **Triangulation** : perdre un temps avec le roi pour **inverser** l'opposition.",
+    "en": "In king-and-pawn endings, **gaining a tempo** decides everything. The **opposition**: the two kings face each other with **one square between them**; the side that **has to move** gives way. It is **zugzwang**.\n\n- With a single pawn, the king must reach a **key square** (in front of the pawn): if the strong king gets there, it wins.\n- **Rook pawn** (a/h file): often a draw if the enemy king reaches the corner.\n- **Triangulation**: lose a tempo with the king to **flip** the opposition."
+   },
+   "heading": {
+    "fr": "L'opposition",
+    "en": "The opposition"
+   },
+   "board": {
+    "fen": "8/8/8/3k4/8/2K5/3P4/8 w - - 0 1",
+    "caption": {
+     "fr": "Blancs au trait : Kd3! prend l'opposition (le roi noir d5, le roi blanc d3, une case entre eux) et gagne. Tout autre coup ne fait que nulle (Stockfish).",
+     "en": "White to move: Kd3! takes the opposition (black king d5, white king d3, one square between) and wins. Any other move only draws (Stockfish)."
+    },
+    "arrows": [
+     [
+      "c3",
+      "d3",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "op-1",
+   "type": "find",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Les blancs jouent et **gagnent**. Quel coup ?",
+    "en": "White to move and **win**. Which move?"
+   },
+   "hint": {
+    "fr": "Mets ton roi face au roi adverse, une case entre eux.",
+    "en": "Put your king facing the enemy king, one square between them."
+   },
+   "explain": {
+    "fr": "Kd3! prend l'opposition : après un coup du roi noir, le roi blanc avance et le pion promeut. Stockfish confirme que tout autre coup ne gagne pas.",
+    "en": "Kd3! takes the opposition: after the black king moves, the white king advances and the pawn promotes. Stockfish confirms any other move fails to win."
+   },
+   "fen": "8/8/8/3k4/8/2K5/3P4/8 w - - 0 1",
+   "solutions": [
+    "Kd3"
+   ]
+  },
+  {
+   "id": "op-2",
+   "type": "find",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Les noirs jouent et doivent **sauver la nulle**. Quel coup ?",
+    "en": "Black to move and must **save the draw**. Which move?"
+   },
+   "hint": {
+    "fr": "Reprends l'opposition avec ton roi.",
+    "en": "Take the opposition back with your king."
+   },
+   "explain": {
+    "fr": "Ke6! prend l'opposition (e4/e6). Les autres coups perdent : Stockfish donne ≈ -7,5.",
+    "en": "Ke6! takes the opposition (e4/e6). Other moves lose: Stockfish gives ≈ -7.5."
+   },
+   "fen": "8/8/3k4/8/3PK3/8/8/8 b - - 0 1",
+   "solutions": [
+    "Ke6"
+   ]
+  },
+  {
+   "id": "op-3",
+   "type": "mc",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Que désigne « l'opposition » en finale de rois et pions ?",
+    "en": "What does \"the opposition\" mean in a king-and-pawn ending?"
+   },
+   "hint": {
+    "fr": "C'est une affaire de rois et de trait.",
+    "en": "It's about kings and the move."
+   },
+   "explain": {
+    "fr": "Celui qui doit jouer est en zugzwang et doit lâcher du terrain.",
+    "en": "The side to move is in zugzwang and must give ground."
+   },
+   "options": [
+    {
+     "fr": "Les rois face à face avec une case entre eux, celui qui doit jouer cède",
+     "en": "Kings facing each other with one square between, the side to move gives way"
+    },
+    {
+     "fr": "Deux pions face à face",
+     "en": "Two pawns facing each other"
+    },
+    {
+     "fr": "Un échange de tours",
+     "en": "A trade of rooks"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "op-4",
+   "type": "mc",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Qu'est-ce que la triangulation ?",
+    "en": "What is triangulation?"
+   },
+   "hint": {
+    "fr": "Le roi fait un petit tour.",
+    "en": "The king takes a short detour."
+   },
+   "explain": {
+    "fr": "En marchant en triangle, le roi gagne un temps.",
+    "en": "By walking in a triangle the king gains a tempo."
+   },
+   "options": [
+    {
+     "fr": "Perdre un temps avec le roi pour inverser l'opposition",
+     "en": "Losing a tempo with the king to flip the opposition"
+    },
+    {
+     "fr": "Avancer trois pions",
+     "en": "Pushing three pawns"
+    },
+    {
+     "fr": "Un mat à trois pièces",
+     "en": "A three-piece mate"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "op-p1",
+   "type": "puzzle",
+   "theme": "pawnEndgame",
+   "fen": "8/8/4p1kp/2K1P3/7P/8/8/8 b - - 0 51",
+   "uci": [
+    "h6h5",
+    "c5c6",
+    "g6f5",
+    "c6d6",
+    "f5f4",
+    "d6e6"
+   ],
+   "rating": 2037
+  },
+  {
+   "id": "op-p2",
+   "type": "puzzle",
+   "theme": "pawnEndgame",
+   "fen": "8/8/4k3/5pp1/7p/5KPP/5P2/8 b - - 0 50",
+   "uci": [
+    "e6e5",
+    "g3h4",
+    "g5h4",
+    "f3e3",
+    "f5f4",
+    "e3d3"
+   ],
+   "rating": 2263
+  },
+  {
+   "id": "op-z1",
+   "type": "puzzle",
+   "theme": "zugzwang",
+   "fen": "8/8/8/5k2/5Ppp/6P1/5K2/8 w - - 0 56",
+   "uci": [
+    "f2e3",
+    "h4g3",
+    "e3e2",
+    "f5f4",
+    "e2f1",
+    "f4f3",
+    "f1g1",
+    "g3g2"
+   ],
+   "rating": 2105
+  }
+ ]
+}

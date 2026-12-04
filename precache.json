@@ -1,5 +1,5 @@
 {
- "version": "8c745035703781f9840362a5169051373de8ef07",
+ "version": "8ab89dda98e7431c5bdae19cabf22e10e6b87e6b",
  "files": [
   "LICENSE",
   "credits.html",
@@ -65,6 +65,15 @@
   "data/level5/planning.json",
   "data/level5/prophylaxis.json",
   "data/level5/quiz.json",
+  "data/level6/calculation.json",
+  "data/level6/dynamics.json",
+  "data/level6/minor-advanced.json",
+  "data/level6/opera-game.json",
+  "data/level6/opposition.json",
+  "data/level6/positional-sacrifice.json",
+  "data/level6/practical.json",
+  "data/level6/quiz.json",
+  "data/level6/rook-technique.json",
   "data/levels.json",
   "data/lexicon/basics.json",
   "data/lexicon/endgames.json",

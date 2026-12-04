@@ -1,9 +1,9 @@
 // Stockfish (UCI) in a Web Worker. One command at a time: each call resolves when the engine answers.
 import { url } from './paths.js';
 
-// Level 1..10 -> Skill Level (0-20) and search depth; low levels also think very briefly.
+// Level 1..10 -> Skill Level (0-20) and search depth; `err` = chance of a random legal move (gentle for beginners).
 export const LEVELS = [
-  { skill: 0, depth: 1 }, { skill: 2, depth: 2 }, { skill: 4, depth: 3 }, { skill: 7, depth: 4 }, { skill: 9, depth: 5 },
+  { skill: 0, depth: 1, err: 0.7 }, { skill: 2, depth: 2, err: 0.5 }, { skill: 4, depth: 3, err: 0.35 }, { skill: 7, depth: 4, err: 0.2 }, { skill: 9, depth: 5, err: 0.08 },
   { skill: 12, depth: 7 }, { skill: 14, depth: 9 }, { skill: 17, depth: 11 }, { skill: 19, depth: 13 }, { skill: 20, depth: 16 },
 ];
 

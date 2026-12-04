@@ -1,0 +1,180 @@
+{
+ "id": "positional-sacrifice",
+ "level": 6,
+ "title": {
+  "fr": "Sacrifices positionnels",
+  "en": "Positional sacrifices"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un sacrifice n'est pas toujours un mat : parfois on donne du matériel pour une **compensation durable**.\n\n- **Sacrifice de qualité** (tour pour une pièce mineure) : on abandonne ~2 points pour détruire la structure adverse, prendre une case clé ou une colonne, ou neutraliser une pièce forte. Classique : *Rxc3* sur le cavalier d'un roque pour ruiner les pions, ou *Rxf3* qui détache un défenseur.\n- **Sacrifice de pion pour l'initiative** (gambits) : on donne un pion contre le développement, l'activité ou une colonne ouverte.\n- **Sacrifice de nettoyage** (*clearance*) : on libère une case ou une ligne pour une autre pièce.",
+    "en": "A sacrifice is not always about mate: sometimes you give material for **lasting compensation**.\n\n- **Exchange sacrifice** (rook for a minor piece): you give up ~2 points to wreck the opponent's structure, take a key square or file, or neutralise a strong piece. A classic: *Rxc3* on the knight to ruin a castled structure, or *Rxf3* to remove a defender.\n- **Pawn sacrifice for the initiative** (gambits): a pawn for development, activity or an open file.\n- **Clearance sacrifice**: you clear a square or a line for another piece."
+   }
+  },
+  {
+   "text": {
+    "fr": "**Comment juger un sacrifice ?** Demande-toi : *que gagne-t-on de façon permanente ?* (une case, une colonne, une paire de fous, un roi exposé) et *l'adversaire a-t-il un contre-jeu ?* Sans réponse claire, évite. Et **calcule** : un sacrifice mal calculé est juste une perte.",
+    "en": "**How do you judge a sacrifice?** Ask: *what do we gain permanently?* (a square, a file, the bishop pair, an exposed king) and *does the opponent have counterplay?* If there is no clear answer, avoid it. And **calculate**: a badly calculated sacrifice is just a loss."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ps-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que signifie « sacrifier la qualité » ?",
+    "en": "What does \"sacrificing the exchange\" mean?"
+   },
+   "hint": {
+    "fr": "Qualité = tour contre cavalier ou fou.",
+    "en": "Exchange = rook vs knight or bishop."
+   },
+   "explain": {
+    "fr": "On perd environ 2 points de matériel contre une compensation positionnelle.",
+    "en": "You lose about 2 points of material for positional compensation."
+   },
+   "options": [
+    {
+     "fr": "Donner une tour pour une pièce mineure",
+     "en": "Giving a rook for a minor piece"
+    },
+    {
+     "fr": "Donner un pion",
+     "en": "Giving a pawn"
+    },
+    {
+     "fr": "Donner la dame",
+     "en": "Giving the queen"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ps-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que doit offrir un sacrifice positionnel ?",
+    "en": "What must a positional sacrifice offer?"
+   },
+   "hint": {
+    "fr": "Il faut un avantage qui reste.",
+    "en": "You need an advantage that lasts."
+   },
+   "explain": {
+    "fr": "Case clé, colonne, structure, roi exposé : quelque chose de permanent.",
+    "en": "A key square, a file, structure, an exposed king: something permanent."
+   },
+   "options": [
+    {
+     "fr": "Une compensation durable",
+     "en": "Lasting compensation"
+    },
+    {
+     "fr": "Un échec immédiat",
+     "en": "An immediate check"
+    },
+    {
+     "fr": "Plus de pièces échangées",
+     "en": "More traded pieces"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ps-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Un gambit sacrifie en général…",
+    "en": "A gambit generally sacrifices…"
+   },
+   "hint": {
+    "fr": "Pense aux ouvertures comme le gambit-dame.",
+    "en": "Think of openings like the Queen's Gambit."
+   },
+   "explain": {
+    "fr": "On donne un pion contre développement et activité.",
+    "en": "A pawn for development and activity."
+   },
+   "options": [
+    {
+     "fr": "Un pion pour l'initiative",
+     "en": "A pawn for the initiative"
+    },
+    {
+     "fr": "Une tour",
+     "en": "A rook"
+    },
+    {
+     "fr": "La dame",
+     "en": "The queen"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ps-s1",
+   "type": "puzzle",
+   "theme": "sacrifice",
+   "fen": "5k2/1b2q1pp/p4p2/1p2n3/3B1N2/1P2PP2/6PP/4RBK1 b - - 1 28",
+   "uci": [
+    "e7b4",
+    "d4c5",
+    "b4c5",
+    "f4e6",
+    "f8e7",
+    "e6c5"
+   ],
+   "rating": 1716
+  },
+  {
+   "id": "ps-s2",
+   "type": "puzzle",
+   "theme": "sacrifice",
+   "fen": "2k1r3/ppp2pp1/3r1n1p/5R2/3P3n/2P1q2P/PP1N2P1/R1B2Q1K w - - 6 21",
+   "uci": [
+    "d2f3",
+    "h4f5",
+    "c1e3",
+    "f5g3",
+    "h1g1",
+    "g3f1"
+   ],
+   "rating": 2136
+  },
+  {
+   "id": "ps-c1",
+   "type": "puzzle",
+   "theme": "clearance",
+   "fen": "rr6/3nkppQ/1qp1p3/pp1pP3/5P2/1NP1P3/PP4PP/1K1R3R w - - 0 18",
+   "uci": [
+    "e3e4",
+    "b8h8",
+    "h7g7",
+    "a8g8",
+    "g7g8",
+    "h8g8"
+   ],
+   "rating": 1841
+  },
+  {
+   "id": "ps-q1",
+   "type": "puzzle",
+   "theme": "quietMove",
+   "fen": "8/5k2/6p1/1p2P3/3Q4/5P2/2q1KP2/8 w - - 11 51",
+   "uci": [
+    "d4d2",
+    "c2d2",
+    "e2d2",
+    "g6g5",
+    "f3f4",
+    "g5f4"
+   ],
+   "rating": 2224
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "id": "rook-technique",
+ "level": 6,
+ "title": {
+  "fr": "Finales de tours : Lucena et Philidor",
+  "en": "Rook endgames: Lucena and Philidor"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Les finales de tours sont les plus fréquentes. Deux positions à **connaître par cœur** :\n\n- **Lucena** : tour + pion de la 7e contre tour, avec le roi du côté fort devant son pion et le roi adverse **coupé** : les blancs **gagnent** en construisant un **pont** (tour sur la 4e rangée) pour abriter leur roi des échecs.\n- **Philidor** : le camp faible garde sa tour sur la **6e rangée** (la 3e du point de vue du défenseur) tant que le pion adverse n'a pas avancé ; quand le pion passe en 6e, il passe aux **échecs par derrière**. C'est **nul**.",
+    "en": "Rook endgames are the most common. Two positions to **know by heart**:\n\n- **Lucena**: rook + pawn on the 7th vs rook, with the stronger side's king in front of its pawn and the enemy king **cut off**: White **wins** by building a **bridge** (rook on the 4th rank) to shelter the king from checks.\n- **Philidor**: the weaker side keeps its rook on the **6th rank** (the 3rd from the defender's view) until the pawn advances; once it reaches the 6th, switch to **checks from behind**. It is a **draw**."
+   },
+   "heading": {
+    "fr": "Lucena et Philidor",
+    "en": "Lucena and Philidor"
+   },
+   "board": {
+    "fen": "3K1k2/3P4/8/8/8/8/r7/4R3 w - - 0 1",
+    "caption": {
+     "fr": "Lucena : le roi blanc est en d8, devant son pion d7 ; le roi noir est coupé sur la colonne f. Les blancs gagnent (évaluation Stockfish ≈ +6).",
+     "en": "Lucena: the white king is on d8 in front of its d7 pawn; the black king is cut off on the f-file. White wins (Stockfish evaluation ≈ +6)."
+    },
+    "arrows": [
+     [
+      "e1",
+      "e4",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**Règle d'or** : *les tours appartiennent derrière les pions passés*, les tiens comme ceux de l'adversaire. Et **ne pas être passif** : une tour active vaut souvent un pion.",
+    "en": "**Golden rule**: *rooks belong behind passed pawns*, yours and the opponent's. And **don't be passive**: an active rook is often worth a pawn."
+   },
+   "board": {
+    "fen": "4k3/8/r7/4PK2/8/8/8/4R3 b - - 0 1",
+    "caption": {
+     "fr": "Philidor : les noirs défendent avec leur tour sur la 6e rangée (Rb6, Rh6…). Stockfish : 0,00 — nulle.",
+     "en": "Philidor: Black defends with the rook on the 6th rank (Rb6, Rh6…). Stockfish: 0.00 — a draw."
+    },
+    "arrows": [
+     [
+      "a6",
+      "h6",
+      "blue"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "rt-1",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Quelle position est gagnante : Lucena ou Philidor ?",
+    "en": "Which position is a win: Lucena or Philidor?"
+   },
+   "hint": {
+    "fr": "L'un construit un pont, l'autre est une défense.",
+    "en": "One builds a bridge, the other is a defence."
+   },
+   "explain": {
+    "fr": "Lucena est gagnante pour le camp fort ; Philidor est nulle.",
+    "en": "Lucena is a win for the strong side; Philidor is a draw."
+   },
+   "options": [
+    {
+     "fr": "Lucena",
+     "en": "Lucena"
+    },
+    {
+     "fr": "Philidor",
+     "en": "Philidor"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rt-2",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Dans Lucena, comment le camp fort abrite-t-il son roi des échecs ?",
+    "en": "In Lucena, how does the strong side shelter its king from checks?"
+   },
+   "hint": {
+    "fr": "Le roi sort, la tour fait écran.",
+    "en": "The king steps out, the rook screens."
+   },
+   "explain": {
+    "fr": "La tour en 4e rangée coupe les échecs ; le roi sort puis le pion promeut.",
+    "en": "The rook on the 4th rank blocks the checks; the king steps out and the pawn promotes."
+   },
+   "options": [
+    {
+     "fr": "En construisant un pont avec la tour en 4e rangée",
+     "en": "By building a bridge with the rook on the 4th rank"
+    },
+    {
+     "fr": "En avançant le pion",
+     "en": "By pushing the pawn"
+    },
+    {
+     "fr": "En échangeant les tours",
+     "en": "By trading rooks"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rt-3",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Dans Philidor, sur quelle rangée le défenseur garde-t-il sa tour ?",
+    "en": "In Philidor, on which rank does the defender keep the rook?"
+   },
+   "hint": {
+    "fr": "Elle empêche le roi adverse d'avancer.",
+    "en": "It stops the enemy king from advancing."
+   },
+   "explain": {
+    "fr": "La rangée 6 coupe le roi adverse ; quand le pion avance, échecs par derrière.",
+    "en": "The 6th rank cuts the enemy king off; when the pawn advances, checks from behind."
+   },
+   "options": [
+    {
+     "fr": "La 6e (devant le pion)",
+     "en": "The 6th (in front of the pawn)"
+    },
+    {
+     "fr": "La 1re",
+     "en": "The 1st"
+    },
+    {
+     "fr": "N'importe laquelle",
+     "en": "Any rank"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rt-4",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Où placer sa tour par rapport à un pion passé ?",
+    "en": "Where should the rook go relative to a passed pawn?"
+   },
+   "hint": {
+    "fr": "Tarrasch.",
+    "en": "Tarrasch."
+   },
+   "explain": {
+    "fr": "Règle de Tarrasch : les tours derrière les pions passés.",
+    "en": "Tarrasch's rule: rooks behind passed pawns."
+   },
+   "options": [
+    {
+     "fr": "Derrière le pion",
+     "en": "Behind the pawn"
+    },
+    {
+     "fr": "Devant le pion",
+     "en": "In front of the pawn"
+    },
+    {
+     "fr": "À côté du roi",
+     "en": "Next to the king"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rt-p1",
+   "type": "puzzle",
+   "theme": "rookEndgame",
+   "fen": "4R3/8/8/5kPK/8/1r6/4p3/8 w - - 0 70",
+   "uci": [
+    "h5h6",
+    "b3b6",
+    "h6h5",
+    "b6e6"
+   ],
+   "rating": 1902
+  },
+  {
+   "id": "rt-p2",
+   "type": "puzzle",
+   "theme": "rookEndgame",
+   "fen": "8/3kP2R/6p1/6K1/8/8/7P/4r3 b - - 6 51",
+   "uci": [
+    "e1e7",
+    "g5g6",
+    "e7h7",
+    "g6h7",
+    "d7e6",
+    "h7g6",
+    "e6e7",
+    "g6g7"
+   ],
+   "rating": 2296
+  }
+ ]
+}

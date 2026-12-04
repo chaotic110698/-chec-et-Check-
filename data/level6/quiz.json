@@ -1,0 +1,251 @@
+{
+ "id": "quiz",
+ "level": 6,
+ "title": {
+  "fr": "Quiz du niveau 6",
+  "en": "Level 6 quiz"
+ },
+ "intro": {
+  "fr": "12 questions avancées : calcul, finales de tours et de pions, sacrifices positionnels, tactique. Il faut au moins 9 bonnes réponses. Pas d'indice.",
+  "en": "12 advanced questions: calculation, rook and pawn endings, positional sacrifices, tactics. You need at least 9 correct answers. No hints."
+ },
+ "pass": 0.75,
+ "exercises": [
+  {
+   "id": "q6-1",
+   "type": "find",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Les blancs jouent et **gagnent**. Quel coup ?",
+    "en": "White to move and **win**. Which move?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Ke3! prend l'opposition (e3/e5).",
+    "en": "Ke3! takes the opposition (e3/e5)."
+   },
+   "fen": "8/8/8/4k3/8/5K2/4P3/8 w - - 0 1",
+   "solutions": [
+    "Ke3"
+   ]
+  },
+  {
+   "id": "q6-2",
+   "type": "find",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Les noirs jouent et **sauvent la nulle**. Quel coup ?",
+    "en": "Black to move and **save the draw**. Which move?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Kd6! prend l'opposition (d4/d6).",
+    "en": "Kd6! takes the opposition (d4/d6)."
+   },
+   "fen": "8/8/4k3/8/3KP3/8/8/8 b - - 0 1",
+   "solutions": [
+    "Kd6"
+   ]
+  },
+  {
+   "id": "q6-3",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Lucena est…",
+    "en": "Lucena is…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "On construit un pont avec la tour.",
+    "en": "You build a bridge with the rook."
+   },
+   "options": [
+    {
+     "fr": "Un gain pour le camp fort",
+     "en": "A win for the strong side"
+    },
+    {
+     "fr": "Une nulle",
+     "en": "A draw"
+    },
+    {
+     "fr": "Une perte",
+     "en": "A loss"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q6-4",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Philidor est…",
+    "en": "Philidor is…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "La défense par la 6e rangée.",
+    "en": "Defence along the 6th rank."
+   },
+   "options": [
+    {
+     "fr": "Une nulle",
+     "en": "A draw"
+    },
+    {
+     "fr": "Un gain pour le camp fort",
+     "en": "A win for the strong side"
+    },
+    {
+     "fr": "Un mat",
+     "en": "A mate"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q6-5",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Un sacrifice positionnel doit offrir…",
+    "en": "A positional sacrifice must offer…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Quelque chose de permanent.",
+    "en": "Something permanent."
+   },
+   "options": [
+    {
+     "fr": "Une compensation durable",
+     "en": "Lasting compensation"
+    },
+    {
+     "fr": "Un échec immédiat",
+     "en": "An immediate check"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q6-6",
+   "type": "mc",
+   "tag": "calculation",
+   "prompt": {
+    "fr": "Les coups forcés se regardent dans l'ordre…",
+    "en": "Forcing moves are examined in the order…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Les échecs forcent le plus.",
+    "en": "Checks force the most."
+   },
+   "options": [
+    {
+     "fr": "Échecs, captures, menaces",
+     "en": "Checks, captures, threats"
+    },
+    {
+     "fr": "Menaces, captures, échecs",
+     "en": "Threats, captures, checks"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q6-p1",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "4r2k/ppp3p1/2n3b1/2P1q1P1/2B1r1P1/P3Q3/1P4K1/4R2R b - - 0 24",
+   "uci": [
+    "g6h7",
+    "h1h7",
+    "h8h7",
+    "e3h3",
+    "h7g6",
+    "h3h5"
+   ],
+   "rating": 2147
+  },
+  {
+   "id": "q6-p2",
+   "type": "puzzle",
+   "theme": "sacrifice",
+   "fen": "2r5/5p1k/4pPpp/pP1pP3/1P4PP/K1nRRN2/2r5/8 b - - 0 37",
+   "uci": [
+    "a5a4",
+    "d3c3",
+    "c2c3",
+    "e3c3",
+    "c8c3",
+    "a3a4",
+    "c3f3",
+    "b5b6"
+   ],
+   "rating": 2216
+  },
+  {
+   "id": "q6-p3",
+   "type": "puzzle",
+   "theme": "pawnEndgame",
+   "fen": "8/8/4p1p1/4P2k/5P2/4K3/8/8 w - - 7 63",
+   "uci": [
+    "e3f3",
+    "h5h4",
+    "f3e4",
+    "h4g4",
+    "e4e3",
+    "g4g3"
+   ],
+   "rating": 2226
+  },
+  {
+   "id": "q6-p4",
+   "type": "puzzle",
+   "theme": "rookEndgame",
+   "fen": "8/7p/6pk/5P2/5K2/2r4P/5R2/8 b - - 0 40",
+   "uci": [
+    "c3h3",
+    "f5f6",
+    "h3h5",
+    "f4e4",
+    "h5a5",
+    "f6f7"
+   ],
+   "rating": 2250
+  },
+  {
+   "id": "q6-p5",
+   "type": "puzzle",
+   "theme": "quietMove",
+   "fen": "1B6/8/8/1p1k4/6K1/8/2n3P1/8 w - - 0 53",
+   "uci": [
+    "g4f4",
+    "b5b4",
+    "b8e5",
+    "c2d4",
+    "f4e3",
+    "d5e5"
+   ],
+   "rating": 2255
+  },
+  {
+   "id": "q6-p6",
+   "type": "puzzle",
+   "theme": "clearance",
+   "fen": "2k5/2r2p2/3Q2p1/3Pp1b1/8/1P1N4/P1Pq4/1K2R3 w - - 3 42",
+   "uci": [
+    "d6f8",
+    "c8b7",
+    "f8b4",
+    "d2b4",
+    "d3b4",
+    "g5d2"
+   ],
+   "rating": 2141
+  }
+ ]
+}

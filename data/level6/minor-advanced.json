@@ -1,0 +1,174 @@
+{
+ "id": "minor-advanced",
+ "level": 6,
+ "title": {
+  "fr": "Finales de pièces légères",
+  "en": "Minor-piece endgames"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**Fous de couleurs opposées** : même avec un ou deux pions de moins, la nulle est fréquente, car le fou adverse protège sur d'autres cases. Mais avec **beaucoup de pièces** sur l'échiquier, ils favorisent l'attaquant (le fou attaque des cases que l'autre ne défend pas).\n\n**Fou contre cavalier** : le fou domine quand les pions sont **des deux côtés** de l'échiquier ; le cavalier brille dans les structures **fermées**.\n\n**Deux fous** (paire) : forts en finale, surtout sur colonnes ouvertes.",
+    "en": "**Opposite-coloured bishops**: even a pawn or two down, a draw is common, since the enemy bishop guards other squares. But with **many pieces** on the board they favour the attacker (the bishop hits squares the other can't defend).\n\n**Bishop vs knight**: the bishop dominates when pawns are on **both sides** of the board; the knight shines in **closed** structures.\n\n**Two bishops** (the pair): strong in endgames, especially on open files."
+   },
+   "heading": {
+    "fr": "Fous et cavaliers",
+    "en": "Bishops and knights"
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "mi-1",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Fous de couleurs opposées en finale : tendance ?",
+    "en": "Opposite-coloured bishops in an endgame: tendency?"
+   },
+   "hint": {
+    "fr": "Le fou adverse protège sur d'autres cases.",
+    "en": "The enemy bishop guards on other squares."
+   },
+   "explain": {
+    "fr": "Même un pion de plus ne suffit souvent pas à gagner.",
+    "en": "Even a pawn up often isn't enough to win."
+   },
+   "options": [
+    {
+     "fr": "Nulle fréquente",
+     "en": "Often drawn"
+    },
+    {
+     "fr": "Gain facile pour le camp avec le plus de pions",
+     "en": "Easy win for the side with more pawns"
+    },
+    {
+     "fr": "Toujours perdant",
+     "en": "Always lost"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "mi-2",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Le fou domine le cavalier quand…",
+    "en": "The bishop dominates the knight when…"
+   },
+   "hint": {
+    "fr": "Le fou a une grande portée.",
+    "en": "The bishop has long range."
+   },
+   "explain": {
+    "fr": "La portée du fou lui permet de surveiller les deux ailes.",
+    "en": "The bishop's range lets it cover both wings."
+   },
+   "options": [
+    {
+     "fr": "Il y a des pions des deux côtés",
+     "en": "There are pawns on both wings"
+    },
+    {
+     "fr": "Les pions sont bloqués au centre",
+     "en": "The pawns are locked in the centre"
+    },
+    {
+     "fr": "Il y a très peu de cases",
+     "en": "There are very few squares"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "mi-3",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Le cavalier est préféré au fou quand…",
+    "en": "The knight is preferred to the bishop when…"
+   },
+   "hint": {
+    "fr": "Il saute par-dessus les pions.",
+    "en": "It jumps over pawns."
+   },
+   "explain": {
+    "fr": "Un cavalier n'est pas gêné par les pions bloqués.",
+    "en": "A knight isn't hindered by blocked pawns."
+   },
+   "options": [
+    {
+     "fr": "La structure est fermée",
+     "en": "The structure is closed"
+    },
+    {
+     "fr": "Les lignes sont ouvertes",
+     "en": "The lines are open"
+    },
+    {
+     "fr": "Les pions sont sur une seule aile",
+     "en": "Pawns are on one wing only"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "mi-b1",
+   "type": "puzzle",
+   "theme": "bishopEndgame",
+   "fen": "7k/p4pp1/2P4p/5b2/8/1P2PK2/P5PP/8 b - - 2 36",
+   "uci": [
+    "h8g8",
+    "f3f4",
+    "f5e6",
+    "f4e5",
+    "g8f8",
+    "e5d6"
+   ],
+   "rating": 1960
+  },
+  {
+   "id": "mi-b2",
+   "type": "puzzle",
+   "theme": "bishopEndgame",
+   "fen": "4k3/4b3/1K5p/2p5/PpB5/7P/2P5/8 b - - 0 41",
+   "uci": [
+    "e8d8",
+    "b6b7",
+    "e7d6",
+    "a4a5"
+   ],
+   "rating": 2218
+  },
+  {
+   "id": "mi-k1",
+   "type": "puzzle",
+   "theme": "knightEndgame",
+   "fen": "8/3N4/3p4/1ppP3p/3k3P/P5P1/8/6K1 w - - 0 44",
+   "uci": [
+    "d7f6",
+    "b5b4",
+    "a3b4",
+    "c5b4"
+   ],
+   "rating": 1935
+  },
+  {
+   "id": "mi-k2",
+   "type": "puzzle",
+   "theme": "knightEndgame",
+   "fen": "6k1/8/p2Np1PP/1p6/1Pp5/2K1n3/8/8 b - - 0 68",
+   "uci": [
+    "e3f5",
+    "h6h7",
+    "g8g7",
+    "d6f7",
+    "g7g6",
+    "h7h8q"
+   ],
+   "rating": 2310
+  }
+ ]
+}
