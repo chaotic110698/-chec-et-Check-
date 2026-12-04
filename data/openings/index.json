@@ -9,6 +9,11 @@
   "petroff-black",
   "slav-black",
   "nimzo-black",
-  "kings-indian-black"
+  "kings-indian-black",
+  "scandinavian-black",
+  "london-white",
+  "english-white",
+  "scotch-white",
+  "pirc-black"
  ]
 }
