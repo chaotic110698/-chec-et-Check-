@@ -1,0 +1,181 @@
+{
+ "id": "outposts-bishops",
+ "level": 5,
+ "title": {
+  "fr": "Avant-postes et fous",
+  "en": "Outposts and bishops"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un **avant-poste** est une case avancée (4e à 6e rangée) **protégée par un de tes pions** et que les pions adverses ne peuvent plus attaquer. Un cavalier installé là est très fort : on ne peut pas le chasser.\n\nLe cavalier aime les positions **fermées** et les avant-postes ; le fou aime les positions **ouvertes** et les longues diagonales.",
+    "en": "An **outpost** is an advanced square (4th to 6th rank) **protected by one of your pawns** that enemy pawns can no longer attack. A knight settled there is very strong: it cannot be driven away.\n\nThe knight likes **closed** positions and outposts; the bishop likes **open** positions and long diagonals."
+   },
+   "board": {
+    "fen": "r2q1rk1/pp3ppp/3p1n2/8/2P1P3/8/PP3PPP/R2Q1RK1 w - - 0 1",
+    "caption": {
+     "fr": "d5 est un avant-poste blanc : protégé par c4 et e4, et les noirs n'ont plus de pion en c ou en e pour l'attaquer.",
+     "en": "d5 is a white outpost: protected by c4 and e4, and Black has no c- or e-pawn left to attack it."
+    },
+    "circles": [
+     [
+      "d5",
+      "green"
+     ],
+     [
+      "c4",
+      "blue"
+     ],
+     [
+      "e4",
+      "blue"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**Bon fou, mauvais fou.** Un fou est « mauvais » quand ses propres pions sont sur les cases de sa couleur : ils le bloquent. Un « bon » fou a ses pions sur l'autre couleur. Le plan : échanger son mauvais fou, ou l'activer **en dehors** de la chaîne de pions.\n\nLa **paire de fous** est un avantage dans les positions ouvertes : deux fous couvrent toutes les cases.",
+    "en": "**Good bishop, bad bishop.** A bishop is \"bad\" when its own pawns are on its colour: they block it. A \"good\" bishop has its pawns on the other colour. The plan: trade your bad bishop, or activate it **outside** the pawn chain.\n\nThe **bishop pair** is an advantage in open positions: two bishops cover every square."
+   },
+   "board": {
+    "fen": "r2q1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP3PPP/R1BQ1RK1 w - - 0 1",
+    "caption": {
+     "fr": "Le fou c1 (cases sombres) est « mauvais » : les pions b2, c3, d4, e3, f2 sont sur des cases sombres. Le fou d3 (cases claires) est bon.",
+     "en": "The c1 bishop (dark squares) is \"bad\": the pawns b2, c3, d4, e3, f2 are on dark squares. The d3 bishop (light squares) is good."
+    },
+    "circles": [
+     [
+      "c1",
+      "red"
+     ],
+     [
+      "d3",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ob-1",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche la case d'**avant-poste** pour un cavalier blanc.",
+    "en": "Tap the **outpost** square for a white knight."
+   },
+   "hint": {
+    "fr": "Case protégée par un pion blanc, que les pions noirs ne peuvent pas attaquer.",
+    "en": "A square protected by a white pawn that Black's pawns cannot attack."
+   },
+   "explain": {
+    "fr": "d5 : protégée par c4 et e4 ; les noirs n'ont plus de pion en c ni en e pour l'attaquer.",
+    "en": "d5: protected by c4 and e4; Black has no c- or e-pawn left to attack it."
+   },
+   "fen": "r2q1rk1/pp3ppp/3p1n2/8/2P1P3/8/PP3PPP/R2Q1RK1 w - - 0 1",
+   "targets": [
+    "d5"
+   ]
+  },
+  {
+   "id": "ob-2",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le **mauvais fou** des blancs.",
+    "en": "Tap White's **bad bishop**."
+   },
+   "hint": {
+    "fr": "Compte les pions blancs sur cases sombres et sur cases claires.",
+    "en": "Count White's pawns on dark and light squares."
+   },
+   "explain": {
+    "fr": "Le fou c1 (sombre) est bloqué par 5 pions sur cases sombres ; le fou d3 n'en a que 3 sur sa couleur.",
+    "en": "The c1 bishop (dark) is blocked by 5 pawns on dark squares; the d3 bishop only has 3 on its colour."
+   },
+   "fen": "r2q1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP3PPP/R1BQ1RK1 w - - 0 1",
+   "targets": [
+    "c1"
+   ]
+  },
+  {
+   "id": "ob-3",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le **mauvais fou** des blancs.",
+    "en": "Tap White's **bad bishop**."
+   },
+   "hint": {
+    "fr": "Cette fois, regarde la couleur des pions.",
+    "en": "This time look at the colour of the pawns."
+   },
+   "explain": {
+    "fr": "Les 7 pions blancs sont sur cases claires : le fou f1 (clair) est très mauvais, c1 est bon.",
+    "en": "All 7 white pawns are on light squares: the f1 bishop (light) is very bad, c1 is good."
+   },
+   "fen": "2r2rk1/pp1b1ppp/2n1pn2/3p4/4P3/3P1P1P/P1P3P1/R1BQ1BK1 w - - 0 1",
+   "targets": [
+    "f1"
+   ]
+  },
+  {
+   "id": "ob-4",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quelle pièce préfère les positions fermées avec avant-postes ?",
+    "en": "Which piece prefers closed positions with outposts?"
+   },
+   "hint": {
+    "fr": "Un fou est gêné par les pions, un cavalier saute par-dessus.",
+    "en": "A bishop is hampered by pawns, a knight jumps over them."
+   },
+   "explain": {
+    "fr": "Le cavalier saute au-dessus des pions et s'installe sur un avant-poste ; le fou, lui, demande des diagonales ouvertes.",
+    "en": "The knight jumps over pawns and settles on an outpost; the bishop needs open diagonals."
+   },
+   "options": [
+    {
+     "fr": "Le cavalier",
+     "en": "The knight"
+    },
+    {
+     "fr": "Le fou",
+     "en": "The bishop"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ob-p1",
+   "type": "puzzle",
+   "theme": "trappedPiece",
+   "fen": "r6r/Q1p2Pq1/1p1k3p/6p1/8/P1N5/1PP2PPP/4R1K1 w - - 0 25",
+   "uci": [
+    "c3e4",
+    "d6c6",
+    "a7a8",
+    "h8a8"
+   ],
+   "rating": 1610
+  },
+  {
+   "id": "ob-p2",
+   "type": "puzzle",
+   "theme": "trappedPiece",
+   "fen": "6k1/7p/3p2p1/3P1p2/B2n1P2/7P/6P1/5K2 b - - 0 36",
+   "uci": [
+    "h7h6",
+    "f1f2",
+    "g6g5",
+    "f2e3",
+    "d4e6",
+    "d5e6"
+   ],
+   "rating": 1911
+  }
+ ]
+}

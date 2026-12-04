@@ -131,7 +131,9 @@
     "endgames": "Finales",
     "kpk": "Finales de pions",
     "rookend": "Finales de tours",
-    "repertoire": "Ouvertures"
+    "repertoire": "Ouvertures",
+    "strategy": "Stratégie",
+    "structure": "Structure de pions"
   },
   "settings": {
     "language": "Langue",

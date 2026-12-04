@@ -1,5 +1,5 @@
 {
- "version": "305f887b8f9250acd686bc8f20658327ce39ccc4",
+ "version": "8c745035703781f9840362a5169051373de8ef07",
  "files": [
   "LICENSE",
   "credits.html",
@@ -55,6 +55,16 @@
   "data/level4/repertoire-basics.json",
   "data/level4/sicilian-white.json",
   "data/level4/traps.json",
+  "data/level5/converting.json",
+  "data/level5/endgame-strategy.json",
+  "data/level5/exchanges-pairs.json",
+  "data/level5/files-7th.json",
+  "data/level5/king-attack.json",
+  "data/level5/outposts-bishops.json",
+  "data/level5/pawn-structure.json",
+  "data/level5/planning.json",
+  "data/level5/prophylaxis.json",
+  "data/level5/quiz.json",
   "data/levels.json",
   "data/lexicon/basics.json",
   "data/lexicon/endgames.json",

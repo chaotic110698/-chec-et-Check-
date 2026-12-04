@@ -1,0 +1,155 @@
+{
+ "id": "prophylaxis",
+ "level": 5,
+ "title": {
+  "fr": "Prophylaxie et initiative",
+  "en": "Prophylaxis and initiative"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "La **prophylaxie** consiste à empêcher les plans de l'adversaire **avant** qu'ils ne deviennent dangereux. À chaque coup, demande-toi : « *Que veut jouer mon adversaire ? Quelle est sa menace ?* ». Parfois le meilleur coup est un petit coup qui enlève sa meilleure case ou sa meilleure idée.\n\nL'**initiative** : tu imposes le rythme avec des menaces successives. Avoir l'initiative vaut parfois un pion : l'adversaire doit réagir, sans pouvoir réaliser ses propres plans.",
+    "en": "**Prophylaxis** means stopping the opponent's plans **before** they become dangerous. At each move, ask: \"*What does my opponent want to play? What is his threat?*\". Sometimes the best move is a small one that takes away his best square or best idea.\n\n**Initiative**: you set the tempo with successive threats. Having the initiative is sometimes worth a pawn: the opponent must react, unable to carry out his own plans."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pr-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quelle question te poser à chaque coup (prophylaxie) ?",
+    "en": "What question should you ask yourself at each move (prophylaxis)?"
+   },
+   "hint": {
+    "fr": "C'est la question de la menace adverse.",
+    "en": "It is the question about the opponent's threat."
+   },
+   "explain": {
+    "fr": "Anticiper les menaces, c'est gagner un temps précieux sur l'adversaire.",
+    "en": "Anticipating threats wins you valuable time over the opponent."
+   },
+   "options": [
+    {
+     "fr": "Que veut jouer mon adversaire ?",
+     "en": "What does my opponent want to play?"
+    },
+    {
+     "fr": "Combien de pièces ai-je ?",
+     "en": "How many pieces do I have?"
+    },
+    {
+     "fr": "Quelle est la couleur de mon fou ?",
+     "en": "What is the colour of my bishop?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pr-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Avoir l'initiative signifie…",
+    "en": "Having the initiative means…"
+   },
+   "hint": {
+    "fr": "Ce n'est pas qu'avoir le trait.",
+    "en": "It is not just having the move."
+   },
+   "explain": {
+    "fr": "L'adversaire doit réagir sans pouvoir réaliser ses plans : l'initiative compense parfois un pion.",
+    "en": "The opponent must react without carrying out his plans: the initiative sometimes compensates a pawn."
+   },
+   "options": [
+    {
+     "fr": "Imposer le rythme avec des menaces",
+     "en": "Setting the tempo with threats"
+    },
+    {
+     "fr": "Avoir plus de pièces",
+     "en": "Having more pieces"
+    },
+    {
+     "fr": "Jouer le premier coup",
+     "en": "Playing the first move"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pr-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Ton adversaire menace de s'installer sur un avant-poste. Que fais-tu ?",
+    "en": "Your opponent threatens to settle on an outpost. What do you do?"
+   },
+   "hint": {
+    "fr": "Prévenir vaut mieux que guérir.",
+    "en": "Prevention beats cure."
+   },
+   "explain": {
+    "fr": "Un coup préventif (par exemple avancer un pion pour contrôler la case) évite d'avoir à subir un cavalier inchassable.",
+    "en": "A preventive move (for example pushing a pawn to control the square) avoids having to endure an immovable knight."
+   },
+   "options": [
+    {
+     "fr": "Lui enlever l'avant-poste (par exemple avec un pion) avant qu'il y arrive",
+     "en": "Take the outpost away (for example with a pawn) before he arrives"
+    },
+    {
+     "fr": "Attendre qu'il y soit",
+     "en": "Wait until he is there"
+    },
+    {
+     "fr": "Ignorer",
+     "en": "Ignore it"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pr-p1",
+   "type": "puzzle",
+   "theme": "defensiveMove",
+   "fen": "5r1r/ppp2p2/3k4/3PNR2/8/5K1P/PPP3P1/8 w - - 1 34",
+   "uci": [
+    "e5f7",
+    "d6e7",
+    "f7h8",
+    "f8f5"
+   ],
+   "rating": 1587
+  },
+  {
+   "id": "pr-p2",
+   "type": "puzzle",
+   "theme": "defensiveMove",
+   "fen": "6k1/3q1ppp/b7/8/1Q1B4/P3PPP1/2r2K1P/R6R w - - 0 33",
+   "uci": [
+    "f2g1",
+    "d7h3",
+    "b4b8",
+    "a6c8"
+   ],
+   "rating": 1839
+  },
+  {
+   "id": "pr-q1",
+   "type": "puzzle",
+   "theme": "quietMove",
+   "fen": "8/p5k1/3b1n1p/8/3Pr3/1P5P/P1Q3P1/6K1 w - - 5 38",
+   "uci": [
+    "c2c6",
+    "d6g3",
+    "c6c3",
+    "e4e1",
+    "c3e1",
+    "g3e1"
+   ],
+   "rating": 2004
+  }
+ ]
+}

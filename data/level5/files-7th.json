@@ -1,0 +1,161 @@
+{
+ "id": "files-7th",
+ "level": 5,
+ "title": {
+  "fr": "Colonnes ouvertes et 7e rangée",
+  "en": "Open files and the 7th rank"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une **colonne ouverte** n'a aucun pion ; une **colonne semi-ouverte** n'a que des pions adverses (pour toi). Les tours y sont puissantes : place-y une tour, puis double-la (deux tours sur la même colonne).\n\nObjectif : **pénétrer** par la colonne ouverte, jusqu'à la 7e rangée.\n\nUne **tour en 7e** attaque les pions adverses non protégés (ceux restés sur leur rangée de départ) et enferme le roi sur la dernière rangée.",
+    "en": "An **open file** has no pawns; a **half-open file** has only enemy pawns (for you). Rooks are powerful there: put a rook on it, then double (two rooks on the same file).\n\nGoal: **penetrate** along the open file, up to the 7th rank.\n\nA **rook on the 7th** attacks unprotected enemy pawns (those still on their starting rank) and shuts the king in on the back rank."
+   },
+   "board": {
+    "fen": "r3r1k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R3R1K1 w - - 0 1",
+    "caption": {
+     "fr": "La colonne e est ouverte (aucun pion) : les deux tours se la disputent. Celui qui y prend le contrôle et pénètre en 7e gagne souvent.",
+     "en": "The e-file is open (no pawns): both rooks contest it. Whoever controls it and penetrates to the 7th often wins."
+    },
+    "arrows": [
+     [
+      "e1",
+      "e7",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ft-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quelle colonne est ouverte (sans aucun pion) ?",
+    "en": "Which file is open (with no pawns at all)?"
+   },
+   "hint": {
+    "fr": "Regarde chaque colonne de haut en bas.",
+    "en": "Look at each file from top to bottom."
+   },
+   "explain": {
+    "fr": "La colonne e n'a aucun pion blanc ni noir.",
+    "en": "The e-file has no pawns at all, white or black."
+   },
+   "fen": "r3r1k1/pp3ppp/2p5/8/8/2P5/PP3PPP/R3R1K1 w - - 0 1",
+   "options": [
+    {
+     "fr": "a",
+     "en": "a"
+    },
+    {
+     "fr": "c",
+     "en": "c"
+    },
+    {
+     "fr": "e",
+     "en": "e"
+    },
+    {
+     "fr": "g",
+     "en": "g"
+    }
+   ],
+   "answer": 2
+  },
+  {
+   "id": "ft-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que fait une tour en 7e rangée ?",
+    "en": "What does a rook on the 7th rank do?"
+   },
+   "hint": {
+    "fr": "Les pions de départ adverses sont sur cette rangée.",
+    "en": "The opponent's starting pawns are on that rank."
+   },
+   "explain": {
+    "fr": "Une tour en 7e est souvent décisive : elle prend les pions et menace des mats sur la dernière rangée.",
+    "en": "A rook on the 7th is often decisive: it takes pawns and threatens mates on the back rank."
+   },
+   "options": [
+    {
+     "fr": "Attaque les pions non évolués et gêne le roi",
+     "en": "Attacks unadvanced pawns and cramps the king"
+    },
+    {
+     "fr": "Est inutile",
+     "en": "Is useless"
+    },
+    {
+     "fr": "Se fait toujours piéger",
+     "en": "Always gets trapped"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ft-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que signifie « doubler les tours » ?",
+    "en": "What does \"doubling rooks\" mean?"
+   },
+   "hint": {
+    "fr": "Elles se protègent l'une l'autre.",
+    "en": "They protect each other."
+   },
+   "explain": {
+    "fr": "Deux tours sur une colonne ouverte se protègent mutuellement et ont un poids énorme.",
+    "en": "Two rooks on an open file protect each other and carry huge weight."
+   },
+   "options": [
+    {
+     "fr": "Mettre deux tours sur la même colonne",
+     "en": "Putting two rooks on the same file"
+    },
+    {
+     "fr": "Échanger les tours",
+     "en": "Trading rooks"
+    },
+    {
+     "fr": "Jouer deux fois de suite",
+     "en": "Moving twice in a row"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ft-p1",
+   "type": "puzzle",
+   "theme": "rookEndgame",
+   "fen": "8/6R1/6p1/5p1p/3r1P1P/8/3k1K2/8 w - - 34 92",
+   "uci": [
+    "g7g6",
+    "d4f4",
+    "f2g2",
+    "f4g4",
+    "g6g4",
+    "f5g4"
+   ],
+   "rating": 1604
+  },
+  {
+   "id": "ft-p2",
+   "type": "puzzle",
+   "theme": "rookEndgame",
+   "fen": "1r6/7p/5k2/2PP2p1/3K4/1p6/7P/1R6 b - - 0 36",
+   "uci": [
+    "b3b2",
+    "c5c6",
+    "f6e7",
+    "d4c5"
+   ],
+   "rating": 1752
+  }
+ ]
+}

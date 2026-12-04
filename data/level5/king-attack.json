@@ -1,0 +1,165 @@
+{
+ "id": "king-attack",
+ "level": 5,
+ "title": {
+  "fr": "L'attaque du roi",
+  "en": "Attacking the king"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Avant d'attaquer le roi, vérifie les **conditions** :\n\n- Ton **développement** est supérieur (plus de pièces dans l'attaque).\n- Le roi adverse est **affaibli** (pions avancés, colonnes ouvertes, roi sans abri).\n- Tu as une **pièce de plus** qui peut participer (la dame, un cavalier, un fou).\n\n**Roques opposés** : chaque camp attaque le roi de l'autre en poussant ses pions (*pawn storm*). C'est une course : la vitesse compte. **Roques du même côté** : on attaque avec les pièces, rarement avec les pions.",
+    "en": "Before attacking the king, check the **conditions**:\n\n- Your **development** is superior (more pieces in the attack).\n- The enemy king is **weakened** (advanced pawns, open files, a king without shelter).\n- You have an **extra piece** that can join (the queen, a knight, a bishop).\n\n**Opposite-side castling**: each side attacks the other's king by pushing pawns (*pawn storm*). It is a race: speed matters. **Same-side castling**: you attack with pieces, rarely with pawns."
+   }
+  },
+  {
+   "text": {
+    "fr": "**Le sacrifice classique : le « cadeau grec »** (Bxh7+). Un fou sacrifie en h7 pour attirer le roi, puis Ng5+ et la dame arrive en h5. Il ne marche que si le cavalier f6 noir est absent ou déplacé, et si la dame peut rejoindre l'attaque.\n\n**Règle de sécurité : ne sacrifie que si tu as calculé l'attaque jusqu'au bout.** Une attaque qui échoue te laisse avec moins de matériel.",
+    "en": "**The classic sacrifice: the \"Greek gift\"** (Bxh7+). A bishop sacrifices on h7 to lure the king, then Ng5+ and the queen arrives on h5. It only works if Black's f6 knight is absent or moved, and if the queen can join the attack.\n\n**Safety rule: only sacrifice if you have calculated the attack to the end.** A failed attack leaves you with less material."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ka-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Dans quelle situation une attaque directe sur le roi a-t-elle des chances de réussir ?",
+    "en": "When does a direct attack on the king have chances of success?"
+   },
+   "hint": {
+    "fr": "Il faut des forces dans l'attaque.",
+    "en": "You need forces in the attack."
+   },
+   "explain": {
+    "fr": "Une attaque demande plus de pièces dans la zone que la défense n'en a.",
+    "en": "An attack needs more pieces in the zone than the defence has."
+   },
+   "options": [
+    {
+     "fr": "Quand mon développement est supérieur et le roi est affaibli",
+     "en": "When my development is superior and the king is weakened"
+    },
+    {
+     "fr": "Quand j'ai moins de pièces",
+     "en": "When I have fewer pieces"
+    },
+    {
+     "fr": "Toujours",
+     "en": "Always"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ka-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que signifie « roques opposés » ?",
+    "en": "What does \"opposite-side castling\" mean?"
+   },
+   "hint": {
+    "fr": "Souvent : un grand roque et un petit roque.",
+    "en": "Often: one long and one short castling."
+   },
+   "explain": {
+    "fr": "Chacun pousse ses pions contre le roi adverse : la partie devient une course.",
+    "en": "Each side pushes pawns against the other's king: the game becomes a race."
+   },
+   "options": [
+    {
+     "fr": "Les deux rois roquent sur des ailes différentes",
+     "en": "The two kings castle on different wings"
+    },
+    {
+     "fr": "Les deux rois roquent ensemble",
+     "en": "The two kings castle together"
+    },
+    {
+     "fr": "Il n'y a pas de roque",
+     "en": "There is no castling"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ka-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quand faut-il tenter un sacrifice d'attaque (comme le cadeau grec) ?",
+    "en": "When should you try an attacking sacrifice (like the Greek gift)?"
+   },
+   "hint": {
+    "fr": "Un sacrifice raté coûte cher.",
+    "en": "A failed sacrifice is costly."
+   },
+   "explain": {
+    "fr": "Il faut calculer les défenses : un sacrifice « de principe » sans calcul est une erreur.",
+    "en": "You must calculate the defences: a sacrifice \"on principle\" without calculation is a mistake."
+   },
+   "options": [
+    {
+     "fr": "Seulement si l'attaque est calculée jusqu'au bout",
+     "en": "Only if the attack is calculated to the end"
+    },
+    {
+     "fr": "Dès qu'on a un fou sur la diagonale",
+     "en": "As soon as you have a bishop on the diagonal"
+    },
+    {
+     "fr": "Jamais",
+     "en": "Never"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ka-p1",
+   "type": "puzzle",
+   "theme": "exposedKing",
+   "fen": "5r2/q7/6k1/1p4b1/1P1pB1Q1/3P4/7P/7K b - - 3 41",
+   "uci": [
+    "g6h6",
+    "g4h3",
+    "h6g7",
+    "h3h7",
+    "g7f6",
+    "h7a7"
+   ],
+   "rating": 1600
+  },
+  {
+   "id": "ka-p2",
+   "type": "puzzle",
+   "theme": "exposedKing",
+   "fen": "8/8/2B4p/p7/P2b4/2Pkpp2/7P/5K2 w - - 2 43",
+   "uci": [
+    "c3d4",
+    "e3e2",
+    "f1e1",
+    "f3f2",
+    "e1f2",
+    "d3d2"
+   ],
+   "rating": 1836
+  },
+  {
+   "id": "ka-a1",
+   "type": "puzzle",
+   "theme": "attraction",
+   "fen": "r5k1/1p1Pn2p/2n3p1/3p2N1/p2q2P1/1P4B1/2P1B2P/5Q1K b - - 2 28",
+   "uci": [
+    "a8f8",
+    "f1f8",
+    "g8f8",
+    "g5e6",
+    "f8f7",
+    "e6d4"
+   ],
+   "rating": 1585
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "id": "endgame-strategy",
+ "level": 5,
+ "title": {
+  "fr": "Stratégie en finale",
+  "en": "Endgame strategy"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "En finale, les principes changent un peu :\n\n- **Le roi devient une pièce active** : amène-le au centre et vers les pions.\n- **Le pion passé éloigné** (*outside passed pawn*) : il détourne le roi adverse, ce qui laisse ton roi manger les pions de l'autre côté.\n- **Le zugzwang** : l'adversaire serait mieux s'il pouvait passer son tour. Très fréquent dans les finales de pions.\n- **L'activité avant le matériel** : une tour active vaut mieux qu'un pion.",
+    "en": "In the endgame, the principles change a little:\n\n- **The king becomes an active piece**: bring it to the centre and towards the pawns.\n- **The outside passed pawn**: it lures the enemy king away, so your king can eat the pawns on the other side.\n- **Zugzwang**: the opponent would be better off if he could pass. Very frequent in pawn endings.\n- **Activity before material**: an active rook is worth more than a pawn."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "es-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "En finale, que devient le roi ?",
+    "en": "In the endgame, what does the king become?"
+   },
+   "hint": {
+    "fr": "Il n'y a plus de dames, donc moins de danger.",
+    "en": "There are no queens, so less danger."
+   },
+   "explain": {
+    "fr": "Sans dames, le roi peut sortir sans risque et devient une pièce de combat.",
+    "en": "Without queens, the king can come out safely and becomes a fighting piece."
+   },
+   "options": [
+    {
+     "fr": "Une pièce active qui va au centre",
+     "en": "An active piece that goes to the centre"
+    },
+    {
+     "fr": "Une pièce à cacher",
+     "en": "A piece to hide"
+    },
+    {
+     "fr": "Une pièce inutile",
+     "en": "A useless piece"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "es-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Qu'est-ce qu'un pion passé éloigné ?",
+    "en": "What is an outside passed pawn?"
+   },
+   "hint": {
+    "fr": "Il crée une menace d'un côté, tandis que le roi agit de l'autre.",
+    "en": "It creates a threat on one side while the king acts on the other."
+   },
+   "explain": {
+    "fr": "Le roi adverse doit courir derrière lui ; le tien en profite pour attaquer les pions de l'autre aile.",
+    "en": "The enemy king must run after it; yours takes advantage to attack the pawns on the other wing."
+   },
+   "options": [
+    {
+     "fr": "Un pion passé loin des autres pions, qui attire le roi adverse",
+     "en": "A passed pawn far from the other pawns, which lures the enemy king"
+    },
+    {
+     "fr": "Un pion bloqué",
+     "en": "A blocked pawn"
+    },
+    {
+     "fr": "Un pion doublé",
+     "en": "A doubled pawn"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "es-z1",
+   "type": "puzzle",
+   "theme": "zugzwang",
+   "fen": "8/5k2/4p3/6Pp/4K2P/8/8/8 b - - 3 88",
+   "uci": [
+    "f7e7",
+    "e4e5",
+    "e7f7",
+    "e5d6"
+   ],
+   "rating": 1594
+  },
+  {
+   "id": "es-e1",
+   "type": "puzzle",
+   "theme": "pawnEndgame",
+   "fen": "8/p7/1p1p1kp1/3P3p/1PPK4/8/P6P/8 b - - 0 39",
+   "uci": [
+    "g6g5",
+    "c4c5",
+    "d6c5",
+    "b4c5",
+    "g5g4",
+    "c5c6"
+   ],
+   "rating": 1589
+  },
+  {
+   "id": "es-e2",
+   "type": "puzzle",
+   "theme": "pawnEndgame",
+   "fen": "8/7p/p4k2/3p1pp1/1PpP1P2/P3PK1P/8/8 w - - 0 38",
+   "uci": [
+    "a3a4",
+    "g5g4",
+    "h3g4",
+    "f5g4"
+   ],
+   "rating": 1889
+  },
+  {
+   "id": "es-b1",
+   "type": "puzzle",
+   "theme": "bishopEndgame",
+   "fen": "8/8/3P4/2k1P3/p1P1K2b/8/P7/8 b - - 0 54",
+   "uci": [
+    "c5c4",
+    "e5e6",
+    "h4g3",
+    "e6e7",
+    "g3d6",
+    "e7e8q"
+   ],
+   "rating": 1702
+  },
+  {
+   "id": "es-k1",
+   "type": "puzzle",
+   "theme": "knightEndgame",
+   "fen": "8/4p3/n2k2p1/1p3p1p/1P1K1P1P/3N2P1/8/8 b - - 0 38",
+   "uci": [
+    "d6e6",
+    "d3c5",
+    "a6c5",
+    "d4c5"
+   ],
+   "rating": 1722
+  }
+ ]
+}

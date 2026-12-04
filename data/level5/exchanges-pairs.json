@@ -1,0 +1,178 @@
+{
+ "id": "exchanges-pairs",
+ "level": 5,
+ "title": {
+  "fr": "Échanges et paire de fous",
+  "en": "Exchanges and the bishop pair"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**Échanger n'est pas un coup anodin.** Avant d'échanger, demande-toi :\n\n- Quelle pièce reste-t-il à *moi* ? À *lui* ?\n- Est-ce que j'abandonne une case clé ou un bon fou ?\n- Est-ce que je suis en avance (alors j'échange) ou en retard (alors j'évite) ?\n\n**Règles pratiques** : quand tu es **plus fort matériellement**, échange les pièces (et pas les pions). Quand tu es **à l'étroit**, échange pour te dégager. Quand tu as la **paire de fous**, ouvre la position.",
+    "en": "**Trading is not a trivial move.** Before trading, ask yourself:\n\n- Which piece is left for *me*? For *him*?\n- Am I giving up a key square or a good bishop?\n- Am I ahead (then trade) or behind (then avoid)?\n\n**Practical rules**: when you are **ahead in material**, trade pieces (not pawns). When you are **cramped**, trade to free yourself. When you have the **bishop pair**, open the position."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Tu es une pièce d'avance : plutôt…",
+    "en": "You are a piece up: better to…"
+   },
+   "hint": {
+    "fr": "Avec moins de pièces adverses, l'avantage est plus net.",
+    "en": "With fewer enemy pieces, the advantage is clearer."
+   },
+   "explain": {
+    "fr": "Chaque échange de pièces diminue les contre-chances adverses et rapproche la finale gagnée.",
+    "en": "Each trade of pieces reduces the opponent's counter-chances and brings you closer to a won ending."
+   },
+   "options": [
+    {
+     "fr": "Échanger les pièces (pas les pions)",
+     "en": "Trade pieces (not pawns)"
+    },
+    {
+     "fr": "Échanger les pions",
+     "en": "Trade pawns"
+    },
+    {
+     "fr": "Éviter tout échange",
+     "en": "Avoid every trade"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ex-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Tu as la paire de fous. Que fais-tu en général ?",
+    "en": "You have the bishop pair. What do you generally do?"
+   },
+   "hint": {
+    "fr": "Les fous aiment les diagonales ouvertes.",
+    "en": "Bishops like open diagonals."
+   },
+   "explain": {
+    "fr": "Dans une position ouverte, deux fous coopèrent et dominent cavaliers ou fou + cavalier.",
+    "en": "In an open position two bishops cooperate and dominate knights or a bishop and knight."
+   },
+   "options": [
+    {
+     "fr": "Ouvrir la position",
+     "en": "Open the position"
+    },
+    {
+     "fr": "Fermer le centre",
+     "en": "Close the centre"
+    },
+    {
+     "fr": "Échanger un fou tout de suite",
+     "en": "Trade a bishop at once"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ex-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Tu es à l'étroit (manque d'espace). Que faire ?",
+    "en": "You are cramped (lack of space). What should you do?"
+   },
+   "hint": {
+    "fr": "Moins de pièces = plus de place.",
+    "en": "Fewer pieces = more room."
+   },
+   "explain": {
+    "fr": "Chaque échange libère de l'espace pour les pièces restantes de celui qui est à l'étroit.",
+    "en": "Each trade frees up room for the remaining pieces of the cramped side."
+   },
+   "options": [
+    {
+     "fr": "Échanger des pièces pour te dégager",
+     "en": "Trade pieces to free yourself"
+    },
+    {
+     "fr": "Éviter tout échange",
+     "en": "Avoid all trades"
+    },
+    {
+     "fr": "Avancer tous les pions",
+     "en": "Push every pawn"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ex-4",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Avant d'échanger, que doit-on se demander ?",
+    "en": "Before trading, what should you ask yourself?"
+   },
+   "hint": {
+    "fr": "La question porte sur la structure et les pièces.",
+    "en": "The question concerns structure and pieces."
+   },
+   "explain": {
+    "fr": "Un échange change la structure de pions et le rôle des pièces restantes : réfléchis avant de le faire.",
+    "en": "A trade changes the pawn structure and the role of the remaining pieces: think before doing it."
+   },
+   "options": [
+    {
+     "fr": "Quelle pièce me reste, et quelle case je libère ?",
+     "en": "Which piece do I keep, and which square am I freeing?"
+    },
+    {
+     "fr": "Combien de temps reste-t-il à la pendule ?",
+     "en": "How much time is left on the clock?"
+    },
+    {
+     "fr": "Le coup est-il joli ?",
+     "en": "Is the move pretty?"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ex-p1",
+   "type": "puzzle",
+   "theme": "quietMove",
+   "fen": "8/4k3/8/1p3PK1/8/8/8/8 w - - 5 57",
+   "uci": [
+    "g5g6",
+    "e7f8",
+    "g6g5",
+    "b5b4",
+    "g5f4",
+    "b4b3",
+    "f4e3",
+    "b3b2"
+   ],
+   "rating": 1622
+  },
+  {
+   "id": "ex-p2",
+   "type": "puzzle",
+   "theme": "quietMove",
+   "fen": "8/5N1n/7P/5kp1/K7/P7/8/8 w - - 1 53",
+   "uci": [
+    "a4b5",
+    "g5g4",
+    "f7d6",
+    "f5f4",
+    "b5c4",
+    "g4g3"
+   ],
+   "rating": 1838
+  }
+ ]
+}

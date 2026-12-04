@@ -1,0 +1,159 @@
+{
+ "id": "converting",
+ "level": 5,
+ "title": {
+  "fr": "Convertir un avantage",
+  "en": "Converting an advantage"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Avoir un avantage ne suffit pas : il faut le **convertir**. Méthode :\n\n1. **Ne te précipite pas.** Empêche d'abord les contre-chances adverses.\n2. **Échange les pièces** (surtout les dames), pas les pions.\n3. **Crée un second front** : une faiblesse sur l'autre aile pour disperser la défense.\n4. **Avance les pions passés** avec l'appui des pièces.\n\nLe piège classique : un joueur gagnant se relâche et laisse un contre-jeu. Joue chaque coup avec la même rigueur.",
+    "en": "Having an advantage is not enough: you must **convert** it. Method:\n\n1. **Don't rush.** First prevent the opponent's counter-chances.\n2. **Trade pieces** (especially queens), not pawns.\n3. **Create a second front**: a weakness on the other wing to scatter the defence.\n4. **Advance passed pawns** with piece support.\n\nThe classic trap: a winning player relaxes and allows counterplay. Play every move with the same rigour."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "cv-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Tu es gagnant : première chose à faire ?",
+    "en": "You are winning: first thing to do?"
+   },
+   "hint": {
+    "fr": "La victoire se perd souvent par le contre-jeu.",
+    "en": "Wins are often lost to counterplay."
+   },
+   "explain": {
+    "fr": "Prendre le temps de supprimer les chances adverses est la meilleure garantie de conversion.",
+    "en": "Taking the time to remove the opponent's chances is the best guarantee of conversion."
+   },
+   "options": [
+    {
+     "fr": "Empêcher le contre-jeu adverse",
+     "en": "Prevent the opponent's counterplay"
+    },
+    {
+     "fr": "Attaquer le plus vite possible",
+     "en": "Attack as fast as possible"
+    },
+    {
+     "fr": "Proposer nulle",
+     "en": "Offer a draw"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "cv-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Qu'est-ce qu'un « deuxième front » ?",
+    "en": "What is a \"second front\"?"
+   },
+   "hint": {
+    "fr": "Il faut forcer l'adversaire à défendre partout.",
+    "en": "You must force the opponent to defend everywhere."
+   },
+   "explain": {
+    "fr": "Quand l'adversaire doit défendre deux zones, ses pièces sont trop dispersées.",
+    "en": "When the opponent has to defend two zones, his pieces are stretched too thin."
+   },
+   "options": [
+    {
+     "fr": "Une menace sur une autre aile pour disperser la défense",
+     "en": "A threat on another wing to scatter the defence"
+    },
+    {
+     "fr": "Un deuxième roi",
+     "en": "A second king"
+    },
+    {
+     "fr": "Un échange de dames",
+     "en": "A queen trade"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "cv-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quand on est un pion en avance, qu'échange-t-on de préférence ?",
+    "en": "When a pawn up, what do you prefer to trade?"
+   },
+   "hint": {
+    "fr": "Il faut garder plus de pions pour promouvoir.",
+    "en": "You need to keep more pawns to promote."
+   },
+   "explain": {
+    "fr": "Moins de pièces, c'est moins de contre-jeu et un pion de plus qui compte davantage.",
+    "en": "Fewer pieces means less counterplay and an extra pawn counts more."
+   },
+   "options": [
+    {
+     "fr": "Des pièces",
+     "en": "Pieces"
+    },
+    {
+     "fr": "Des pions",
+     "en": "Pawns"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "cv-p1",
+   "type": "puzzle",
+   "theme": "promotion",
+   "fen": "8/8/1p2K3/4P2p/pkP4P/8/8/8 w - - 0 48",
+   "uci": [
+    "e6d7",
+    "a4a3",
+    "e5e6",
+    "a3a2",
+    "e6e7",
+    "a2a1q",
+    "e7e8q",
+    "a1a4",
+    "d7e7",
+    "a4e8"
+   ],
+   "rating": 1562
+  },
+  {
+   "id": "cv-p2",
+   "type": "puzzle",
+   "theme": "promotion",
+   "fen": "4b3/4P3/4KPk1/4Q1P1/8/8/8/4q3 b - - 2 60",
+   "uci": [
+    "e8d7",
+    "e6d7",
+    "e1e5",
+    "e7e8q",
+    "e5e8",
+    "d7e8"
+   ],
+   "rating": 1788
+  },
+  {
+   "id": "cv-i1",
+   "type": "puzzle",
+   "theme": "intermezzo",
+   "fen": "3r2k1/1Qb2r1p/6p1/pP6/1nP2P1q/1P2B2P/6P1/2R2RK1 b - - 0 29",
+   "uci": [
+    "c7f4",
+    "b7f7",
+    "g8f7",
+    "f1f4",
+    "h4f4",
+    "e3f4"
+   ],
+   "rating": 1706
+  }
+ ]
+}

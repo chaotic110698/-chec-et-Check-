@@ -1,0 +1,239 @@
+{
+ "id": "quiz",
+ "level": 5,
+ "title": {
+  "fr": "Quiz du niveau 5",
+  "en": "Level 5 quiz"
+ },
+ "intro": {
+  "fr": "12 questions sur la stratégie : structures de pions, pièces, plans, conversion et finales. Il faut au moins 9 bonnes réponses. Pas d'indice.",
+  "en": "12 questions on strategy: pawn structures, pieces, plans, conversion and endgames. You need at least 9 correct answers. No hints."
+ },
+ "pass": 0.75,
+ "exercises": [
+  {
+   "id": "q5-t1",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le pion **isolé** des blancs.",
+    "en": "Tap White's **isolated** pawn."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "b2 n'a aucun voisin sur les colonnes a ou c.",
+    "en": "b2 has no neighbour on the a- or c-file."
+   },
+   "fen": "r2q1rk1/pp3ppp/2n1pn2/3p4/3P4/4PN2/1P3PPP/R2Q1RK1 w - - 0 1",
+   "targets": [
+    "b2"
+   ]
+  },
+  {
+   "id": "q5-t2",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le pion **passé** des blancs.",
+    "en": "Tap White's **passed** pawn."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Aucun pion noir sur les colonnes b, c, d.",
+    "en": "No black pawn on the b, c or d files."
+   },
+   "fen": "6k1/p4ppp/8/2P5/8/8/P4PPP/6K1 w - - 0 1",
+   "targets": [
+    "c5"
+   ]
+  },
+  {
+   "id": "q5-t3",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le **mauvais fou** des noirs.",
+    "en": "Tap Black's **bad bishop**."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Presque tous les pions noirs sont sur cases claires : le fou c8 (clair) est mauvais.",
+    "en": "Almost all Black's pawns are on light squares: the c8 bishop (light) is bad."
+   },
+   "fen": "r1b2bk1/pp1p1p1p/2p1p1p1/8/8/8/PPP2PPP/3R2K1 b - - 0 1",
+   "targets": [
+    "c8"
+   ],
+   "orientation": "black"
+  },
+  {
+   "id": "q5-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "On attaque une chaîne de pions…",
+    "en": "A pawn chain is attacked…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "La base soutient toute la chaîne.",
+    "en": "The base supports the whole chain."
+   },
+   "options": [
+    {
+     "fr": "à sa base",
+     "en": "at its base"
+    },
+    {
+     "fr": "à sa pointe",
+     "en": "at its tip"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q5-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Le cavalier est meilleur dans les positions…",
+    "en": "The knight is better in…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Il saute par-dessus les pions.",
+    "en": "It jumps over pawns."
+   },
+   "options": [
+    {
+     "fr": "fermées",
+     "en": "closed positions"
+    },
+    {
+     "fr": "ouvertes",
+     "en": "open positions"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q5-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Tu es un pion en avance. Tu échanges…",
+    "en": "You are a pawn up. You trade…"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Garde des pions pour promouvoir.",
+    "en": "Keep pawns to promote."
+   },
+   "options": [
+    {
+     "fr": "des pièces",
+     "en": "pieces"
+    },
+    {
+     "fr": "des pions",
+     "en": "pawns"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q5-p1",
+   "type": "puzzle",
+   "theme": "exposedKing",
+   "fen": "2b1k2r/2p1b1pp/1pP4n/3QN2q/1PB1P1p1/r7/P4PPP/3R1RK1 b - - 1 21",
+   "uci": [
+    "h8f8",
+    "d5d7",
+    "c8d7",
+    "c6d7",
+    "e8d8",
+    "e5c6"
+   ],
+   "rating": 1707
+  },
+  {
+   "id": "q5-p2",
+   "type": "puzzle",
+   "theme": "quietMove",
+   "fen": "1R6/5pp1/p3r1kp/3q4/P4Q1P/6P1/5P2/6K1 w - - 1 32",
+   "uci": [
+    "g1h2",
+    "e6e1",
+    "f4g4",
+    "g6h7",
+    "b8h8",
+    "h7h8",
+    "g4c8",
+    "h8h7"
+   ],
+   "rating": 1766
+  },
+  {
+   "id": "q5-p3",
+   "type": "puzzle",
+   "theme": "zugzwang",
+   "fen": "8/2p5/p3k2p/1p4p1/3PK1P1/P6P/1P6/8 b - - 0 41",
+   "uci": [
+    "c7c6",
+    "b2b4",
+    "e6d6",
+    "e4f5",
+    "d6d5",
+    "f5g6",
+    "d5d4",
+    "g6h6",
+    "c6c5",
+    "b4c5"
+   ],
+   "rating": 1728
+  },
+  {
+   "id": "q5-p4",
+   "type": "puzzle",
+   "theme": "rookEndgame",
+   "fen": "8/8/8/2R3P1/4k3/3ppp2/5P2/4K3 w - - 0 54",
+   "uci": [
+    "g5g6",
+    "d3d2",
+    "e1d1",
+    "e3f2",
+    "d1d2",
+    "f2f1q"
+   ],
+   "rating": 1704
+  },
+  {
+   "id": "q5-p5",
+   "type": "puzzle",
+   "theme": "advancedPawn",
+   "fen": "8/8/P2b1kpp/4q3/2P5/5Q1P/6P1/7K b - - 10 46",
+   "uci": [
+    "f6e6",
+    "f3d5",
+    "e5d5",
+    "c4d5",
+    "e6d5",
+    "a6a7"
+   ],
+   "rating": 1715
+  },
+  {
+   "id": "q5-p6",
+   "type": "puzzle",
+   "theme": "defensiveMove",
+   "fen": "8/8/8/pp1K4/7P/1Pk5/8/8 b - - 0 57",
+   "uci": [
+    "a5a4",
+    "b3a4",
+    "b5b4",
+    "h4h5"
+   ],
+   "rating": 1728
+  }
+ ]
+}

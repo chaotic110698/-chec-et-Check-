@@ -131,7 +131,9 @@
     "endgames": "Endgames",
     "kpk": "Pawn endings",
     "rookend": "Rook endings",
-    "repertoire": "Openings"
+    "repertoire": "Openings",
+    "strategy": "Strategy",
+    "structure": "Pawn structure"
   },
   "settings": {
     "language": "Language",

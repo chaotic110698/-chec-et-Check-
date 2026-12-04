@@ -1,0 +1,152 @@
+{
+ "id": "planning",
+ "level": 5,
+ "title": {
+  "fr": "Faire un plan",
+  "en": "Making a plan"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un bon joueur n'enchaîne pas des coups au hasard : il a un **plan**. Pour en trouver un :\n\n1. **Évalue** la position : matériel, structure de pions, activité des pièces, sécurité des rois.\n2. **Repère les faiblesses** (adverses et les tiennes) : pion isolé, case faible, roi exposé.\n3. **Améliore ta pièce la moins active** (la tour qui n'a pas de colonne, le cavalier sans bonne case).\n4. **Choisis un levier** : une poussée de pion qui ouvre la position là où tu es le mieux placé.",
+    "en": "A good player doesn't play moves at random: he has a **plan**. To find one:\n\n1. **Evaluate** the position: material, pawn structure, piece activity, king safety.\n2. **Spot the weaknesses** (the opponent's and yours): isolated pawn, weak square, exposed king.\n3. **Improve your least active piece** (the rook without a file, the knight without a good square).\n4. **Choose a lever**: a pawn push that opens the position where you are best placed."
+   }
+  },
+  {
+   "text": {
+    "fr": "**Plans typiques** :\n\n- Contre un **pion isolé** : bloque-le et attaque-le avec les pièces.\n- **Attaque de minorité** : avancer les pions a et b contre un nombre supérieur de pions adverses sur l'aile dame (par exemple dans le Gambit dame), pour créer un point faible.\n- **Plan de roque opposé** : pousser les pions vers le roi adverse.",
+    "en": "**Typical plans**:\n\n- Against an **isolated pawn**: block it and attack it with pieces.\n- **Minority attack**: advancing the a- and b-pawns against a larger number of enemy pawns on the queenside (for example in the Queen's Gambit) to create a weakness.\n- **Opposite castling plan**: push pawns towards the enemy king."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pl-1",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Quelle est la première étape pour trouver un plan ?",
+    "en": "What is the first step to find a plan?"
+   },
+   "hint": {
+    "fr": "On ne planifie pas sans connaître la position.",
+    "en": "You can't plan without knowing the position."
+   },
+   "explain": {
+    "fr": "Matériel, structure, activité et sécurité du roi : voilà les éléments à comparer.",
+    "en": "Material, structure, activity and king safety: those are the elements to compare."
+   },
+   "options": [
+    {
+     "fr": "Évaluer la position",
+     "en": "Evaluate the position"
+    },
+    {
+     "fr": "Jouer un coup rapide",
+     "en": "Play a quick move"
+    },
+    {
+     "fr": "Copier l'adversaire",
+     "en": "Copy the opponent"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pl-2",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que signifie « améliorer sa pièce la moins active » ?",
+    "en": "What does \"improving your least active piece\" mean?"
+   },
+   "hint": {
+    "fr": "Une pièce passive affaiblit toute la position.",
+    "en": "A passive piece weakens the whole position."
+   },
+   "explain": {
+    "fr": "C'est un plan simple et efficace quand on ne sait pas quoi jouer.",
+    "en": "It is a simple and effective plan when you don't know what to play."
+   },
+   "options": [
+    {
+     "fr": "Trouver une meilleure case pour la pièce qui fait le moins",
+     "en": "Find a better square for the piece doing the least"
+    },
+    {
+     "fr": "Sacrifier cette pièce",
+     "en": "Sacrifice that piece"
+    },
+    {
+     "fr": "Échanger toutes les pièces",
+     "en": "Trade all pieces"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pl-3",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Contre un pion isolé adverse, un plan classique est…",
+    "en": "Against an enemy isolated pawn, a classic plan is…"
+   },
+   "hint": {
+    "fr": "Un pion isolé est faible mais actif.",
+    "en": "An isolated pawn is weak but active."
+   },
+   "explain": {
+    "fr": "En bloquant devant lui, on réduit son rôle actif et on se concentre sur la faiblesse.",
+    "en": "By blocking in front of it, you reduce its active role and concentrate on the weakness."
+   },
+   "options": [
+    {
+     "fr": "Le bloquer, puis l'attaquer avec les pièces",
+     "en": "Block it, then attack it with pieces"
+    },
+    {
+     "fr": "L'ignorer",
+     "en": "Ignore it"
+    },
+    {
+     "fr": "L'échanger contre un bon pion",
+     "en": "Trade it for a good pawn"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "pl-4",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Qu'est-ce qu'une attaque de minorité ?",
+    "en": "What is a minority attack?"
+   },
+   "hint": {
+    "fr": "Ça se joue en général sur l'aile dame.",
+    "en": "It is usually played on the queenside."
+   },
+   "explain": {
+    "fr": "Les pions a et b avancent contre les pions a, b, c adverses pour forcer un pion faible.",
+    "en": "The a- and b-pawns advance against the enemy's a, b, c pawns to force a weak pawn."
+   },
+   "options": [
+    {
+     "fr": "Avancer moins de pions contre plus de pions adverses pour créer une faiblesse",
+     "en": "Advancing fewer pawns against more enemy pawns to create a weakness"
+    },
+    {
+     "fr": "Attaquer avec des pièces mineures seulement",
+     "en": "Attacking with only minor pieces"
+    },
+    {
+     "fr": "Une attaque de la dame seule",
+     "en": "A lone queen attack"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

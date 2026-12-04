@@ -124,7 +124,7 @@
         1800,
         2000
       ],
-      "status": "soon",
+      "status": "ready",
       "title": {
         "fr": "Stratégie",
         "en": "Strategy"
@@ -133,7 +133,17 @@
         "fr": "Structures de pions, cases faibles, avant-postes, finales de tours.",
         "en": "Pawn structures, weak squares, outposts, rook endgames."
       },
-      "lessons": []
+      "lessons": [
+        "pawn-structure",
+        "outposts-bishops",
+        "files-7th",
+        "exchanges-pairs",
+        "prophylaxis",
+        "king-attack",
+        "planning",
+        "converting",
+        "endgame-strategy"
+      ]
     },
     {
       "id": 6,

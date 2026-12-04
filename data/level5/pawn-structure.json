@@ -1,0 +1,210 @@
+{
+ "id": "pawn-structure",
+ "level": 5,
+ "title": {
+  "fr": "La structure de pions",
+  "en": "Pawn structure"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Les pions ne reculent jamais : la **structure de pions** fixe le caractère de la position pour toute la partie. Apprends à lire ses points forts et ses faiblesses.\n\n- **Pion isolé** : aucun pion ami sur les colonnes voisines. Il ne peut pas être défendu par un pion. Mais il donne de l'espace et des pièces actives (le pion d isolé, ou *PDI*).\n- **Pions doublés** : deux pions de la même colonne. Ils se protègent mal et sont plus faciles à bloquer.\n- **Pion passé** : aucun pion adverse devant lui, ni sur les colonnes voisines. Il peut avancer jusqu'à la promotion.",
+    "en": "Pawns never move backwards: the **pawn structure** fixes the character of the position for the whole game. Learn to read its strengths and weaknesses.\n\n- **Isolated pawn**: no friendly pawn on the neighbouring files. It cannot be defended by a pawn. But it gives space and active pieces (the isolated d-pawn, or *IQP*).\n- **Doubled pawns**: two pawns on the same file. They protect each other poorly and are easier to block.\n- **Passed pawn**: no enemy pawn in front of it, nor on the neighbouring files. It can advance to promotion."
+   },
+   "board": {
+    "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 1",
+    "caption": {
+     "fr": "Le pion d4 blanc est **isolé** : il n'y a ni pion c ni pion e. La case d5 devant lui est une faiblesse (cavalier noir !), mais les pièces blanches sont actives.",
+     "en": "The white d4 pawn is **isolated**: there is no c-pawn nor e-pawn. The d5 square in front of it is a weakness (black knight!), but White's pieces are active."
+    },
+    "circles": [
+     [
+      "d4",
+      "red"
+     ],
+     [
+      "d5",
+      "yellow"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**Chaîne de pions** : des pions en diagonale qui se protègent. La règle d'or : on attaque une chaîne **à sa base**, pas à sa pointe. Par exemple, dans la Française (e5/d4 contre d5/e6), les noirs attaquent d4 avec ...c5.\n\n**Majorité de pions** : avoir plus de pions que l'adversaire sur une aile. En finale, on les avance pour créer un pion passé.",
+    "en": "**Pawn chain**: pawns in a diagonal that protect one another. The golden rule: attack a chain **at its base**, not at its tip. For example, in the French (e5/d4 against d5/e6), Black attacks d4 with ...c5.\n\n**Pawn majority**: having more pawns than the opponent on one wing. In the endgame, you advance them to create a passed pawn."
+   },
+   "board": {
+    "fen": "4k3/pp3ppp/8/3P4/8/8/PP3PPP/4K3 w - - 0 1",
+    "caption": {
+     "fr": "Le pion d5 blanc est **passé** : aucun pion noir sur les colonnes c, d, e. Un pion passé doit être poussé, mais aussi surveillé et protégé.",
+     "en": "The white d5 pawn is **passed**: no black pawn on the c, d, e files. A passed pawn must be pushed, but also watched and protected."
+    },
+    "circles": [
+     [
+      "d5",
+      "green"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ps-1",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le pion **isolé** des blancs.",
+    "en": "Tap White's **isolated** pawn."
+   },
+   "hint": {
+    "fr": "Cherche un pion sans voisin sur les colonnes adjacentes.",
+    "en": "Look for a pawn with no neighbour on the adjacent files."
+   },
+   "explain": {
+    "fr": "Le pion d4 n'a aucun pion blanc en c ni en e : il est isolé.",
+    "en": "The d4 pawn has no white pawn on c or e: it is isolated."
+   },
+   "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 1",
+   "targets": [
+    "d4"
+   ]
+  },
+  {
+   "id": "ps-2",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche les pions **doublés** des blancs (deux cases).",
+    "en": "Tap White's **doubled** pawns (two squares)."
+   },
+   "hint": {
+    "fr": "Deux pions sur la même colonne.",
+    "en": "Two pawns on the same file."
+   },
+   "explain": {
+    "fr": "Les pions c3 et c4 sont sur la même colonne : doublés.",
+    "en": "The c3 and c4 pawns are on the same file: doubled."
+   },
+   "fen": "r4rk1/pp1q1ppp/4pn2/3p4/2PP4/2P1PN2/1P1Q1PPP/R4RK1 w - - 0 1",
+   "targets": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "ps-3",
+   "type": "tap",
+   "tag": "structure",
+   "prompt": {
+    "fr": "Touche le pion **passé** des blancs.",
+    "en": "Tap White's **passed** pawn."
+   },
+   "hint": {
+    "fr": "Aucun pion noir devant lui ni sur les colonnes voisines.",
+    "en": "No black pawn in front of it or on the neighbouring files."
+   },
+   "explain": {
+    "fr": "d5 est passé : les noirs n'ont aucun pion sur les colonnes c, d ou e.",
+    "en": "d5 is passed: Black has no pawn on the c, d or e files."
+   },
+   "fen": "4k3/pp3ppp/8/3P4/8/8/PP3PPP/4K3 w - - 0 1",
+   "targets": [
+    "d5"
+   ]
+  },
+  {
+   "id": "ps-4",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Où faut-il attaquer une chaîne de pions ?",
+    "en": "Where should you attack a pawn chain?"
+   },
+   "hint": {
+    "fr": "Pense à enlever le pion qui soutient tous les autres.",
+    "en": "Think of removing the pawn that supports all the others."
+   },
+   "explain": {
+    "fr": "En attaquant la base, toute la chaîne perd son soutien.",
+    "en": "By attacking the base, the whole chain loses its support."
+   },
+   "options": [
+    {
+     "fr": "À sa base",
+     "en": "At its base"
+    },
+    {
+     "fr": "À sa pointe",
+     "en": "At its tip"
+    },
+    {
+     "fr": "Au milieu",
+     "en": "In the middle"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ps-5",
+   "type": "mc",
+   "tag": "strategy",
+   "prompt": {
+    "fr": "Que faire avec un pion passé protégé ?",
+    "en": "What do you do with a protected passed pawn?"
+   },
+   "hint": {
+    "fr": "Les pions passés sont faits pour avancer.",
+    "en": "Passed pawns are made to advance."
+   },
+   "explain": {
+    "fr": "Un pion passé protégé force l'adversaire à rester en défense : c'est un atout durable.",
+    "en": "A protected passed pawn ties the opponent to defence: it is a lasting asset."
+   },
+   "options": [
+    {
+     "fr": "L'avancer, avec l'appui des pièces",
+     "en": "Advance it, with piece support"
+    },
+    {
+     "fr": "Le laisser sans jamais le bouger",
+     "en": "Never move it"
+    },
+    {
+     "fr": "L'échanger tout de suite",
+     "en": "Trade it at once"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "ps-p1",
+   "type": "puzzle",
+   "theme": "advancedPawn",
+   "fen": "8/3r2kp/3p2p1/5bP1/8/Np2p3/1P1R4/K2R4 w - - 0 37",
+   "uci": [
+    "d2d6",
+    "d7d6",
+    "d1d6",
+    "e3e2"
+   ],
+   "rating": 1619
+  },
+  {
+   "id": "ps-p2",
+   "type": "puzzle",
+   "theme": "advancedPawn",
+   "fen": "8/p7/2P5/3Pk3/3rp3/P1R1K1p1/8/8 b - - 0 49",
+   "uci": [
+    "d4d5",
+    "c6c7",
+    "g3g2",
+    "e3f2",
+    "g2g1q",
+    "f2g1"
+   ],
+   "rating": 1875
+  }
+ ]
+}
