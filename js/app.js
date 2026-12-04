@@ -27,7 +27,7 @@ const isDark = () => document.documentElement.dataset.theme === 'dark'
   || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 
 function buildShell(page, main) {
-  const items = [['index', 'index.html', 'nav.home', '♞'], ['lexicon', 'lexicon.html', 'nav.lexicon', 'Aa'], ['progress', 'progress.html', 'nav.progress', '★'], ['settings', 'settings.html', 'nav.settings', '⚙']];
+  const items = [['index', 'index.html', 'nav.home', '♞'], ['puzzles', 'puzzles.html', 'nav.puzzles', '♟'], ['play', 'play.html', 'nav.play', '⚔'], ['lexicon', 'lexicon.html', 'nav.lexicon', 'Aa'], ['progress', 'progress.html', 'nav.progress', '★']];
   const nav = h('nav', { class: 'tabs', 'aria-label': t('nav.label') },
     items.map(([key, href, label, icon]) => h('a', { href: url(href), 'aria-current': key === page ? 'page' : null },
       h('span', { class: 'ico', 'aria-hidden': 'true' }, icon), h('span', null, t(label)))));
@@ -40,7 +40,8 @@ function buildShell(page, main) {
   const header = h('header', { class: 'site-header' },
     h('a', { class: 'brand', href: url('index.html') }, h('span', { 'aria-hidden': 'true' }, '♞ '), t('app.name')),
     nav,
-    h('div', { class: 'tools' }, soundBtn, themeBtn, langBtn));
+    h('div', { class: 'tools' }, soundBtn, themeBtn, langBtn,
+      h('a', { class: 'icon-btn gear', href: url('settings.html'), 'aria-label': t('nav.settings'), title: t('nav.settings'), 'aria-current': page === 'settings' ? 'page' : null }, '⚙')));
   const footer = h('footer', { class: 'site-footer' },
     h('a', { href: url('credits.html') }, t('nav.credits')), ' · GPL-3.0');
   document.body.prepend(h('a', { class: 'skip', href: '#main' }, t('nav.skip')), header);

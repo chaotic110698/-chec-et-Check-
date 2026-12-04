@@ -38,7 +38,7 @@ if (!tags.length) main.append(h('p', { class: 'notice' }, t('progress.noData')))
 else {
   main.append(h('p', null, t('progress.weakText')));
   main.append(h('div', { class: 'tag-list' }, tags.map(({ k, rate, v }) => h('div', { class: 'prog-row' },
-    h('span', null, t('tags.' + k) === 'tags.' + k ? k : t('tags.' + k)),
+    h('span', null, k.startsWith('puzzle:') ? t('puzzles.title') + ' · ' + t('themes.' + k.slice(7) + '.name') : (t('tags.' + k) === 'tags.' + k ? k : t('tags.' + k))),
     h('div', { class: 'bar' + (rate < 0.6 ? ' warn' : '') }, h('i', { style: 'width:' + Math.round(rate * 100) + '%' })),
     h('small', null, v.ok + '/' + (v.ok + v.ko))))));
 }

@@ -6,7 +6,7 @@ Site statique **bilingue (FR/EN)** pour apprendre les échecs de zéro jusqu'au 
 
 ## État d'avancement
 - ✅ **Phase 1** : socle (i18n, plateau, hub, lexique, PWA, déploiement) + **niveau 1 « Les bases »** (17 leçons + quiz).
-- ⏳ Phase 2 : niveau 2 (tactique), puzzles Lichess, jouer contre Stockfish.
+- ✅ **Phase 2** : **niveau 2 « Tactique »** (12 leçons + quiz), **puzzles Lichess** (34 thèmes, niveau adaptatif), **jouer contre Stockfish** (10 niveaux, annuler, analyse de la partie).
 - ⏳ Phase 3 : niveaux 3 à 6, mode répertoire d'ouvertures.
 
 ## Publier sur GitHub Pages (une seule fois)
@@ -35,4 +35,13 @@ node tools/smoke-test.cjs http://localhost:8000/
 HTML/CSS/JS en modules ES natifs, aucun build, aucune dépendance externe au runtime (tout est vendorisé dans `lib/`). Voir `CLAUDE.md` pour l'architecture.
 
 ## Licences
-Projet sous **GPL-3.0-or-later** (`LICENSE`). Composants tiers : chessground (GPL-3.0+), chess.js (BSD-2-Clause), Stockfish.js (GPL-3.0), pièces *cburnett* de Colin M. L. Burnett (GPL-2.0+), problèmes Lichess (CC0, phase 2). Détails dans la page **Crédits et licences** du site et dans `licenses/`.
+Projet sous **GPL-3.0-or-later** (`LICENSE`). Composants tiers : chessground (GPL-3.0+), chess.js (BSD-2-Clause), Stockfish.js (GPL-3.0), pièces *cburnett* de Colin M. L. Burnett (GPL-2.0+), puzzles Lichess (CC0). Détails dans la page **Crédits et licences** du site et dans `licenses/`.
+
+## Régénérer les puzzles (outil, facultatif)
+
+```bash
+curl -O https://database.lichess.org/lichess_db_puzzle.csv.zst
+pip install zstandard
+python3 tools/build-puzzles.py lichess_db_puzzle.csv.zst   # écrit data/puzzles/
+node tools/validate.js
+```

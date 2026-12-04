@@ -1,0 +1,187 @@
+{
+ "id": "quiz",
+ "level": 2,
+ "title": {
+  "fr": "Quiz du niveau 2",
+  "en": "Level 2 quiz"
+ },
+ "intro": {
+  "fr": "12 puzzles de tactique. Il faut au moins 9 réussites. Pas d'indice, une seule tentative par puzzle : un mauvais coup compte comme raté.",
+  "en": "12 tactics puzzles. You need at least 9 correct. No hints, one attempt per puzzle: a wrong move counts as a miss."
+ },
+ "pass": 0.75,
+ "exercises": [
+  {
+   "id": "q-0",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "Q7/5ppk/5n2/1p2p1K1/8/PP3Nq1/1P4P1/8 w - - 3 39",
+   "uci": [
+    "g5f5",
+    "g3f4"
+   ],
+   "rating": 1775
+  },
+  {
+   "id": "q-1",
+   "type": "puzzle",
+   "theme": "mateIn2",
+   "fen": "1rb2k2/pp2qrR1/3p1b1p/3Q1P1P/2B1p3/2P5/PP2K3/6R1 b - - 0 25",
+   "uci": [
+    "f7g7",
+    "d5g8",
+    "g7g8",
+    "g1g8"
+   ],
+   "rating": 1700
+  },
+  {
+   "id": "q-2",
+   "type": "puzzle",
+   "theme": "fork",
+   "fen": "1r1kr3/pb1p3p/3Npqp1/5p2/3P4/B3P1N1/5PPP/1R3BK1 b - - 4 24",
+   "uci": [
+    "d8c7",
+    "b1b7",
+    "b8b7",
+    "d6e8",
+    "c7d8",
+    "e8f6"
+   ],
+   "rating": 1708
+  },
+  {
+   "id": "q-3",
+   "type": "puzzle",
+   "theme": "pin",
+   "fen": "6k1/ppb3pp/2p1br2/4p2q/1P3P2/P2PN1P1/2P1R1Q1/5RK1 w - - 1 33",
+   "uci": [
+    "g3g4",
+    "e6g4",
+    "g2g4",
+    "f6g6",
+    "g4g6",
+    "h5g6"
+   ],
+   "rating": 1700
+  },
+  {
+   "id": "q-4",
+   "type": "puzzle",
+   "theme": "skewer",
+   "fen": "4B3/8/4kp2/p1P5/P5Kp/1b6/8/8 b - - 1 46",
+   "uci": [
+    "e6d5",
+    "e8f7",
+    "d5c5",
+    "f7b3"
+   ],
+   "rating": 1706
+  },
+  {
+   "id": "q-5",
+   "type": "puzzle",
+   "theme": "discoveredAttack",
+   "fen": "7k/6p1/5nr1/2p1p2b/2B1P2p/q2PQ2P/3R3K/5R2 w - - 4 37",
+   "uci": [
+    "c4f7",
+    "g6g3",
+    "e3e1",
+    "h5f7"
+   ],
+   "rating": 1704
+  },
+  {
+   "id": "q-6",
+   "type": "puzzle",
+   "theme": "deflection",
+   "fen": "5r2/1p2Rp1k/2bQ2pp/5q2/1p6/5PP1/PPP4P/5BK1 w - - 5 34",
+   "uci": [
+    "e7e5",
+    "f5f3",
+    "d6f8",
+    "f3h1",
+    "g1f2",
+    "h1h2",
+    "f2e1",
+    "h2g3"
+   ],
+   "rating": 1745
+  },
+  {
+   "id": "q-7",
+   "type": "puzzle",
+   "theme": "capturingDefender",
+   "fen": "4k1nr/pp1b1ppp/8/3N4/8/bP2PB2/1qrN1PPP/R2QK2R w KQk - 0 15",
+   "uci": [
+    "a1b1",
+    "c2d2",
+    "d1d2",
+    "b2b1"
+   ],
+   "rating": 1738
+  },
+  {
+   "id": "q-8",
+   "type": "puzzle",
+   "theme": "hangingPiece",
+   "fen": "3r2k1/2Q3b1/1P5p/3bp3/7q/5pN1/PP2BP1P/5RK1 w - - 0 26",
+   "uci": [
+    "e2f3",
+    "d5f3",
+    "b6b7",
+    "h4h3",
+    "c7d8",
+    "g8h7",
+    "d8d3",
+    "e5e4",
+    "d3e4",
+    "f3e4"
+   ],
+   "rating": 1744
+  },
+  {
+   "id": "q-9",
+   "type": "puzzle",
+   "theme": "backRankMate",
+   "fen": "5r1k/p1R3pp/4Q3/3pP3/P4n2/1P6/5qPP/6RK w - - 3 36",
+   "uci": [
+    "e6e7",
+    "f2g1",
+    "h1g1",
+    "f4e2",
+    "g1h1",
+    "f8f1"
+   ],
+   "rating": 1719
+  },
+  {
+   "id": "q-10",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "1n3r1k/2r1q1pp/p3Bn2/1b1RNQ2/1b6/1p2B1P1/1P2PP1P/1K5R b - - 0 24",
+   "uci": [
+    "f6d5",
+    "e5g6",
+    "h7g6",
+    "f5h3",
+    "e7h4",
+    "h3h4"
+   ],
+   "rating": 1702
+  },
+  {
+   "id": "q-11",
+   "type": "puzzle",
+   "theme": "doubleCheck",
+   "fen": "r1b4k/ppp2ppB/3p4/n1bPq3/4N3/2P3PP/P1Q2P1K/R1B1r3 b - - 0 19",
+   "uci": [
+    "h8h7",
+    "e4f6",
+    "h7h8",
+    "c2h7"
+   ],
+   "rating": 1718
+  }
+ ]
+}

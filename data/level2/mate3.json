@@ -1,0 +1,111 @@
+{
+ "id": "mate3",
+ "level": 2,
+ "title": {
+  "fr": "Mat en trois coups",
+  "en": "Mate in three"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un **mat en 3** demande plus d'imagination : tu enchaînes des **coups forcés** (échecs, menaces de mat) pour réduire les choix de l'adversaire.\n\nConseil : imagine la **position finale du mat**, puis cherche comment l'atteindre. Les échecs réduisent l'adversaire à peu de réponses : calcule-les toutes.",
+    "en": "A **mate in 3** needs more imagination: you chain **forcing moves** (checks, mate threats) to limit the opponent's choices.\n\nTip: imagine the **final mating position**, then work out how to reach it. Checks leave the opponent few replies: calculate all of them."
+   },
+   "board": {
+    "fen": "1k3r1r/pppQ2p1/2q2p2/8/3R4/2P4P/PP3P2/1K1R4 b - - 8 31",
+    "uci": [
+     "c6g2"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "d7",
+      "d8",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "m3-0",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "r1b3k1/ppp2ppp/3p4/3Pr1q1/2B5/2P2QP1/P1P3P1/R4RK1 b - - 2 15",
+   "uci": [
+    "c8g4",
+    "f3f7",
+    "g8h8",
+    "f7f8",
+    "a8f8",
+    "f1f8"
+   ],
+   "rating": 659
+  },
+  {
+   "id": "m3-1",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "5rk1/3n3p/4p1pQ/3pP3/3q4/3B4/5PPP/2R3K1 w - - 0 30",
+   "uci": [
+    "d3g6",
+    "d4f2",
+    "g1h1",
+    "f2f1",
+    "c1f1",
+    "f8f1"
+   ],
+   "rating": 813
+  },
+  {
+   "id": "m3-2",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "r3r1k1/2p2ppp/p1p5/6q1/1N4b1/2PPB1P1/P1P2Q1P/R4RK1 b - - 2 17",
+   "uci": [
+    "e8e3",
+    "f2f7",
+    "g8h8",
+    "f7f8",
+    "a8f8",
+    "f1f8"
+   ],
+   "rating": 892
+  },
+  {
+   "id": "m3-3",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "5r1k/pp2Q1pp/2p2r2/3p4/3q4/1B5P/PPP3PB/4R1K1 w - - 0 26",
+   "uci": [
+    "g1h1",
+    "f6f1",
+    "e1f1",
+    "f8f1",
+    "h2g1",
+    "d4g1"
+   ],
+   "rating": 1079
+  },
+  {
+   "id": "m3-4",
+   "type": "puzzle",
+   "theme": "mateIn3",
+   "fen": "r5r1/1pp2p2/p2p4/P4P2/1P6/2P1R2K/5k2/4RB2 w - - 1 35",
+   "uci": [
+    "f1d3",
+    "g8h8",
+    "h3g4",
+    "a8g8",
+    "g4f4",
+    "h8h4"
+   ],
+   "rating": 1251
+  }
+ ]
+}

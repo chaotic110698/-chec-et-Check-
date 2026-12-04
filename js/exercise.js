@@ -1,5 +1,6 @@
 // Exercise engine. Types: find, line, reach, tap, mc. Used by lessons (hints, solutions) and quizzes (strict).
 import { Board, Chess, positionOf } from './board.js';
+import { PuzzlePlayer } from './puzzle.js';
 import { h, md } from './dom.js';
 import { L, t } from './i18n.js';
 import { linkTerms } from './glossary.js';
@@ -23,8 +24,10 @@ export class ExerciseRunner {
   }
 
   show() {
+    if (this.pp) { this.pp.destroy(); this.pp = null; this.board = null; }
     if (this.board) { this.board.destroy(); this.board = null; }
     const ex = this.list[this.i];
+    if (ex.type === 'puzzle') this.fillPuzzle(ex);
     if (ex.moves && !ex.fen) ex.fen = positionOf(ex).fen;
     this.ex = ex;
     this.attempts = 0;
@@ -45,6 +48,14 @@ export class ExerciseRunner {
       this.actions.append(this.hintBtn, this.solBtn);
     }
     this['init_' + ex.type](ex);
+  }
+
+  fillPuzzle(ex) {
+    const side = new Chess(ex.fen).turn() === 'w' ? 'black' : 'white';
+    ex.tag = ex.tag || 'puzzle:' + ex.theme;
+    ex.prompt = ex.prompt || t('puzzle.prompt', { side: t('puzzle.side.' + side) });
+    ex.hint = ex.hint || t('themes.' + ex.theme + '.hint');
+    ex.explain = ex.explain || t('themes.' + ex.theme + '.explain');
   }
 
   say(msg, kind) {
@@ -88,7 +99,7 @@ export class ExerciseRunner {
     if (this.disableHook) this.disableHook();
     const last = this.i === this.list.length - 1;
     const next = h('button', { type: 'button', class: 'btn primary', onclick: () => {
-      if (last) { this.board && this.board.destroy(); this.onDone({ score: this.score, total: this.list.length }); } else { this.i++; this.show(); }
+      if (last) { if (this.pp) { this.pp.destroy(); this.pp = null; } else if (this.board) this.board.destroy(); this.board = null; this.onDone({ score: this.score, total: this.list.length }); } else { this.i++; this.show(); }
     } }, last ? t('exercise.finish') : t('exercise.next'));
     this.actions.append(next);
     next.focus({ preventScroll: false });
@@ -197,6 +208,19 @@ export class ExerciseRunner {
       picked.clear(); expected.forEach((s) => picked.add(s)); draw();
     };
     this.hintHook = () => { this.say(t('exercise.reachHint', { n: expected.size }), 'info'); };
+  }
+
+  // ---- puzzle: Lichess-style sequence (opponent move first, then the solver) ----
+  init_puzzle(ex) {
+    const pp = new PuzzlePlayer(this.slot, {
+      fen: ex.fen, uci: ex.uci,
+      onSolved: () => this.win(),
+      onWrong: () => this.fail(t('exercise.wrongMove')),
+    });
+    this.board = pp.board;
+    this.pp = pp;
+    this.hintHook = () => pp.hint();
+    this.revealHook = () => { this.revealed = true; pp.reveal(); };
   }
 
   // ---- tap: touch the right square ----

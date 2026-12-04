@@ -1,28 +1,137 @@
 {
   "levels": [
-    { "id": 1, "elo": [0, 800], "status": "ready",
-      "title": { "fr": "Les bases", "en": "The basics" },
-      "desc": { "fr": "Les pièces, leurs déplacements, échec, mat, pat, roque, notation et premiers mats.", "en": "The pieces, how they move, check, mate, stalemate, castling, notation and first checkmates." },
-      "lessons": ["board", "rook", "bishop", "queen", "knight", "king", "pawn", "capture-values", "check", "checkmate", "stalemate", "castling", "enpassant", "promotion", "notation", "opening-principles", "first-mates"] },
-    { "id": 2, "elo": [800, 1200], "status": "soon",
-      "title": { "fr": "Tactique", "en": "Tactics" },
-      "desc": { "fr": "Fourchette, clouage, enfilade, découverte, mats en 1, 2 et 3 et mats classiques.", "en": "Fork, pin, skewer, discovered attack, mates in 1, 2 and 3 and classic mating patterns." },
-      "lessons": [] },
-    { "id": 3, "elo": [1200, 1500], "status": "soon",
-      "title": { "fr": "Finales et ouvertures de base", "en": "Endgames and basic openings" },
-      "desc": { "fr": "Mats de base, finales de pions, premières ouvertures et plans simples.", "en": "Basic mates, pawn endgames, first openings and simple plans." },
-      "lessons": [] },
-    { "id": 4, "elo": [1500, 1800], "status": "soon",
-      "title": { "fr": "Ouvertures sérieuses", "en": "Serious openings" },
-      "desc": { "fr": "Un répertoire complet : idées, pièges, comment contrer, entraînement avec répétition espacée.", "en": "A full repertoire: ideas, traps, how to counter, spaced-repetition training." },
-      "lessons": [] },
-    { "id": 5, "elo": [1800, 2000], "status": "soon",
-      "title": { "fr": "Stratégie", "en": "Strategy" },
-      "desc": { "fr": "Structures de pions, cases faibles, avant-postes, finales de tours.", "en": "Pawn structures, weak squares, outposts, rook endgames." },
-      "lessons": [] },
-    { "id": 6, "elo": [2000, 2200], "status": "soon",
-      "title": { "fr": "Avancé", "en": "Advanced" },
-      "desc": { "fr": "Calcul, prophylaxie, dynamique, sacrifices positionnels, parties de maîtres.", "en": "Calculation, prophylaxis, dynamics, positional sacrifices, master games." },
-      "lessons": [] }
+    {
+      "id": 1,
+      "elo": [
+        0,
+        800
+      ],
+      "status": "ready",
+      "title": {
+        "fr": "Les bases",
+        "en": "The basics"
+      },
+      "desc": {
+        "fr": "Les pièces, leurs déplacements, échec, mat, pat, roque, notation et premiers mats.",
+        "en": "The pieces, how they move, check, mate, stalemate, castling, notation and first checkmates."
+      },
+      "lessons": [
+        "board",
+        "rook",
+        "bishop",
+        "queen",
+        "knight",
+        "king",
+        "pawn",
+        "capture-values",
+        "check",
+        "checkmate",
+        "stalemate",
+        "castling",
+        "enpassant",
+        "promotion",
+        "notation",
+        "opening-principles",
+        "first-mates"
+      ]
+    },
+    {
+      "id": 2,
+      "elo": [
+        800,
+        1200
+      ],
+      "status": "ready",
+      "title": {
+        "fr": "Tactique",
+        "en": "Tactics"
+      },
+      "desc": {
+        "fr": "Fourchette, clouage, enfilade, découverte, mats en 1, 2 et 3 et mats classiques.",
+        "en": "Fork, pin, skewer, discovered attack, mates in 1, 2 and 3 and classic mating patterns."
+      },
+      "lessons": [
+        "fork",
+        "pin",
+        "skewer",
+        "discovered",
+        "double",
+        "deflection",
+        "remove-defender",
+        "hanging",
+        "mate1",
+        "mate2",
+        "mate3",
+        "classic-mates"
+      ]
+    },
+    {
+      "id": 3,
+      "elo": [
+        1200,
+        1500
+      ],
+      "status": "soon",
+      "title": {
+        "fr": "Finales et ouvertures de base",
+        "en": "Endgames and basic openings"
+      },
+      "desc": {
+        "fr": "Mats de base, finales de pions, premières ouvertures et plans simples.",
+        "en": "Basic mates, pawn endgames, first openings and simple plans."
+      },
+      "lessons": []
+    },
+    {
+      "id": 4,
+      "elo": [
+        1500,
+        1800
+      ],
+      "status": "soon",
+      "title": {
+        "fr": "Ouvertures sérieuses",
+        "en": "Serious openings"
+      },
+      "desc": {
+        "fr": "Un répertoire complet : idées, pièges, comment contrer, entraînement avec répétition espacée.",
+        "en": "A full repertoire: ideas, traps, how to counter, spaced-repetition training."
+      },
+      "lessons": []
+    },
+    {
+      "id": 5,
+      "elo": [
+        1800,
+        2000
+      ],
+      "status": "soon",
+      "title": {
+        "fr": "Stratégie",
+        "en": "Strategy"
+      },
+      "desc": {
+        "fr": "Structures de pions, cases faibles, avant-postes, finales de tours.",
+        "en": "Pawn structures, weak squares, outposts, rook endgames."
+      },
+      "lessons": []
+    },
+    {
+      "id": 6,
+      "elo": [
+        2000,
+        2200
+      ],
+      "status": "soon",
+      "title": {
+        "fr": "Avancé",
+        "en": "Advanced"
+      },
+      "desc": {
+        "fr": "Calcul, prophylaxie, dynamique, sacrifices positionnels, parties de maîtres.",
+        "en": "Calculation, prophylaxis, dynamics, positional sacrifices, master games."
+      },
+      "lessons": []
+    }
   ]
 }

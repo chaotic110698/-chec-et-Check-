@@ -1,0 +1,113 @@
+{
+ "id": "deflection",
+ "level": 2,
+ "title": {
+  "fr": "La déviation",
+  "en": "Deflection"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une pièce adverse a un **travail** : défendre une case, une pièce ou bloquer une ligne. La **déviation** consiste à la forcer à quitter ce travail, souvent par un **sacrifice**.\n\nExemple typique : un sacrifice qui attire la dame adverse loin du roi ou d'une case clé, pour ensuite donner mat ou prendre une pièce sans défense.",
+    "en": "An enemy piece has a **job**: defending a square, a piece, or blocking a line. **Deflection** means forcing it to leave that job, often through a **sacrifice**.\n\nA typical example: a sacrifice that drags the enemy queen away from the king or a key square, so that you can then mate or capture an undefended piece."
+   },
+   "board": {
+    "fen": "8/2n3pp/8/P7/8/1Pkp3P/3N1K2/8 w - - 8 52",
+    "uci": [
+     "f2e3"
+    ],
+    "orientation": "black",
+    "arrows": [
+     [
+      "c7",
+      "d5",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les noirs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: Black plays the green arrow."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Question à te poser** : « Qui défend la cible ? Puis-je forcer ce défenseur à bouger ? »",
+    "en": "**Question to ask yourself**: \"Who defends the target? Can I force that defender to move?\""
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "defl-0",
+   "type": "puzzle",
+   "theme": "deflection",
+   "fen": "8/8/3kpp1p/p4P1P/P2PK3/8/8/8 b - - 0 36",
+   "uci": [
+    "e6e5",
+    "d4e5",
+    "f6e5",
+    "f5f6",
+    "d6e6",
+    "f6f7",
+    "e6f7",
+    "e4e5"
+   ],
+   "rating": 737
+  },
+  {
+   "id": "defl-1",
+   "type": "puzzle",
+   "theme": "deflection",
+   "fen": "rnbk1b1r/p2ppppp/8/4P3/3P4/8/PPQB1PqP/RN2K1NR b KQ - 3 10",
+   "uci": [
+    "g2h1",
+    "d2a5",
+    "d8e8",
+    "c2c8"
+   ],
+   "rating": 863
+  },
+  {
+   "id": "defl-2",
+   "type": "puzzle",
+   "theme": "deflection",
+   "fen": "8/5Qpk/4p2p/4r3/8/P7/1PP3qP/1K3R2 w - - 0 33",
+   "uci": [
+    "f7f3",
+    "e5e1",
+    "f1e1",
+    "g2f3"
+   ],
+   "rating": 1024
+  },
+  {
+   "id": "defl-3",
+   "type": "puzzle",
+   "theme": "deflection",
+   "fen": "k2r1r2/pp2p2p/6p1/1N4q1/P7/4n3/1P3QPP/2R1R2K w - - 5 25",
+   "uci": [
+    "f2e3",
+    "f8f1",
+    "e1f1",
+    "g5e3"
+   ],
+   "rating": 1257
+  },
+  {
+   "id": "defl-4",
+   "type": "puzzle",
+   "theme": "deflection",
+   "fen": "8/6r1/1P6/P2k4/3p4/1K1R1P1p/8/8 w - - 0 53",
+   "uci": [
+    "f3f4",
+    "h3h2",
+    "d3h3",
+    "g7g3",
+    "h3g3",
+    "h2h1q"
+   ],
+   "rating": 1326
+  }
+ ]
+}

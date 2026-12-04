@@ -8,7 +8,7 @@ const { main } = await boot('index', {});
 const { levels } = await getJSON('data/levels.json');
 
 const done = (lvl) => lvl.lessons.filter((id) => store.lessonDone('l' + lvl.id + '/' + id)).length;
-const first = levels.find((l) => l.status === 'ready' && done(l) < l.lessons.length);
+const first = levels.find((l) => l.status === 'ready' && store.isUnlocked(l.id) && done(l) < l.lessons.length);
 let nextLink = null;
 if (first) {
   const nextId = first.lessons.find((id) => !store.lessonDone('l' + first.id + '/' + id));
@@ -21,6 +21,8 @@ main.append(
     h('p', { class: 'lead' }, t('hub.lead')),
     h('div', { class: 'row' },
       nextLink && h('a', { class: 'btn primary', href: nextLink }, done(first) ? t('hub.continue') : t('hub.start')),
+      h('a', { class: 'btn', href: url('puzzles.html') }, t('hub.puzzles')),
+      h('a', { class: 'btn', href: url('play.html') }, t('hub.play')),
       h('a', { class: 'btn', href: url('lexicon.html') }, t('nav.lexicon'))),
     st > 0 && h('p', { class: 'streak' }, t('hub.streak', { n: st }))),
   h('h2', null, t('hub.path')),

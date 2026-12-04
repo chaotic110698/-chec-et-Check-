@@ -1,0 +1,138 @@
+{
+ "id": "skewer",
+ "level": 2,
+ "title": {
+  "fr": "L'enfilade",
+  "en": "The skewer"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "L'**enfilade** est l'inverse du clouage : on attaque d'abord la pièce **la plus précieuse**. Elle doit s'écarter, et on prend la pièce moins précieuse qui était **derrière** elle.\n\nSeules les pièces à longue portée (tour, fou, dame) peuvent la jouer.",
+    "en": "The **skewer** is the opposite of a pin: you attack the **more valuable** piece first. It must step aside, and you capture the less valuable piece that was **behind** it.\n\nOnly long-range pieces (rook, bishop, queen) can play it."
+   },
+   "heading": {
+    "fr": "Enfilade à la tour",
+    "en": "Rook skewer"
+   },
+   "board": {
+    "fen": "8/8/8/8/q3k3/8/8/4K2R w - - 0 1",
+    "arrows": [
+     [
+      "h1",
+      "h4",
+      "green"
+     ],
+     [
+      "h4",
+      "a4",
+      "red"
+     ]
+    ],
+    "caption": {
+     "fr": "Th4+ donne échec au roi sur la 4e rangée. Le roi s'écarte, puis la tour prend la dame a4.",
+     "en": "Rh4+ checks the king along the 4th rank. The king steps aside, then the rook takes the queen on a4."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Astuce** : repère un roi (ou une dame) aligné avec une autre pièce. Un échec sur la ligne les « enfile » toutes les deux.",
+    "en": "**Tip**: spot a king (or queen) lined up with another piece. A check along the line \"skewers\" both of them."
+   },
+   "board": {
+    "fen": "8/pk6/2r5/8/2P1KP1R/8/7P/8 w - - 9 55",
+    "uci": [
+     "f4f5"
+    ],
+    "orientation": "black",
+    "arrows": [
+     [
+      "c6",
+      "c4",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les noirs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: Black plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "skewer-a",
+   "type": "find",
+   "tag": "puzzle:skewer",
+   "prompt": {
+    "fr": "Gagne la dame d'un seul coup d'enfilade.",
+    "en": "Win the queen with a skewer."
+   },
+   "hint": {
+    "fr": "Échec sur la rangée 4 : le roi et la dame sont alignés.",
+    "en": "Check along rank 4: the king and queen are lined up."
+   },
+   "explain": {
+    "fr": "Th4+ puis Txa4.",
+    "en": "Rh4+ then Rxa4."
+   },
+   "fen": "8/8/8/8/q3k3/8/8/4K2R w - - 0 1",
+   "solutions": [
+    "Rh4+"
+   ]
+  },
+  {
+   "id": "skewer-0",
+   "type": "puzzle",
+   "theme": "skewer",
+   "fen": "8/3k2pp/p4p2/3p4/3P1B2/bP3P2/P4KPP/8 w - - 2 29",
+   "uci": [
+    "f2e3",
+    "a3c1",
+    "e3d3",
+    "c1f4"
+   ],
+   "rating": 677
+  },
+  {
+   "id": "skewer-1",
+   "type": "puzzle",
+   "theme": "skewer",
+   "fen": "1r3k2/5p2/3p4/p1qPp2Q/4P1p1/8/5P2/5RK1 b - - 0 44",
+   "uci": [
+    "g4g3",
+    "h5h8",
+    "f8e7",
+    "h8b8"
+   ],
+   "rating": 783
+  },
+  {
+   "id": "skewer-2",
+   "type": "puzzle",
+   "theme": "skewer",
+   "fen": "6k1/p4p1p/1p4p1/2bP4/7r/2B5/6R1/2R3K1 w - - 1 38",
+   "uci": [
+    "g1f1",
+    "h4h1",
+    "f1e2",
+    "h1c1"
+   ],
+   "rating": 948
+  },
+  {
+   "id": "skewer-3",
+   "type": "puzzle",
+   "theme": "skewer",
+   "fen": "1r3k2/R7/7R/2K2r2/8/7P/P7/8 w - - 1 51",
+   "uci": [
+    "c5d6",
+    "b8b6",
+    "d6c7",
+    "b6h6"
+   ],
+   "rating": 1150
+  }
+ ]
+}

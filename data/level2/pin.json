@@ -1,0 +1,139 @@
+{
+ "id": "pin",
+ "level": 2,
+ "title": {
+  "fr": "Le clouage",
+  "en": "The pin"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une pièce est **clouée** quand elle ne peut pas (ou ne doit pas) bouger, car elle protège une pièce plus précieuse derrière elle sur la même ligne.\n\n- **Clouage absolu** : la pièce cachée est le **roi**. La pièce clouée n'a **pas le droit** de bouger (c'est illégal).\n- **Clouage relatif** : la pièce cachée est une autre pièce (dame, tour…). La pièce clouée peut bouger, mais on perdrait la pièce de derrière.",
+    "en": "A piece is **pinned** when it cannot (or should not) move, because it shields a more valuable piece behind it on the same line.\n\n- **Absolute pin**: the piece behind is the **king**. The pinned piece **may not** move (it is illegal).\n- **Relative pin**: the piece behind is another piece (queen, rook…). The pinned piece can move, but you'd lose the piece behind it."
+   },
+   "heading": {
+    "fr": "Clouage absolu",
+    "en": "Absolute pin"
+   },
+   "board": {
+    "fen": "3k4/8/5n2/6B1/8/8/8/4K3 w - - 0 1",
+    "arrows": [
+     [
+      "g5",
+      "d8",
+      "red"
+     ]
+    ],
+    "caption": {
+     "fr": "Le fou g5 cloue le cavalier f6 contre le roi d8 : le cavalier ne peut plus bouger. C'est un clouage absolu.",
+     "en": "The bishop on g5 pins the f6 knight against the d8 king: the knight cannot move. That is an absolute pin."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Profiter d'un clouage** : attaque la pièce clouée avec un pion ou une autre pièce. Elle ne peut pas s'enfuir ! Et évite de clouer sans but : un clouage vaut surtout par la pression qu'il crée.",
+    "en": "**Exploit a pin**: attack the pinned piece with a pawn or another piece. It cannot run away! And don't pin for nothing: a pin is worth the pressure it creates."
+   },
+   "board": {
+    "fen": "3q2k1/8/5n2/6B1/8/8/8/4K3 w - - 0 1",
+    "arrows": [
+     [
+      "g5",
+      "d8",
+      "red"
+     ]
+    ],
+    "caption": {
+     "fr": "Clouage relatif : le cavalier peut bouger, mais le fou prendrait la dame.",
+     "en": "Relative pin: the knight can move, but the bishop would take the queen."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Un vrai exemple de clouage :",
+    "en": "A real example of a pin:"
+   },
+   "board": {
+    "fen": "6k1/p2r2pp/1p6/4r3/2K1Np2/1P3P2/1P4RP/8 b - - 3 39",
+    "uci": [
+     "a7a5"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "e4",
+      "f6",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pin-0",
+   "type": "puzzle",
+   "theme": "pin",
+   "fen": "r1b2rk1/1p3Npp/p1n5/8/P1B5/8/1P3PPP/R3R1K1 b - - 0 17",
+   "uci": [
+    "f8f7",
+    "e1e8"
+   ],
+   "rating": 752
+  },
+  {
+   "id": "pin-1",
+   "type": "puzzle",
+   "theme": "pin",
+   "fen": "rn1rk1B1/p3q1p1/2pR2p1/1pQ1Pp2/2p2P2/8/PP6/4RK2 b - - 9 28",
+   "uci": [
+    "e8f8",
+    "d6d8"
+   ],
+   "rating": 828
+  },
+  {
+   "id": "pin-2",
+   "type": "puzzle",
+   "theme": "pin",
+   "fen": "r5kr/1Q3p2/pp3nq1/3pRN2/P6p/6B1/1P3PK1/8 b - - 3 35",
+   "uci": [
+    "a8f8",
+    "f5e7",
+    "g8g7",
+    "e7g6"
+   ],
+   "rating": 993
+  },
+  {
+   "id": "pin-3",
+   "type": "puzzle",
+   "theme": "pin",
+   "fen": "rnb1r3/pp3Pk1/2p5/3p4/3bn2q/3B2N1/PPP3PP/R1BQ1R1K w - - 1 16",
+   "uci": [
+    "f7e8q",
+    "e4g3"
+   ],
+   "rating": 1178
+  },
+  {
+   "id": "pin-4",
+   "type": "puzzle",
+   "theme": "pin",
+   "fen": "3r2k1/p1p3pp/1n6/2q1Pp2/5B2/1PN2QPb/P1P2K1P/R5R1 w - - 9 27",
+   "uci": [
+    "f2e2",
+    "h3g4",
+    "f3g4",
+    "f5g4"
+   ],
+   "rating": 1351
+  }
+ ]
+}

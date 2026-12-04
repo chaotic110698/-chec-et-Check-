@@ -1,0 +1,222 @@
+{
+ "id": "classic-mates",
+ "level": 2,
+ "title": {
+  "fr": "Les mats classiques",
+  "en": "Classic mating patterns"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Les **mats classiques** reviennent sans cesse. Les reconnaître te fait gagner un temps précieux.\n\n**Le mat du couloir** : le roi est enfermé derrière ses propres pions sur la dernière rangée, une tour (ou une dame) mate sur cette rangée.",
+    "en": "**Classic mates** keep coming back. Recognising them saves a lot of time.\n\n**Back-rank mate**: the king is shut in behind its own pawns on the back rank, and a rook (or queen) mates along that rank."
+   },
+   "heading": {
+    "fr": "Mat du couloir",
+    "en": "Back-rank mate"
+   },
+   "board": {
+    "fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1",
+    "arrows": [
+     [
+      "a1",
+      "a8",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Ta8# : les pions f7, g7, h7 empêchent le roi de s'échapper.",
+     "en": "Ra8#: the f7, g7, h7 pawns stop the king from escaping."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Le mat étouffé** : un **cavalier** mate un roi entouré de ses propres pièces. C'est le seul mat où le cavalier peut mater tout seul à côté d'un roi qui ne peut plus bouger.",
+    "en": "**Smothered mate**: a **knight** mates a king surrounded by its own pieces. The knight is the only piece that can do it, since it jumps and cannot be captured by the boxed-in king."
+   },
+   "board": {
+    "fen": "6rk/6pp/8/6N1/8/8/8/4K3 w - - 0 1",
+    "arrows": [
+     [
+      "g5",
+      "f7",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Cf7# : le roi h8 est étouffé par sa tour g8 et ses pions.",
+     "en": "Nf7#: the h8 king is smothered by its rook on g8 and its pawns."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Le mat arabe** : la **tour** donne mat à côté du roi dans le coin, **protégée par un cavalier** qui ferme les cases de fuite.",
+    "en": "**Arabian mate**: the **rook** mates next to the king in the corner, **protected by a knight** that closes the escape squares."
+   },
+   "board": {
+    "fen": "7k/8/5N2/8/8/8/7R/4K3 w - - 0 1",
+    "arrows": [
+     [
+      "h2",
+      "h7",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Th7# : le cavalier f6 protège la tour et couvre g8.",
+     "en": "Rh7#: the f6 knight protects the rook and covers g8."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Un dernier exemple venu de la base de puzzles :",
+    "en": "One last example from the puzzle database:"
+   },
+   "board": {
+    "fen": "r3qr1k/2p1N1pQ/3p1p2/ppnP4/5P2/4R3/P1PB2PP/6K1 b - - 0 21",
+    "uci": [
+     "h8h7"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "e3",
+      "h3",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "cm-a",
+   "type": "find",
+   "tag": "puzzle:backRankMate",
+   "prompt": {
+    "fr": "Mate en un coup.",
+    "en": "Mate in one."
+   },
+   "hint": {
+    "fr": "Le roi est bloqué par ses pions.",
+    "en": "The king is blocked by its pawns."
+   },
+   "explain": {
+    "fr": "Ta8# : mat du couloir.",
+    "en": "Ra8#: back-rank mate."
+   },
+   "fen": "6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "cm-b",
+   "type": "find",
+   "tag": "puzzle:smotheredMate",
+   "prompt": {
+    "fr": "Mate en un coup avec le cavalier.",
+    "en": "Mate in one with the knight."
+   },
+   "hint": {
+    "fr": "Quelle case du cavalier attaque h8 ?",
+    "en": "Which knight square attacks h8?"
+   },
+   "explain": {
+    "fr": "Cf7# : mat étouffé.",
+    "en": "Nf7#: smothered mate."
+   },
+   "fen": "6rk/6pp/8/6N1/8/8/8/4K3 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "cm-c",
+   "type": "find",
+   "tag": "puzzle:arabianMate",
+   "prompt": {
+    "fr": "Mate en un coup avec la tour.",
+    "en": "Mate in one with the rook."
+   },
+   "hint": {
+    "fr": "La tour doit être protégée par le cavalier.",
+    "en": "The rook must be protected by the knight."
+   },
+   "explain": {
+    "fr": "Th7# : mat arabe.",
+    "en": "Rh7#: Arabian mate."
+   },
+   "fen": "7k/8/5N2/8/8/8/7R/4K3 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "bk-0",
+   "type": "puzzle",
+   "theme": "backRankMate",
+   "fen": "6k1/1q3ppp/p3rb2/4p3/2Rp4/NP3QP1/2P2P1P/3R2K1 b - - 5 25",
+   "uci": [
+    "b7f3",
+    "c4c8",
+    "f6d8",
+    "c8d8",
+    "e6e8",
+    "d8e8"
+   ],
+   "rating": 500
+  },
+  {
+   "id": "bk-1",
+   "type": "puzzle",
+   "theme": "backRankMate",
+   "fen": "r1b2rk1/p1p1p1bp/1p2p1p1/2q3N1/2P1Q3/2N5/PP3PPP/R1BR2K1 w - - 5 16",
+   "uci": [
+    "e4a8",
+    "c5f2",
+    "g1h1",
+    "f2f1",
+    "d1f1",
+    "f8f1"
+   ],
+   "rating": 910
+  },
+  {
+   "id": "sm-0",
+   "type": "puzzle",
+   "theme": "smotheredMate",
+   "fen": "r5k1/ppp2ppp/2nb4/8/6b1/2P2NPn/PPQNP1BP/R3R1qK w - - 8 17",
+   "uci": [
+    "f3g1",
+    "h3f2"
+   ],
+   "rating": 815
+  },
+  {
+   "id": "ar-0",
+   "type": "puzzle",
+   "theme": "arabianMate",
+   "fen": "5r1k/5N2/p4NR1/1p3b2/1P5P/Pn2n3/4B1P1/6K1 b - - 10 38",
+   "uci": [
+    "f8f7",
+    "g6g8"
+   ],
+   "rating": 778
+  },
+  {
+   "id": "an-0",
+   "type": "puzzle",
+   "theme": "anastasiaMate",
+   "fen": "3r1r2/4Nppk/8/p2pR1p1/1p3R2/2n2P1P/P5P1/6K1 b - - 1 35",
+   "uci": [
+    "f7f6",
+    "f4h4",
+    "g5h4",
+    "e5h5"
+   ],
+   "rating": 965
+  }
+ ]
+}

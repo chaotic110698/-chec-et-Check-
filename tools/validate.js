@@ -32,6 +32,15 @@ function placementOk(fen) {
 // Returns { fen, chess|null }. `needRules`: position must load in chess.js (kings etc.)
 function resolvePosition(where, spec, needRules) {
   try {
+    if (spec.uci) {
+      const c = new Chess(spec.fen);
+      for (const u of spec.uci) {
+        let ok = null;
+        try { ok = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined }); } catch (e) { ok = null; }
+        if (!ok) { err(where, `illegal uci move "${u}" after ${c.history().join(' ')}`); return null; }
+      }
+      return { fen: c.fen(), chess: c };
+    }
     if (spec.moves) {
       const c = new Chess(spec.startFen || undefined);
       for (const m of spec.moves) {
@@ -156,6 +165,7 @@ let lexCount = 0;
 const levelsData = readJSON(path.join(ROOT, 'data/levels.json'));
 const tagsKnown = new Set(Object.keys((fr && fr.tags) || {}));
 const exSigs = new Map();
+const themeNames = new Set(Object.keys((fr && fr.themes) || {}));
 let nLessons = 0; let nExercises = 0;
 
 function checkText(where, o, label) { if (!loc(o)) err(where, `${label} must have non-empty fr and en`); }
@@ -163,14 +173,25 @@ function checkExercise(file, ex, isQuiz) {
   const w = `${file}#${ex.id}`;
   nExercises++;
   if (!/^[a-z0-9-]+$/.test(ex.id || '')) { err(w, 'bad or missing exercise id'); return; }
-  if (!tagsKnown.has(ex.tag)) err(w, `tag "${ex.tag}" has no translation in i18n tags.*`);
-  checkText(w, ex.prompt, 'prompt');
-  checkText(w, ex.explain, 'explain');
-  if (!isQuiz) checkText(w, ex.hint, 'hint');
+  const isPuzzle = ex.type === 'puzzle';
+  if (!isPuzzle) {
+    if (!tagsKnown.has(ex.tag) && !(/^puzzle:/.test(ex.tag || '') && themeNames.has(ex.tag.slice(7)))) err(w, `tag "${ex.tag}" has no translation in i18n tags.*`);
+    checkText(w, ex.prompt, 'prompt');
+    checkText(w, ex.explain, 'explain');
+    if (!isQuiz) checkText(w, ex.hint, 'hint');
+  }
   checkShapes(w, ex);
   let key = '';
-  const needsRules = ['find', 'line', 'reach'].includes(ex.type);
+  const needsRules = ['find', 'line', 'reach', 'puzzle'].includes(ex.type);
   let pos = null;
+  if (ex.type === 'puzzle') {
+    if (!themeNames.has(ex.theme)) err(w, `puzzle theme "${ex.theme}" unknown (needs i18n themes.<theme>)`);
+    if (!Array.isArray(ex.uci) || ex.uci.length < 2) { err(w, 'puzzle needs uci[] with at least 2 moves'); return; }
+    pos = resolvePosition(w, { fen: ex.fen, uci: ex.uci }, true);
+    key = 'puzzle:' + sig(new Chess(ex.fen)) + ':' + ex.uci.join(',');
+    if (exSigs.has(key)) err(w, `duplicate of ${exSigs.get(key)}`); else exSigs.set(key, w);
+    return;
+  }
   if (ex.fen || ex.moves) pos = resolvePosition(w, ex, needsRules);
   switch (ex.type) {
     case 'find': {
@@ -283,6 +304,39 @@ if (levelsData) {
   }
 }
 
+// ---------- puzzle database (Lichess, CC0) ----------
+let nPuzzles = 0;
+{
+  const dir = path.join(ROOT, 'data/puzzles');
+  const idx = readJSON(path.join(dir, 'index.json'));
+  const seenIds = new Map();
+  for (const { theme, count } of (idx && idx.themes) || []) {
+    const f = `data/puzzles/${theme}.json`;
+    for (const lang of ['fr', 'en']) {
+      const th = ((lang === 'fr' ? fr : en) || {}).themes || {};
+      for (const k of ['name', 'hint', 'explain']) if (!th[theme] || !nonEmpty(th[theme][k])) err(f, `i18n themes.${theme}.${k} missing in ${lang}.json`);
+    }
+    const d = readJSON(path.join(ROOT, f));
+    if (!d) continue;
+    if (d.puzzles.length !== count) err(f, `index says ${count} puzzles, file has ${d.puzzles.length}`);
+    for (const [id, fen, moves, rating] of d.puzzles) {
+      nPuzzles++;
+      const w = `${f}#${id}`;
+      if (seenIds.has(id + theme)) err(w, 'duplicate in theme');
+      seenIds.set(id + theme, 1);
+      if (!Number.isInteger(rating)) err(w, 'bad rating');
+      const uci = moves.split(' ');
+      if (uci.length < 2) { err(w, 'too short'); continue; }
+      const c = (() => { try { return new Chess(fen); } catch (e) { err(w, 'bad fen'); return null; } })();
+      if (!c) continue;
+      let bad = false;
+      for (const u of uci) { let ok = null; try { ok = c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined }); } catch (e) { ok = null; } if (!ok) { err(w, `illegal move ${u}`); bad = true; break; } }
+      if (!bad && /^mateIn\d$/.test(theme) && !c.isCheckmate()) err(w, 'mateInN puzzle does not end in checkmate');
+    }
+  }
+  if (idx && !idx.themes.length) err('data/puzzles', 'no themes');
+}
+
 // ---------- offline precache ----------
 const pre = buildPrecache(ROOT);
 
@@ -291,4 +345,4 @@ if (errors.length) {
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-console.log(`✓ OK — ${lexCount} lexicon entries, ${nLessons} lessons, ${nExercises} exercises, ${pre.files.length} precached files (v ${pre.version.slice(0, 8)})`);
+console.log(`✓ OK — ${lexCount} lexicon entries, ${nLessons} lessons, ${nExercises} exercises, ${nPuzzles} puzzles, ${pre.files.length} precached files (v ${pre.version.slice(0, 8)})`);

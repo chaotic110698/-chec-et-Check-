@@ -180,6 +180,63 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   check((await page.locator('.notice').count()) > 0, 'level 2 shows a notice (soon/locked)');
   await page.screenshot({ path: `${shots}/quiz-result.png` });
 
+  // ---- Phase 2: level 2 lessons (puzzle exercises), puzzle trainer, play vs engine, analysis ----
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
+  for (const id of levels[1].lessons) {
+    await page.goto(base + `lesson.html?l=2&id=${id}`);
+    await page.waitForSelector('.exercises .ex-prompt');
+    for (;;) {
+      await page.waitForTimeout(700); // the puzzle opponent plays its first move
+      await page.locator('.ex-actions .btn', { hasText: /Voir la solution/ }).click();
+      await page.locator('.ex-actions .btn.primary', { hasText: /suivant|Terminer/ }).click();
+      if (await page.locator('.exercises h2').count()) break;
+    }
+  }
+  check(true, `walked through all ${levels[1].lessons.length} level-2 lessons`);
+  // solve one puzzle exercise for real, by playing the scripted moves
+  await page.goto(base + 'lesson.html?l=2&id=mate1');
+  await page.waitForSelector('.exercises .ex-prompt'); await page.waitForTimeout(900);
+  const solved = await page.evaluate(async () => {
+    const ex = (await (await fetch('data/level2/mate1.json')).json()).exercises[0];
+    const b = document.querySelector('.ex-board .board-wrap').__board;
+    const u = ex.uci[1];
+    b.cg.selectSquare(u.slice(0, 2)); b.cg.selectSquare(u.slice(2, 4));
+    return ex.uci.length;
+  });
+  await page.waitForSelector('.feedback.good', { timeout: 5000 });
+  check(solved >= 2, 'level 2: a puzzle exercise is solved by playing the right move');
+
+  await page.goto(base + 'puzzles.html');
+  await page.waitForSelector('.ex-prompt'); await page.waitForTimeout(900);
+  await page.locator('.ex-actions .btn').nth(1).click();
+  await page.waitForSelector('.ex-actions .btn.primary');
+  check((await page.locator('.stats .stat b').nth(2).innerText()) === '1', 'puzzles: failed counter incremented after viewing the solution');
+  await page.locator('.ex-actions .btn.primary').click();
+  await page.selectOption('#theme', 'mateIn1'); await page.waitForTimeout(900);
+  check((await page.locator('.ex-prompt').innerText()).length > 10, 'puzzles: theme filter loads a puzzle');
+  await page.screenshot({ path: `${shots}/puzzles.png` });
+
+  await page.goto(base + 'play.html');
+  await page.waitForSelector('#lvl');
+  await page.selectOption('#lvl', '1');
+  await page.locator('button.primary').click();
+  await page.waitForSelector('.board-wrap', { timeout: 25000 });
+  await page.evaluate(() => { const b = document.querySelector('.board-wrap').__board; b.cg.selectSquare('e2'); b.cg.selectSquare('e4'); });
+  await page.waitForFunction(() => document.querySelectorAll('.movelist span').length >= 2, null, { timeout: 20000 });
+  check(true, 'play: engine answers a move');
+  await page.waitForFunction(() => document.querySelector('.status').textContent.length > 0 && !/réfléchit/.test(document.querySelector('.status').textContent), null, { timeout: 20000 });
+  await page.locator('.ex-actions .btn', { hasText: /Annuler/ }).click();
+  await page.waitForTimeout(300);
+  check((await page.locator('.movelist span').count()) === 0, 'play: undo removes the last move pair');
+  await page.evaluate(() => { const b = document.querySelector('.board-wrap').__board; b.cg.selectSquare('d2'); b.cg.selectSquare('d4'); });
+  await page.waitForFunction(() => document.querySelectorAll('.movelist span').length >= 2, null, { timeout: 20000 });
+  await page.waitForFunction(() => !/réfléchit/.test(document.querySelector('.status').textContent), null, { timeout: 20000 });
+  await page.locator('.ex-actions .btn.danger').click();
+  await page.locator('.ex-actions .btn.primary').click();
+  await page.waitForSelector('.analysis .movelist button', { timeout: 90000 });
+  check((await page.locator('.analysis .stat').count()) === 3, 'play: post-game analysis shown');
+  await page.screenshot({ path: `${shots}/play-analysis.png`, fullPage: true });
+
   // Offline
   await page.goto(base + 'index.html');
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -191,6 +248,16 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.goto(base + 'lexicon.html');
   await page.waitForSelector('.lex', { timeout: 8000 });
   check(true, 'offline: lexicon loads');
+  await page.goto(base + 'play.html');
+  await page.waitForSelector('#lvl', { timeout: 8000 });
+  await page.locator('button.primary').click();
+  await page.waitForSelector('.board-wrap', { timeout: 25000 });
+  await page.evaluate(() => { const b = document.querySelector('.board-wrap').__board; b.cg.selectSquare('e2'); b.cg.selectSquare('e4'); });
+  await page.waitForFunction(() => document.querySelectorAll('.movelist span').length >= 2, null, { timeout: 20000 });
+  check(true, 'offline: the engine loads from cache and replies');
+  await page.goto(base + 'puzzles.html');
+  await page.waitForSelector('.board-wrap', { timeout: 8000 });
+  check(true, 'offline: puzzles load');
   await ctx.setOffline(false);
 
   check(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

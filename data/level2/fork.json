@@ -1,0 +1,148 @@
+{
+ "id": "fork",
+ "level": 2,
+ "title": {
+  "fr": "La fourchette",
+  "en": "The fork"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une **fourchette** est un coup qui attaque **deux pièces adverses en même temps**. L'adversaire ne peut en sauver qu'une : tu gagnes l'autre.\n\nLe **cavalier** est le roi de la fourchette, car son saut surprend : aucune pièce ne peut le bloquer et on le voit moins bien venir. Mais la dame, la tour, le fou et même un pion peuvent aussi faire des fourchettes.",
+    "en": "A **fork** is a move that attacks **two enemy pieces at once**. The opponent can only save one: you win the other.\n\nThe **knight** is the king of forks, because its jump cannot be blocked and is harder to see coming. But the queen, rook, bishop and even a pawn can fork too."
+   },
+   "heading": {
+    "fr": "Fourchette de cavalier",
+    "en": "Knight fork"
+   },
+   "board": {
+    "fen": "r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1",
+    "arrows": [
+     [
+      "b5",
+      "c7",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Le cavalier saute en c7 : il donne échec au roi **et** attaque la tour a8. Après le roi qui bouge, Cxa8.",
+     "en": "The knight jumps to c7: it checks the king **and** attacks the rook on a8. After the king moves, Nxa8."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Comment les trouver ?** Cherche une case d'où ton cavalier attaque deux cibles : roi + tour, roi + dame, ou deux pièces sans protection. Une fourchette avec **échec au roi** est la plus forte : le roi doit répondre, il ne peut pas sauver l'autre pièce.",
+    "en": "**How to find them?** Look for a square from which your knight attacks two targets: king + rook, king + queen, or two unprotected pieces. A fork **with check** is the strongest: the king must answer, so it cannot save the other piece."
+   },
+   "board": {
+    "fen": "8/2N3k1/p5p1/1p3p2/2p1r3/7P/6PK/2R5 b - - 1 47",
+    "uci": [
+     "e4d4"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "c7",
+      "e6",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "fork-a",
+   "type": "find",
+   "tag": "puzzle:fork",
+   "prompt": {
+    "fr": "Trouve la fourchette qui gagne la tour.",
+    "en": "Find the fork that wins the rook."
+   },
+   "hint": {
+    "fr": "Un saut du cavalier peut attaquer le roi et la tour.",
+    "en": "A knight jump can attack both king and rook."
+   },
+   "explain": {
+    "fr": "Cc7+ fourchette : le roi bouge, puis Cxa8.",
+    "en": "Nc7+ forks: the king moves, then Nxa8."
+   },
+   "fen": "r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1",
+   "solutions": [
+    "Nc7+"
+   ]
+  },
+  {
+   "id": "fork-0",
+   "type": "puzzle",
+   "theme": "fork",
+   "fen": "r6k/1b1n1ppp/p3p3/qp2P1B1/3P2Q1/1Bn2N2/P4PPP/5RK1 w - - 0 22",
+   "uci": [
+    "g4f4",
+    "c3e2",
+    "g1h1",
+    "e2f4"
+   ],
+   "rating": 755
+  },
+  {
+   "id": "fork-1",
+   "type": "puzzle",
+   "theme": "fork",
+   "fen": "7r/1R1bkp1p/1p1p2p1/1N1Pnp2/8/4P3/1P1K1PPP/1B6 w - - 0 21",
+   "uci": [
+    "b7b6",
+    "e5c4",
+    "d2c1",
+    "c4b6"
+   ],
+   "rating": 861
+  },
+  {
+   "id": "fork-2",
+   "type": "puzzle",
+   "theme": "fork",
+   "fen": "4r1k1/5p1p/6p1/1Q1b4/8/1P6/P5qP/1B4RK w - - 0 40",
+   "uci": [
+    "g1g2",
+    "e8e1",
+    "b5f1",
+    "e1f1"
+   ],
+   "rating": 926
+  },
+  {
+   "id": "fork-3",
+   "type": "puzzle",
+   "theme": "fork",
+   "fen": "8/3Pkp2/p4Np1/4p1Pp/3nP3/3r4/6P1/5RK1 b - - 0 39",
+   "uci": [
+    "d3e3",
+    "f6d5",
+    "e7d7",
+    "d5e3"
+   ],
+   "rating": 1104
+  },
+  {
+   "id": "fork-4",
+   "type": "puzzle",
+   "theme": "fork",
+   "fen": "R7/1p6/1rp1kp2/4n1pp/1P2P3/p1P2P2/P5KP/3R4 w - - 0 31",
+   "uci": [
+    "a8a3",
+    "e5c4",
+    "a3b3",
+    "c4e3",
+    "g2g1",
+    "e3d1"
+   ],
+   "rating": 1315
+  }
+ ]
+}

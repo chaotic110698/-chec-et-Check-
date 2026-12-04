@@ -12,7 +12,9 @@
     "theme": "Switch light/dark theme",
     "sound": "Turn sounds on or off",
     "language": "Change language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "puzzles": "Puzzles",
+    "play": "Play"
   },
   "common": {
     "back": "Back",
@@ -40,7 +42,9 @@
     "elo": "Approximate Elo level: {from} – {to}",
     "soon": "Coming soon",
     "locked": "Locked",
-    "streak": "Current streak: {n} day(s) 🔥"
+    "streak": "Current streak: {n} day(s) 🔥",
+    "puzzles": "Puzzles",
+    "play": "Play the computer"
   },
   "level": {
     "heading": "Level {n}",
@@ -160,9 +164,277 @@
     "item": {
       "chessground": "Interactive chessboard (display, drag and drop, touch).",
       "chessjs": "Rules of the game: legal moves, checkmate, FEN, PGN.",
-      "stockfish": "Chess engine running in the browser (WebAssembly, single thread). Used in a later step.",
+      "stockfish": "Chess engine running in the browser (WebAssembly, single thread): used to play the computer and analyse games.",
       "pieces": "Piece set shown on the board.",
-      "puzzles": "Tactics puzzle database (public domain, CC0). Used in a later step."
+      "puzzles": "Lichess tactics puzzle database (public domain, CC0): a selection of popular puzzles, by theme."
     }
+  },
+  "puzzle": {
+    "prompt": "{side} to play and win. Find the best move.",
+    "side": {
+      "white": "White",
+      "black": "Black"
+    }
+  },
+  "themes": {
+    "mateIn1": {
+      "name": "Mate in 1",
+      "hint": "Look for a move that checkmates right now.",
+      "explain": "Checkmate in one move: the king is attacked with no escape."
+    },
+    "mateIn2": {
+      "name": "Mate in 2",
+      "hint": "A forcing first move (often a check), then mate. Look at the checks first.",
+      "explain": "Mate in two: the first move forces the reply, the second delivers mate."
+    },
+    "mateIn3": {
+      "name": "Mate in 3",
+      "hint": "Look for checks and sacrifices that trap the king.",
+      "explain": "Mate in three: every move limits the king's replies until mate."
+    },
+    "backRankMate": {
+      "name": "Back-rank mate",
+      "hint": "The king is stuck behind its own pawns on the back rank.",
+      "explain": "Back-rank mate: a rook or queen mates on the back rank, the king boxed in by its own pawns."
+    },
+    "smotheredMate": {
+      "name": "Smothered mate",
+      "hint": "A knight can mate a king surrounded by its own pieces.",
+      "explain": "Smothered mate: the king is surrounded by its own pieces and a knight delivers mate."
+    },
+    "arabianMate": {
+      "name": "Arabian mate",
+      "hint": "A rook and a knight cooperate in a corner.",
+      "explain": "Arabian mate: the rook and knight mate the king in the corner."
+    },
+    "anastasiaMate": {
+      "name": "Anastasia's mate",
+      "hint": "A knight and a rook attack a king near the edge.",
+      "explain": "Anastasia's mate: the knight covers the escape squares, the rook mates along the file."
+    },
+    "fork": {
+      "name": "Fork",
+      "hint": "One move attacks two pieces at once.",
+      "explain": "Fork: one piece (often a knight) attacks two targets and you win one."
+    },
+    "pin": {
+      "name": "Pin",
+      "hint": "A piece cannot move without exposing a more valuable piece behind it.",
+      "explain": "Pin: the pinned piece is frozen, so you can attack it or exploit it."
+    },
+    "skewer": {
+      "name": "Skewer",
+      "hint": "Attack the valuable piece: when it moves, you take the one behind it.",
+      "explain": "Skewer: the valuable piece is attacked first and leaves another piece undefended."
+    },
+    "discoveredAttack": {
+      "name": "Discovered attack",
+      "hint": "Move one piece to unblock the line of another.",
+      "explain": "Discovered attack: by moving, the piece opens a line, often creating a double threat."
+    },
+    "doubleCheck": {
+      "name": "Double check",
+      "hint": "Two pieces give check at once: the king must move.",
+      "explain": "Double check: it can only be answered by a king move."
+    },
+    "deflection": {
+      "name": "Deflection",
+      "hint": "Force a defender away from its duty.",
+      "explain": "Deflection: lure the defender away, leaving a target unprotected."
+    },
+    "attraction": {
+      "name": "Attraction",
+      "hint": "Lure an enemy piece (often the king) to a fatal square.",
+      "explain": "Attraction: a sacrifice drags a piece to a square where it is vulnerable."
+    },
+    "capturingDefender": {
+      "name": "Removing the defender",
+      "hint": "Who protects the target? Capture it.",
+      "explain": "Take out the defender, then capture what it was protecting."
+    },
+    "hangingPiece": {
+      "name": "Hanging piece",
+      "hint": "A piece is unprotected: take it!",
+      "explain": "An unprotected piece can be captured for free."
+    },
+    "trappedPiece": {
+      "name": "Trapped piece",
+      "hint": "An enemy piece has no safe square left.",
+      "explain": "Trapped piece: it cannot escape and will be captured."
+    },
+    "sacrifice": {
+      "name": "Sacrifice",
+      "hint": "Give up material to gain much more in return.",
+      "explain": "Sacrifice: material is given up for a decisive gain (mate, bigger material…)."
+    },
+    "intermezzo": {
+      "name": "Intermezzo",
+      "hint": "Before recapturing, is there a stronger move to insert?",
+      "explain": "Intermezzo: play another forcing move before the expected recapture."
+    },
+    "quietMove": {
+      "name": "Quiet move",
+      "hint": "No check or capture: a discreet move that creates an unstoppable threat.",
+      "explain": "Quiet move: a silent threat that cannot be parried."
+    },
+    "clearance": {
+      "name": "Clearance",
+      "hint": "Free up a square or a line for another piece.",
+      "explain": "Clearance: a piece leaves to give room or a line to another."
+    },
+    "interference": {
+      "name": "Interference",
+      "hint": "Put a piece on the line linking two enemy pieces.",
+      "explain": "Interference: cut the link between two enemy pieces."
+    },
+    "xRayAttack": {
+      "name": "X-ray",
+      "hint": "A piece \"sees\" through another on the same line.",
+      "explain": "X-ray: the piece attacks or defends through an enemy piece."
+    },
+    "advancedPawn": {
+      "name": "Advanced pawn",
+      "hint": "A pawn close to promotion changes everything.",
+      "explain": "Advanced pawn: the threat of promotion decides the game."
+    },
+    "promotion": {
+      "name": "Promotion",
+      "hint": "Turn a pawn into a queen (or another piece).",
+      "explain": "Promotion: a pawn reaching the last rank becomes a piece."
+    },
+    "enPassant": {
+      "name": "En passant",
+      "hint": "A pawn just moved two squares: you can capture it in passing.",
+      "explain": "En passant: only right after the two-square advance."
+    },
+    "zugzwang": {
+      "name": "Zugzwang",
+      "hint": "Every move worsens the position: force your opponent to move.",
+      "explain": "Zugzwang: the opponent would be better off if they could pass."
+    },
+    "defensiveMove": {
+      "name": "Defensive move",
+      "hint": "Find the only move that saves the game.",
+      "explain": "Defensive move: a precise move avoids defeat."
+    },
+    "exposedKing": {
+      "name": "Exposed king",
+      "hint": "The enemy king lacks protection: attack it.",
+      "explain": "Exposed king: the pawns and pieces that sheltered it are gone, so attack."
+    },
+    "pawnEndgame": {
+      "name": "Pawn endgame",
+      "hint": "Only kings and pawns remain: count moves and think of the opposition.",
+      "explain": "Pawn endgame: every tempo counts."
+    },
+    "rookEndgame": {
+      "name": "Rook endgame",
+      "hint": "Activate your rook and put it behind the passed pawn.",
+      "explain": "Rook endgame: rook activity is essential."
+    },
+    "bishopEndgame": {
+      "name": "Bishop endgame",
+      "hint": "Same-colour or opposite-colour bishops? It changes everything.",
+      "explain": "Bishop endgame: the colour of the squares decides the result."
+    },
+    "knightEndgame": {
+      "name": "Knight endgame",
+      "hint": "The knight is slow: count the moves.",
+      "explain": "Knight endgame: accurate routes matter."
+    },
+    "queenEndgame": {
+      "name": "Queen endgame",
+      "hint": "Beware of perpetual check.",
+      "explain": "Queen endgame: perpetual checks are common."
+    }
+  },
+  "puzzles": {
+    "title": "Tactics puzzles",
+    "lead": "Thousands of puzzles from the Lichess database (public domain), sorted by theme. Your level adapts to your results.",
+    "theme": "Theme",
+    "all": "All themes",
+    "rating": "Your rating",
+    "solved": "Solved",
+    "failed": "Failed",
+    "next": "Next puzzle",
+    "retry": "Try again",
+    "good": "Solved!",
+    "bad": "Missed, but you saw the solution.",
+    "difficulty": "Puzzle difficulty: {n}",
+    "loading": "Loading…",
+    "none": "No puzzle for this theme.",
+    "themeNote": "The theme is only revealed with the hint.",
+    "stats": "Statistics",
+    "reveal": "Show theme",
+    "theme_is": "Theme: {name}"
+  },
+  "play": {
+    "title": "Play against Stockfish",
+    "lead": "Pick your level and colour. The engine runs in your browser, so it works offline too.",
+    "level": "Level",
+    "levelN": "Level {n}: {name}",
+    "color": "Your colour",
+    "white": "White",
+    "black": "Black",
+    "random": "Random",
+    "start": "Start the game",
+    "loadingEngine": "Loading the engine…",
+    "engineError": "The engine could not start on this device.",
+    "thinking": "The computer is thinking…",
+    "yourTurn": "Your move.",
+    "undo": "Take back",
+    "resign": "Resign",
+    "newGame": "New game",
+    "flip": "Flip board",
+    "copy": "Copy PGN",
+    "copied": "PGN copied!",
+    "analyze": "Analyse the game",
+    "check": "Check!",
+    "mate_you": "Checkmate: you won!",
+    "mate_cpu": "Checkmate: the computer wins.",
+    "stalemate": "Stalemate: draw.",
+    "draw_material": "Draw by insufficient material.",
+    "draw_rep": "Draw by repetition.",
+    "draw_50": "Draw by the 50-move rule.",
+    "resigned": "You resigned.",
+    "over": "Game over",
+    "moves": "Moves",
+    "analysis": "Game analysis",
+    "analyzing": "Analysing… {n}/{total}",
+    "best": "Best move: {m}",
+    "played": "Played: {m}",
+    "prev": "Previous",
+    "nextMove": "Next",
+    "summary": "Summary",
+    "good": "Good move",
+    "inaccuracy": "Inaccuracy",
+    "mistake": "Mistake",
+    "blunder": "Blunder",
+    "bestMove": "Best",
+    "count_inaccuracy": "{n} inaccuracy(ies)",
+    "count_mistake": "{n} mistake(s)",
+    "count_blunder": "{n} blunder(s)",
+    "evalLabel": "Evaluation: {e}",
+    "mateIn": "mate in {n}",
+    "startPos": "Starting position",
+    "noMoves": "No move to analyse.",
+    "loseNote": "Loss: {n} pawns",
+    "yours": "Your moves",
+    "continuation": "Suggested continuation: {line}",
+    "lvlHint": "Low levels make deliberate mistakes.",
+    "promoteNote": "Choose the promotion piece.",
+    "levels": {
+      "1": "Beginner 1",
+      "2": "Beginner 2",
+      "3": "Beginner 3",
+      "4": "Easy",
+      "5": "Medium -",
+      "6": "Medium",
+      "7": "Medium +",
+      "8": "Strong",
+      "9": "Very strong",
+      "10": "Maximum"
+    },
+    "accuracyLabel": "Accuracy"
   }
 }

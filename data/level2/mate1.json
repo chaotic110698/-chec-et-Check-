@@ -1,0 +1,113 @@
+{
+ "id": "mate1",
+ "level": 2,
+ "title": {
+  "fr": "Mat en un coup",
+  "en": "Mate in one"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le meilleur coup du monde, c'est le mat ! **Avant chaque coup**, regarde **tous** les échecs que tu peux donner : l'un d'eux est peut-être mat.\n\nMéthode : pour chaque échec, vérifie que le roi **ne peut pas** (1) prendre la pièce qui donne échec, (2) fuir sur une case libre non attaquée, (3) être protégé par une autre pièce qui s'interpose ou capture l'attaquant.",
+    "en": "The best move in the world is checkmate! **Before every move**, look at **all** the checks you can give: one of them might be mate.\n\nMethod: for each check, make sure the king **cannot** (1) capture the checking piece, (2) escape to a free, unattacked square, (3) be helped by another piece that blocks or captures the attacker."
+   },
+   "board": {
+    "fen": "1k1r3r/ppp1qppp/5n2/1N1pn3/8/P3QPPB/1PP1PP2/2KRR3 b - - 1 15",
+    "uci": [
+     "e7e8"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "e3",
+      "a7",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "m1-0",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "6k1/p3qnbp/6p1/2pQNp2/P1P2P2/8/1B4PP/6K1 w - - 7 38",
+   "uci": [
+    "e5f7",
+    "e7e1"
+   ],
+   "rating": 534
+  },
+  {
+   "id": "m1-1",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "1r1k4/2qr4/p2p1p2/1p2nN1Q/4P3/P1P3P1/1P5P/2KRB3 b - - 1 30",
+   "uci": [
+    "a6a5",
+    "h5h8"
+   ],
+   "rating": 732
+  },
+  {
+   "id": "m1-2",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "3r1Qk1/pppr3p/4R1pB/8/3q4/8/6PP/5R1K b - - 1 31",
+   "uci": [
+    "d8f8",
+    "f1f8"
+   ],
+   "rating": 888
+  },
+  {
+   "id": "m1-3",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "8/2pQqkp1/1bp4p/3p4/1P6/8/7B/5N1K w - - 10 37",
+   "uci": [
+    "d7c6",
+    "e7e4"
+   ],
+   "rating": 950
+  },
+  {
+   "id": "m1-4",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "8/1p2rnk1/p4p2/3PpKpP/2p1P3/2P5/1P2R3/R7 w - - 12 42",
+   "uci": [
+    "h5h6",
+    "f7h6"
+   ],
+   "rating": 1137
+  },
+  {
+   "id": "m1-5",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "r1bqr1kb/pp2np1p/5npB/4N3/2B1p3/2P4P/PP1Q2P1/RN3RK1 b - - 1 15",
+   "uci": [
+    "d8d2",
+    "c4f7"
+   ],
+   "rating": 1317
+  },
+  {
+   "id": "m1-6",
+   "type": "puzzle",
+   "theme": "mateIn1",
+   "fen": "r1bq1r2/3pkp2/p1pNpQp1/3nP1Pp/8/3B4/PPP2PP1/R3K2R b KQ - 5 15",
+   "uci": [
+    "d5f6",
+    "g5f6"
+   ],
+   "rating": 1385
+  }
+ ]
+}

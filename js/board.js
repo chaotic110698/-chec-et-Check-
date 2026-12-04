@@ -85,6 +85,9 @@ export class Board {
     this.#after(m, false);
     return m;
   }
+  playUci(uci) {
+    return this.play({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || undefined });
+  }
   undo() { if (this.chess) { this.chess.undo(); this.#sync(); } }
   reset() {
     this.sbSquare = this.opts.sandbox || null;
@@ -249,9 +252,10 @@ export class Board {
 
 // A position spec is {fen} or {moves:[SAN...], startFen?}; returns the resulting FEN and last move.
 export function positionOf(spec) {
-  if (!spec.moves) return { fen: spec.fen };
-  const c = new Chess(spec.startFen || undefined);
-  for (const m of spec.moves) c.move(m);
+  if (!spec.moves && !spec.uci) return { fen: spec.fen };
+  const c = new Chess(spec.startFen || spec.fen || undefined);
+  for (const m of spec.moves || []) c.move(m);
+  for (const u of spec.uci || []) c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] || undefined });
   const hist = c.history({ verbose: true });
   const last = hist[hist.length - 1];
   return { fen: c.fen(), lastMove: last ? [last.from, last.to] : undefined };

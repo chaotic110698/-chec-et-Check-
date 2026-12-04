@@ -1,0 +1,116 @@
+{
+ "id": "discovered",
+ "level": 2,
+ "title": {
+  "fr": "L'attaque à la découverte",
+  "en": "The discovered attack"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une **attaque à la découverte** : tu déplaces une pièce, et ce mouvement **ouvre la ligne** d'une autre pièce (tour, fou ou dame) restée derrière.\n\nLe coup est redoutable car il crée **deux menaces à la fois** : celle de la pièce qui a bougé et celle de la pièce découverte. Si la pièce découverte donne **échec**, c'est une *découverte avec échec* : l'adversaire doit parer l'échec, et la pièce qui a bougé peut faire n'importe quoi, comme prendre une dame !",
+    "en": "A **discovered attack**: you move one piece, and that move **opens the line** of another piece (rook, bishop or queen) behind it.\n\nIt is formidable because it creates **two threats at once**: the one from the piece that moved and the one from the uncovered piece. If the uncovered piece gives **check**, it is a *discovered check*: the opponent must deal with the check, so the piece that moved can do anything, such as capture a queen!"
+   },
+   "heading": {
+    "fr": "Découverte avec échec",
+    "en": "Discovered check"
+   },
+   "board": {
+    "fen": "q3k3/8/8/8/4B3/8/8/4RK2 w - - 0 1",
+    "arrows": [
+     [
+      "e4",
+      "a8",
+      "green"
+     ],
+     [
+      "e1",
+      "e8",
+      "red"
+     ]
+    ],
+    "caption": {
+     "fr": "Fxa8+ : le fou prend la dame et la tour e1 donne échec à découvert. Les noirs doivent répondre à l'échec.",
+     "en": "Bxa8+: the bishop takes the queen and the e1 rook gives check by discovery. Black must answer the check."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "discovered-a",
+   "type": "find",
+   "tag": "puzzle:discoveredAttack",
+   "prompt": {
+    "fr": "Gagne la dame avec une découverte.",
+    "en": "Win the queen with a discovery."
+   },
+   "hint": {
+    "fr": "Le fou e4 cache la tour e1. S'il part, il y a échec.",
+    "en": "The e4 bishop hides the e1 rook. If it leaves, there is check."
+   },
+   "explain": {
+    "fr": "Fxa8+ : la tour donne échec, le fou a pris la dame.",
+    "en": "Bxa8+: the rook gives check, the bishop has taken the queen."
+   },
+   "fen": "q3k3/8/8/8/4B3/8/8/4RK2 w - - 0 1",
+   "solutions": [
+    "Bxa8+"
+   ]
+  },
+  {
+   "id": "disc-0",
+   "type": "puzzle",
+   "theme": "discoveredAttack",
+   "fen": "r3r1k1/2p2pp1/p1p5/2P5/3PN2p/4R2P/b4PP1/4R1K1 b - - 1 23",
+   "uci": [
+    "a2d5",
+    "e4f6",
+    "g7f6",
+    "e3e8",
+    "a8e8",
+    "e1e8"
+   ],
+   "rating": 759
+  },
+  {
+   "id": "disc-1",
+   "type": "puzzle",
+   "theme": "discoveredAttack",
+   "fen": "1rbq1rk1/pp3ppp/8/3Bp3/4P3/8/PP1Q1PPP/3R1RK1 b - - 4 15",
+   "uci": [
+    "a7a6",
+    "d5f7",
+    "g8f7",
+    "d2d8"
+   ],
+   "rating": 837
+  },
+  {
+   "id": "disc-2",
+   "type": "puzzle",
+   "theme": "discoveredAttack",
+   "fen": "rn3rk1/p1q2pbp/1pp1pBp1/4P2N/8/7Q/PPP2PPP/3R1bK1 b - - 1 17",
+   "uci": [
+    "g7f6",
+    "h5f6",
+    "g8g7",
+    "h3h7"
+   ],
+   "rating": 965
+  },
+  {
+   "id": "disc-3",
+   "type": "puzzle",
+   "theme": "discoveredAttack",
+   "fen": "r2r2k1/1b1nbpp1/p1q1pn1p/1p6/1P5B/P1N1PN2/2B1QPPP/2RR2K1 b - - 2 18",
+   "uci": [
+    "c6c3",
+    "c2h7",
+    "f6h7",
+    "c1c3"
+   ],
+   "rating": 1172
+  }
+ ]
+}

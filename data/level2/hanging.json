@@ -1,0 +1,116 @@
+{
+ "id": "hanging",
+ "level": 2,
+ "title": {
+  "fr": "Pièces en prise et pièces piégées",
+  "en": "Hanging and trapped pieces"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une pièce est **en prise** quand elle est attaquée et **insuffisamment protégée**. Avant chaque coup, fais ces deux vérifications :\n\n- **Mes pièces** : y en a-t-il une qui n'est pas protégée ?\n- **Les pièces adverses** : y en a-t-il une que je peux prendre gratuitement ?\n\nUne pièce est **piégée** quand elle est attaquée et n'a plus aucune case sûre où fuir.",
+    "en": "A piece is **hanging** when it is attacked and **insufficiently protected**. Before each move, make these two checks:\n\n- **My pieces**: is any of them unprotected?\n- **The enemy pieces**: is there one I can take for free?\n\nA piece is **trapped** when it is attacked and has no safe square to flee to."
+   },
+   "board": {
+    "fen": "5r1k/2p3pp/p5q1/2Q5/3N1b2/P2R3P/5PP1/5RK1 b - - 0 31",
+    "uci": [
+     "g6d3"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "c5",
+      "f8",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "C'est la source n°1 de victoires et de défaites aux niveaux débutants. Prends l'habitude de te demander « quelle est la menace de mon adversaire ? ».",
+    "en": "It is the number 1 source of wins and losses at beginner levels. Get into the habit of asking \"what is my opponent threatening?\"."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "hang-0",
+   "type": "puzzle",
+   "theme": "hangingPiece",
+   "fen": "1k1r3r/np2b1p1/p3Q1bp/5p2/PP1P4/2q5/2B2PPP/R1B1R1K1 w - - 0 22",
+   "uci": [
+    "e6g6",
+    "c3e1"
+   ],
+   "rating": 564
+  },
+  {
+   "id": "hang-1",
+   "type": "puzzle",
+   "theme": "hangingPiece",
+   "fen": "3rr1k1/5p2/1q5p/pp4p1/2n2b2/P3P1Q1/B1R2PPP/4R1K1 w - - 0 30",
+   "uci": [
+    "e3f4",
+    "e8e1"
+   ],
+   "rating": 814
+  },
+  {
+   "id": "hang-2",
+   "type": "puzzle",
+   "theme": "hangingPiece",
+   "fen": "5r1k/p1pr4/1p3b1Q/4pP2/3q3P/1P6/P1P1BP2/1K6 b - - 0 34",
+   "uci": [
+    "d7h7",
+    "h6f8"
+   ],
+   "rating": 923
+  },
+  {
+   "id": "trap-0",
+   "type": "puzzle",
+   "theme": "trappedPiece",
+   "fen": "3r1r1k/p6p/4n1p1/2p1Pp1P/2P2P2/1P1p2R1/PB1Qq1RK/8 b - - 2 33",
+   "uci": [
+    "e2h5",
+    "g3h3",
+    "h5h3",
+    "h2h3"
+   ],
+   "rating": 802
+  },
+  {
+   "id": "trap-1",
+   "type": "puzzle",
+   "theme": "trappedPiece",
+   "fen": "5rk1/4rpp1/p1p2b2/1p1p3q/5PR1/2P3Kp/PPB4R/6B1 b - - 4 38",
+   "uci": [
+    "f6h4",
+    "g4h4",
+    "h5h4",
+    "g3h4"
+   ],
+   "rating": 1054
+  },
+  {
+   "id": "trap-2",
+   "type": "puzzle",
+   "theme": "trappedPiece",
+   "fen": "4kb1r/p1pbqppp/1r1p4/4p3/2BPn3/8/PP3PPP/RNBQK1NR w KQk - 0 11",
+   "uci": [
+    "f2f3",
+    "e7h4",
+    "g2g3",
+    "e4g3",
+    "h2g3",
+    "h4h1"
+   ],
+   "rating": 1272
+  }
+ ]
+}

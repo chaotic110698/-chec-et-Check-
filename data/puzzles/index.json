@@ -1,0 +1,142 @@
+{
+ "themes": [
+  {
+   "theme": "mateIn1",
+   "count": 100
+  },
+  {
+   "theme": "mateIn2",
+   "count": 100
+  },
+  {
+   "theme": "mateIn3",
+   "count": 100
+  },
+  {
+   "theme": "backRankMate",
+   "count": 100
+  },
+  {
+   "theme": "smotheredMate",
+   "count": 96
+  },
+  {
+   "theme": "arabianMate",
+   "count": 100
+  },
+  {
+   "theme": "anastasiaMate",
+   "count": 100
+  },
+  {
+   "theme": "fork",
+   "count": 100
+  },
+  {
+   "theme": "pin",
+   "count": 100
+  },
+  {
+   "theme": "skewer",
+   "count": 100
+  },
+  {
+   "theme": "discoveredAttack",
+   "count": 100
+  },
+  {
+   "theme": "doubleCheck",
+   "count": 100
+  },
+  {
+   "theme": "deflection",
+   "count": 100
+  },
+  {
+   "theme": "attraction",
+   "count": 100
+  },
+  {
+   "theme": "capturingDefender",
+   "count": 100
+  },
+  {
+   "theme": "hangingPiece",
+   "count": 100
+  },
+  {
+   "theme": "trappedPiece",
+   "count": 100
+  },
+  {
+   "theme": "sacrifice",
+   "count": 100
+  },
+  {
+   "theme": "intermezzo",
+   "count": 100
+  },
+  {
+   "theme": "quietMove",
+   "count": 100
+  },
+  {
+   "theme": "clearance",
+   "count": 100
+  },
+  {
+   "theme": "interference",
+   "count": 100
+  },
+  {
+   "theme": "xRayAttack",
+   "count": 100
+  },
+  {
+   "theme": "advancedPawn",
+   "count": 100
+  },
+  {
+   "theme": "promotion",
+   "count": 100
+  },
+  {
+   "theme": "enPassant",
+   "count": 80
+  },
+  {
+   "theme": "zugzwang",
+   "count": 100
+  },
+  {
+   "theme": "defensiveMove",
+   "count": 100
+  },
+  {
+   "theme": "exposedKing",
+   "count": 100
+  },
+  {
+   "theme": "pawnEndgame",
+   "count": 100
+  },
+  {
+   "theme": "rookEndgame",
+   "count": 100
+  },
+  {
+   "theme": "bishopEndgame",
+   "count": 100
+  },
+  {
+   "theme": "knightEndgame",
+   "count": 100
+  },
+  {
+   "theme": "queenEndgame",
+   "count": 100
+  }
+ ],
+ "source": "https://database.lichess.org/#puzzles",
+ "license": "CC0-1.0"
+}

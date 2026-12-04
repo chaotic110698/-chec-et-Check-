@@ -1,10 +1,10 @@
 // Writes precache.json: the list of files the service worker stores for offline use, plus a version hash.
-// Called by validate.js (and by the deploy workflow). Stockfish is large: it is cached on first use instead.
+// Called by validate.js (and by the deploy workflow). Stockfish is included so that play and analysis work offline.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tools', 'lib/stockfish']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tools']);
 const SKIP_FILES = new Set(['package.json', 'README.md', 'CLAUDE.md', 'precache.json', '.gitignore']);
 
 export function buildPrecache(root) {

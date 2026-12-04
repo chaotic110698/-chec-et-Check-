@@ -12,7 +12,9 @@
     "theme": "Changer le thème clair/sombre",
     "sound": "Activer ou couper les sons",
     "language": "Changer de langue",
-    "skip": "Aller au contenu"
+    "skip": "Aller au contenu",
+    "puzzles": "Puzzles",
+    "play": "Jouer"
   },
   "common": {
     "back": "Retour",
@@ -40,7 +42,9 @@
     "elo": "Niveau Elo indicatif : {from} – {to}",
     "soon": "Bientôt disponible",
     "locked": "Verrouillé",
-    "streak": "Série en cours : {n} jour(s) 🔥"
+    "streak": "Série en cours : {n} jour(s) 🔥",
+    "puzzles": "Puzzles",
+    "play": "Jouer contre l'ordinateur"
   },
   "level": {
     "heading": "Niveau {n}",
@@ -160,9 +164,277 @@
     "item": {
       "chessground": "Plateau d'échecs interactif (affichage, glisser-déposer, toucher).",
       "chessjs": "Règles du jeu : coups légaux, échec et mat, FEN, PGN.",
-      "stockfish": "Moteur d'échecs exécuté dans le navigateur (WebAssembly, un seul fil). Utilisé dans une prochaine étape.",
+      "stockfish": "Moteur d'échecs qui tourne dans le navigateur (WebAssembly, un seul thread) : utilisé pour jouer contre l'ordinateur et analyser les parties.",
       "pieces": "Jeu de pièces affiché sur l'échiquier.",
-      "puzzles": "Base de problèmes tactiques (domaine public, CC0). Utilisée dans une prochaine étape."
+      "puzzles": "Base de puzzles tactiques de Lichess (domaine public, CC0) : une sélection de puzzles populaires, par thème."
     }
+  },
+  "puzzle": {
+    "prompt": "Les {side} jouent et gagnent. Trouve le meilleur coup.",
+    "side": {
+      "white": "blancs",
+      "black": "noirs"
+    }
+  },
+  "themes": {
+    "mateIn1": {
+      "name": "Mat en 1",
+      "hint": "Cherche un coup qui donne échec et mat tout de suite.",
+      "explain": "Échec et mat en un coup : le roi est attaqué et n'a aucune échappatoire."
+    },
+    "mateIn2": {
+      "name": "Mat en 2",
+      "hint": "Un coup forcé (souvent un échec), puis le mat. Regarde les échecs d'abord.",
+      "explain": "Mat en deux coups : le premier coup force la réponse, le second mate."
+    },
+    "mateIn3": {
+      "name": "Mat en 3",
+      "hint": "Cherche les échecs et les sacrifices qui enferment le roi.",
+      "explain": "Mat en trois coups : chaque coup limite les réponses du roi jusqu'au mat."
+    },
+    "backRankMate": {
+      "name": "Mat du couloir",
+      "hint": "Le roi est coincé derrière ses propres pions sur la dernière rangée.",
+      "explain": "Mat du couloir : une tour ou une dame mate sur la dernière rangée, le roi étant bloqué par ses pions."
+    },
+    "smotheredMate": {
+      "name": "Mat étouffé",
+      "hint": "Un cavalier peut mater un roi entouré de ses propres pièces.",
+      "explain": "Mat étouffé : le roi est entouré de ses propres pièces et un cavalier donne mat."
+    },
+    "arabianMate": {
+      "name": "Mat arabe",
+      "hint": "Tour et cavalier collaborent dans un coin.",
+      "explain": "Mat arabe : la tour et le cavalier matent le roi dans le coin."
+    },
+    "anastasiaMate": {
+      "name": "Mat d'Anastasie",
+      "hint": "Un cavalier et une tour attaquent un roi près du bord.",
+      "explain": "Mat d'Anastasie : le cavalier ferme les cases de fuite, la tour mate sur la colonne."
+    },
+    "fork": {
+      "name": "Fourchette",
+      "hint": "Un seul coup attaque deux pièces à la fois.",
+      "explain": "Fourchette : une pièce (souvent un cavalier) attaque deux cibles et on en gagne une."
+    },
+    "pin": {
+      "name": "Clouage",
+      "hint": "Une pièce ne peut pas bouger sans exposer une pièce plus précieuse derrière elle.",
+      "explain": "Clouage : la pièce clouée est immobilisée, on peut l'attaquer ou en profiter."
+    },
+    "skewer": {
+      "name": "Enfilade",
+      "hint": "Attaque la pièce de valeur : quand elle bouge, tu prends celle de derrière.",
+      "explain": "Enfilade : la pièce de valeur est attaquée en premier et laisse une autre pièce sans défense."
+    },
+    "discoveredAttack": {
+      "name": "Attaque à la découverte",
+      "hint": "Déplace une pièce pour libérer la ligne d'une autre.",
+      "explain": "Attaque à la découverte : en bougeant, la pièce libère une attaque, avec parfois un double menace."
+    },
+    "doubleCheck": {
+      "name": "Double échec",
+      "hint": "Deux pièces donnent échec en même temps : le roi doit bouger.",
+      "explain": "Double échec : on ne peut pas parer deux échecs autrement qu'en déplaçant le roi."
+    },
+    "deflection": {
+      "name": "Déviation",
+      "hint": "Force une pièce défenseur à quitter sa tâche.",
+      "explain": "Déviation : on attire le défenseur ailleurs, ce qui laisse une cible sans protection."
+    },
+    "attraction": {
+      "name": "Attraction",
+      "hint": "Attire une pièce adverse (souvent le roi) sur une case fatale.",
+      "explain": "Attraction : un sacrifice oblige une pièce à venir sur une case où elle est vulnérable."
+    },
+    "capturingDefender": {
+      "name": "Élimination du défenseur",
+      "hint": "Qui protège la cible ? Capture-le.",
+      "explain": "On enlève le défenseur, puis on prend la pièce qu'il protégeait."
+    },
+    "hangingPiece": {
+      "name": "Pièce en prise",
+      "hint": "Une pièce n'est pas protégée : prends-la !",
+      "explain": "Une pièce non protégée peut être prise gratuitement."
+    },
+    "trappedPiece": {
+      "name": "Pièce piégée",
+      "hint": "Une pièce adverse n'a plus aucune case sûre.",
+      "explain": "Pièce piégée : elle ne peut pas s'échapper et sera prise."
+    },
+    "sacrifice": {
+      "name": "Sacrifice",
+      "hint": "Donne du matériel pour obtenir bien plus en retour.",
+      "explain": "Sacrifice : on perd du matériel pour un gain décisif (mat, matériel supérieur…)."
+    },
+    "intermezzo": {
+      "name": "Coup intermédiaire",
+      "hint": "Avant de reprendre, y a-t-il un coup plus fort à insérer ?",
+      "explain": "Coup intermédiaire : on joue un autre coup forçant avant de faire la reprise attendue."
+    },
+    "quietMove": {
+      "name": "Coup tranquille",
+      "hint": "Pas d'échec ni de capture : un coup discret qui crée une menace imparable.",
+      "explain": "Coup tranquille : une menace silencieuse qui ne peut pas être parée."
+    },
+    "clearance": {
+      "name": "Dégagement",
+      "hint": "Libère une case ou une ligne pour une autre pièce.",
+      "explain": "Dégagement : la pièce part pour laisser la place ou la ligne à une autre."
+    },
+    "interference": {
+      "name": "Interception",
+      "hint": "Place une pièce sur la ligne qui relie deux pièces adverses.",
+      "explain": "Interception : on coupe la communication entre deux pièces adverses."
+    },
+    "xRayAttack": {
+      "name": "Rayons X",
+      "hint": "Une pièce « voit » à travers une autre sur la même ligne.",
+      "explain": "Rayons X : la pièce attaque ou défend à travers une pièce adverse."
+    },
+    "advancedPawn": {
+      "name": "Pion avancé",
+      "hint": "Un pion près de la promotion change tout.",
+      "explain": "Pion avancé : la menace de promotion décide de la partie."
+    },
+    "promotion": {
+      "name": "Promotion",
+      "hint": "Transforme un pion en dame (ou autre pièce).",
+      "explain": "Promotion : un pion qui atteint la dernière rangée devient une pièce."
+    },
+    "enPassant": {
+      "name": "Prise en passant",
+      "hint": "Un pion vient de faire deux pas : tu peux le prendre au passage.",
+      "explain": "Prise en passant : seulement juste après l'avance de deux cases."
+    },
+    "zugzwang": {
+      "name": "Zugzwang",
+      "hint": "Tout coup aggrave la situation : à toi de forcer l'adversaire à jouer.",
+      "explain": "Zugzwang : l'adversaire serait mieux s'il pouvait passer son tour."
+    },
+    "defensiveMove": {
+      "name": "Coup défensif",
+      "hint": "Trouve le seul coup qui sauve la partie.",
+      "explain": "Coup défensif : un coup précis évite la défaite."
+    },
+    "exposedKing": {
+      "name": "Roi exposé",
+      "hint": "Le roi adverse manque de protection : attaque-le.",
+      "explain": "Roi exposé : les pions et pièces qui l'abritaient sont partis, d'où l'attaque."
+    },
+    "pawnEndgame": {
+      "name": "Finale de pions",
+      "hint": "Seuls les rois et les pions restent : compte les coups et pense à l'opposition.",
+      "explain": "Finale de pions : chaque tempo compte."
+    },
+    "rookEndgame": {
+      "name": "Finale de tours",
+      "hint": "Active ta tour et place-la derrière le pion passé.",
+      "explain": "Finale de tours : l'activité de la tour est essentielle."
+    },
+    "bishopEndgame": {
+      "name": "Finale de fous",
+      "hint": "Fous de même couleur ou de couleurs opposées ? Ça change tout.",
+      "explain": "Finale de fous : la couleur des cases décide du résultat."
+    },
+    "knightEndgame": {
+      "name": "Finale de cavaliers",
+      "hint": "Le cavalier est lent : compte le nombre de coups.",
+      "explain": "Finale de cavaliers : la précision des trajets compte."
+    },
+    "queenEndgame": {
+      "name": "Finale de dames",
+      "hint": "Attention aux échecs perpétuels.",
+      "explain": "Finale de dames : les échecs perpétuels sont fréquents."
+    }
+  },
+  "puzzles": {
+    "title": "Puzzles tactiques",
+    "lead": "Des milliers de puzzles de la base Lichess (domaine public) triés par thème. Ton niveau s'adapte à tes résultats.",
+    "theme": "Thème",
+    "all": "Tous les thèmes",
+    "rating": "Ton niveau",
+    "solved": "Résolus",
+    "failed": "Ratés",
+    "next": "Puzzle suivant",
+    "retry": "Rejouer",
+    "good": "Résolu !",
+    "bad": "Raté, mais tu as vu la solution.",
+    "difficulty": "Difficulté du puzzle : {n}",
+    "loading": "Chargement…",
+    "none": "Aucun puzzle pour ce thème.",
+    "themeNote": "Le thème est révélé seulement avec l'indice.",
+    "stats": "Statistiques",
+    "reveal": "Voir le thème",
+    "theme_is": "Thème : {name}"
+  },
+  "play": {
+    "title": "Jouer contre Stockfish",
+    "lead": "Choisis ton niveau et ta couleur. Le moteur tourne dans ton navigateur : tout fonctionne hors-ligne.",
+    "level": "Niveau",
+    "levelN": "Niveau {n} : {name}",
+    "color": "Ta couleur",
+    "white": "Blancs",
+    "black": "Noirs",
+    "random": "Au hasard",
+    "start": "Commencer la partie",
+    "loadingEngine": "Chargement du moteur…",
+    "engineError": "Le moteur n'a pas pu démarrer sur cet appareil.",
+    "thinking": "L'ordinateur réfléchit…",
+    "yourTurn": "À toi de jouer.",
+    "undo": "Annuler le coup",
+    "resign": "Abandonner",
+    "newGame": "Nouvelle partie",
+    "flip": "Retourner",
+    "copy": "Copier le PGN",
+    "copied": "PGN copié !",
+    "analyze": "Analyser la partie",
+    "check": "Échec !",
+    "mate_you": "Échec et mat : tu as gagné !",
+    "mate_cpu": "Échec et mat : l'ordinateur gagne.",
+    "stalemate": "Pat : partie nulle.",
+    "draw_material": "Nulle par matériel insuffisant.",
+    "draw_rep": "Nulle par répétition.",
+    "draw_50": "Nulle par la règle des 50 coups.",
+    "resigned": "Tu as abandonné.",
+    "over": "Partie terminée",
+    "moves": "Coups",
+    "analysis": "Analyse de la partie",
+    "analyzing": "Analyse en cours… {n}/{total}",
+    "best": "Meilleur coup : {m}",
+    "played": "Joué : {m}",
+    "prev": "Précédent",
+    "nextMove": "Suivant",
+    "summary": "Bilan",
+    "good": "Bon coup",
+    "inaccuracy": "Imprécision",
+    "mistake": "Erreur",
+    "blunder": "Gaffe",
+    "bestMove": "Meilleur",
+    "count_inaccuracy": "{n} imprécision(s)",
+    "count_mistake": "{n} erreur(s)",
+    "count_blunder": "{n} gaffe(s)",
+    "evalLabel": "Évaluation : {e}",
+    "mateIn": "mat en {n}",
+    "startPos": "Position de départ",
+    "noMoves": "Aucun coup à analyser.",
+    "loseNote": "Perte : {n} pions",
+    "yours": "Tes coups",
+    "continuation": "Continuation conseillée : {line}",
+    "lvlHint": "Les niveaux bas font des erreurs volontaires.",
+    "promoteNote": "Choisis la pièce de promotion.",
+    "levels": {
+      "1": "Débutant 1",
+      "2": "Débutant 2",
+      "3": "Débutant 3",
+      "4": "Facile",
+      "5": "Moyen -",
+      "6": "Moyen",
+      "7": "Moyen +",
+      "8": "Fort",
+      "9": "Très fort",
+      "10": "Maximum"
+    },
+    "accuracyLabel": "Précision"
   }
 }

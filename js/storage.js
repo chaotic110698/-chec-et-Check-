@@ -3,11 +3,13 @@ const KEY = 'chessLearn.v1';
 const fresh = () => ({
   v: 1, lang: null, theme: 'auto', sound: false,
   lessons: {}, exercises: {}, quizzes: {}, unlocked: {}, activity: {}, tags: {},
+  puzzle: { rating: 800, solved: 0, failed: 0, seen: [] },
 });
 let state = fresh();
 try {
   const raw = localStorage.getItem(KEY);
   if (raw) state = Object.assign(fresh(), JSON.parse(raw));
+  if (!state.puzzle) state.puzzle = fresh().puzzle;
 } catch (e) { /* storage unavailable: memory only */ }
 
 export const get = () => state;
@@ -30,6 +32,20 @@ export function recordExercise(lessonId, exId, tag, ok, firstTry) {
   if (!ok) prev.fails++;
   if (ok) prev.ok = true;
   state.exercises[key] = prev;
+  bump();
+  save();
+}
+// Puzzle trainer: Elo-like rating, per-theme weak points (tag "puzzle:<theme>").
+export function recordPuzzle(id, theme, puzzleRating, ok) {
+  const p = state.puzzle;
+  const expected = 1 / (1 + Math.pow(10, (puzzleRating - p.rating) / 400));
+  p.rating = Math.max(400, Math.round(p.rating + 28 * ((ok ? 1 : 0) - expected)));
+  if (ok) p.solved++; else p.failed++;
+  p.seen = [id, ...p.seen.filter((x) => x !== id)].slice(0, 300);
+  const key = 'puzzle:' + theme;
+  const t = state.tags[key] || { ok: 0, ko: 0 };
+  if (ok) t.ok++; else t.ko++;
+  state.tags[key] = t;
   bump();
   save();
 }
@@ -70,6 +86,7 @@ export function importJSON(text) {
     throw new Error('invalid');
   }
   state = Object.assign(fresh(), data);
+  if (!state.puzzle) state.puzzle = fresh().puzzle;
   save();
 }
 export function resetAll() { state = fresh(); save(); }

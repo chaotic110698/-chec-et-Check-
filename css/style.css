@@ -163,3 +163,20 @@ figcaption p { margin: 0; }
 .credit p { margin: .3rem 0; }
 .meta { font-size: .88rem; color: var(--muted); word-break: break-word; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+a.icon-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.tabs a { min-width: 0; }
+/* puzzles + play */
+.field { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; }
+.field select, .field input[type=range] { min-height: 44px; font: inherit; width: 100%; padding: .3rem .6rem; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); color: var(--text); }
+.seg { display: flex; gap: .4rem; flex-wrap: wrap; }
+.seg .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.status { min-height: 1.6em; font-weight: 600; margin: .5rem 0; }
+.movelist { display: flex; flex-wrap: wrap; gap: .1rem .6rem; font-variant-numeric: tabular-nums; margin: .5rem 0; }
+.movelist b { color: var(--muted); font-weight: 400; }
+.movelist button { background: none; border: 0; font: inherit; color: var(--text); padding: .2rem .3rem; min-height: 32px; cursor: pointer; border-radius: 6px; }
+.movelist button[aria-current="true"] { background: var(--accent-soft); font-weight: 700; }
+.q-blunder { color: var(--bad); } .q-mistake { color: #b25a00; } .q-inaccuracy { color: #8a7400; } .q-good { color: var(--good); }
+:root[data-theme="dark"] .q-mistake { color: #ffb066; } :root[data-theme="dark"] .q-inaccuracy { color: #e6cf5c; }
+.evalbar { height: 10px; border-radius: 5px; background: #333; overflow: hidden; margin: .4rem 0; }
+.evalbar i { display: block; height: 100%; background: #f4f4f4; }

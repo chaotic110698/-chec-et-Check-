@@ -1,0 +1,101 @@
+{
+ "id": "remove-defender",
+ "level": 2,
+ "title": {
+  "fr": "Éliminer le défenseur",
+  "en": "Removing the defender"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une pièce protégée ne peut pas être prise gratuitement. Mais si tu **captures (ou chasses) son défenseur**, elle devient vulnérable.\n\nRaisonnement : compte les attaquants et les défenseurs de la cible. S'il y a autant de défenseurs que d'attaquants, élimine un défenseur d'abord. Souvent, c'est un échange qui paraît « mauvais » en apparence mais gagne ensuite de la matière.",
+    "en": "A protected piece cannot be taken for free. But if you **capture (or drive away) its defender**, it becomes vulnerable.\n\nReasoning: count the attackers and defenders of the target. If the defenders match the attackers, remove one defender first. Often it is an exchange that looks \"bad\" at first but wins material afterwards."
+   },
+   "board": {
+    "fen": "r4rk1/2p3pp/p1p1bp2/1p1q4/3P1Q2/2P2N2/PP3PPP/R3R1K1 b - - 0 19",
+    "uci": [
+     "d5d6"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "f4",
+      "d6",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "rmd-0",
+   "type": "puzzle",
+   "theme": "capturingDefender",
+   "fen": "r2q1rk1/pp2bppp/4pn2/1Q1p2B1/8/7P/PPPN1PP1/R3R1K1 b - - 0 13",
+   "uci": [
+    "d8d7",
+    "b5d7",
+    "f6d7",
+    "g5e7"
+   ],
+   "rating": 829
+  },
+  {
+   "id": "rmd-1",
+   "type": "puzzle",
+   "theme": "capturingDefender",
+   "fen": "8/p1r2p2/B1Pn1k1p/P1R5/1K5P/5P2/8/8 w - - 5 49",
+   "uci": [
+    "c5c4",
+    "d6c4",
+    "a6c4",
+    "c7c6"
+   ],
+   "rating": 877
+  },
+  {
+   "id": "rmd-2",
+   "type": "puzzle",
+   "theme": "capturingDefender",
+   "fen": "8/1b6/pP6/5kpp/4p3/4prP1/4B2P/4R1K1 b - - 1 39",
+   "uci": [
+    "g5g4",
+    "e2f3",
+    "g4f3",
+    "e1e3"
+   ],
+   "rating": 1046
+  },
+  {
+   "id": "rmd-3",
+   "type": "puzzle",
+   "theme": "capturingDefender",
+   "fen": "1r3rk1/1p1b1ppp/p1nbp3/2p1q3/P2p1B2/2PP2P1/1PB2PQP/RN3RK1 b - - 4 16",
+   "uci": [
+    "e5d5",
+    "g2d5",
+    "e6d5",
+    "f4d6"
+   ],
+   "rating": 1251
+  },
+  {
+   "id": "rmd-4",
+   "type": "puzzle",
+   "theme": "capturingDefender",
+   "fen": "4r2k/2p2pb1/r3b2p/2n1p1pn/pNP1P2B/2P2N2/2Q2PPP/4R1K1 b - - 3 25",
+   "uci": [
+    "g5h4",
+    "b4a6",
+    "c5a6",
+    "c2a4"
+   ],
+   "rating": 1343
+  }
+ ]
+}

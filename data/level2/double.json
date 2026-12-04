@@ -1,0 +1,137 @@
+{
+ "id": "double",
+ "level": 2,
+ "title": {
+  "fr": "Double attaque et double échec",
+  "en": "Double attack and double check"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Une **double attaque** (ou double menace) : un seul coup crée deux menaces. La fourchette en est une version, mais la **dame** est la championne : elle attaque dans toutes les directions.\n\nUn **double échec** est un échec donné par **deux pièces en même temps** (souvent grâce à une découverte). On ne peut pas parer deux échecs en un seul coup avec une pièce : **le roi doit bouger**.",
+    "en": "A **double attack** (or double threat): a single move creates two threats. The fork is one version, but the **queen** is the champion: it attacks in every direction.\n\nA **double check** is a check given by **two pieces at once** (often thanks to a discovery). You cannot answer two checks with one piece move: **the king must move**."
+   },
+   "heading": {
+    "fr": "Double attaque de la dame",
+    "en": "Queen double attack"
+   },
+   "board": {
+    "fen": "r5k1/8/8/8/8/8/8/3QK3 w - - 0 1",
+    "arrows": [
+     [
+      "d1",
+      "d5",
+      "green"
+     ],
+     [
+      "d5",
+      "g8",
+      "red"
+     ],
+     [
+      "d5",
+      "a8",
+      "red"
+     ]
+    ],
+    "caption": {
+     "fr": "Dd5+ attaque le roi g8 et la tour a8 : après le roi qui bouge, Dxa8+.",
+     "en": "Qd5+ attacks the g8 king and the a8 rook: after the king moves, Qxa8+."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Réflexe** : avant chaque coup, demande-toi « mon coup crée-t-il plus d'une menace ? » et « l'adversaire a-t-il une double menace que je dois voir ? ».",
+    "en": "**Reflex**: before each move ask \"does my move create more than one threat?\" and \"does my opponent have a double threat I must see?\"."
+   },
+   "board": {
+    "fen": "r1bk2nr/ppp2ppp/8/4n3/1bB1p3/2N5/PPPB1PPP/2KR2NR b - - 1 8",
+    "uci": [
+     "e5c4"
+    ],
+    "orientation": "white",
+    "arrows": [
+     [
+      "d2",
+      "g5",
+      "green"
+     ]
+    ],
+    "caption": {
+     "fr": "Un vrai puzzle de la base Lichess : les blancs jouent la flèche verte.",
+     "en": "A real puzzle from the Lichess database: White plays the green arrow."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "double-a",
+   "type": "find",
+   "tag": "puzzle:doubleCheck",
+   "prompt": {
+    "fr": "Trouve la double attaque de la dame.",
+    "en": "Find the queen's double attack."
+   },
+   "hint": {
+    "fr": "Une case où la dame voit le roi et la tour.",
+    "en": "A square where the queen sees both the king and the rook."
+   },
+   "explain": {
+    "fr": "Dd5+ puis Dxa8+ : la tour tombe.",
+    "en": "Qd5+ then Qxa8+: the rook falls."
+   },
+   "fen": "r5k1/8/8/8/8/8/8/3QK3 w - - 0 1",
+   "solutions": [
+    "Qd5+"
+   ]
+  },
+  {
+   "id": "dbl-0",
+   "type": "puzzle",
+   "theme": "doubleCheck",
+   "fen": "r2qk2r/pp3ppp/3bpnN1/1N1p4/Q4PP1/4n2P/PP2B3/R4RK1 b kq - 1 16",
+   "uci": [
+    "d6c5",
+    "b5d6"
+   ],
+   "rating": 692
+  },
+  {
+   "id": "dbl-1",
+   "type": "puzzle",
+   "theme": "doubleCheck",
+   "fen": "6k1/2p3pp/p1R1q3/3R4/4rr2/1Q5P/PP3PP1/6K1 b - - 0 24",
+   "uci": [
+    "e6c6",
+    "d5d8"
+   ],
+   "rating": 809
+  },
+  {
+   "id": "dbl-2",
+   "type": "puzzle",
+   "theme": "doubleCheck",
+   "fen": "3qk3/p4p2/1pr1p1n1/3P4/1Q2Np2/P7/P4PPP/4R1K1 b - - 0 31",
+   "uci": [
+    "e6d5",
+    "e4f6"
+   ],
+   "rating": 1044
+  },
+  {
+   "id": "dbl-3",
+   "type": "puzzle",
+   "theme": "doubleCheck",
+   "fen": "r4r1k/bp1n2pB/p1pp4/4P3/PP1P2q1/4BppN/5P2/R2Q2KR w - - 2 31",
+   "uci": [
+    "h3g5",
+    "g3f2",
+    "g1f2",
+    "g4g2"
+   ],
+   "rating": 1164
+  }
+ ]
+}

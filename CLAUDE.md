@@ -13,24 +13,28 @@ Site statique **bilingue FR/EN** pour apprendre les échecs de zéro à ~2200 El
 
 ## Structure
 ```
-index.html level.html lesson.html lexicon.html progress.html settings.html credits.html   pages (coquilles vides, tout est rendu par JS)
+index.html level.html lesson.html lexicon.html progress.html settings.html credits.html puzzles.html play.html   pages (coquilles vides, tout est rendu par JS)
 sw.js  manifest.webmanifest  precache.json (généré)   PWA / hors-ligne
 js/app.js          coquille commune (langue, thème, en-tête, SW)
 js/i18n.js         t(clé), L({fr,en}), détection de langue
 js/storage.js      progression localStorage + export/import JSON
 js/board.js        plateau = chessground + chess.js (positionOf accepte fen OU moves)
-js/exercise.js     moteur d'exercices : find, line, reach, tap, mc
+js/exercise.js     moteur d'exercices : find, line, reach, tap, mc, puzzle
+js/puzzle.js       PuzzlePlayer : puzzle Lichess (1er coup = adversaire, puis le joueur)
+js/engine.js       Stockfish en Web Worker (UCI), 10 niveaux ; file d'attente des recherches
 js/glossary.js     soulignement automatique des termes du lexique + infobulle
 js/dom.js sound.js paths.js theme-init.js
 js/pages/*.js      une page = un fichier
 css/style.css      thème clair/sombre via variables CSS
 data/levels.json   les 6 niveaux (titre, Elo, liste ordonnée des leçons, statut ready|soon)
 data/levelN/<id>.json   leçons ; data/levelN/quiz.json = quiz de fin de niveau
+data/puzzles/<theme>.json  puzzles Lichess (CC0) : {theme, puzzles:[[id,fen,"uci uci",rating]]} + index.json
 data/lexicon/*.json     lexique (index.json liste les fichiers)
 data/credits.json
 i18n/fr.json en.json
 lib/               chessground, chess.js, stockfish (vendorisés)   licenses/
 tools/validate.js  porte de qualité (obligatoire avant commit)
+tools/build-puzzles.py  génère data/puzzles/ depuis lichess_db_puzzle.csv.zst (voir en-tête du script)
 tools/build-precache.js  génère precache.json (appelé par validate.js)
 tools/smoke-test.cjs     test E2E Playwright (mobile, hors-ligne, FR/EN) — voir README
 ```
@@ -38,7 +42,7 @@ tools/smoke-test.cjs     test E2E Playwright (mobile, hors-ligne, FR/EN) — voi
 ## Formats de données
 **Leçon** : `{ id, level, title{fr,en}, sections:[{ heading?, text{fr,en}, board?:{ fen | moves, orientation?, arrows?, circles?, sandbox?, caption? } }], exercises:[...] }` — 3 à 10 exercices.
 - `text` accepte `**gras**`, `*italique*`, listes `- `, paragraphes séparés par une ligne vide.
-- `board.moves` = liste de coups SAN depuis la position initiale (vérifiés) ; `board.sandbox:"d4"` = la pièce de cette case se déplace librement.
+- `board.uci` = coups UCI joués depuis `fen` (utilisé pour les exemples tirés de puzzles) ; `board.moves` = liste de coups SAN depuis la position initiale (vérifiés) ; `board.sandbox:"d4"` = la pièce de cette case se déplace librement.
 - `arrows: [["e2","e4","green"]]`, `circles: [["e4","red"]]` (couleurs : green, red, blue, yellow).
 
 **Exercice** (commun) : `id` (unique), `type`, `tag` (clé de `tags.*` dans i18n, sert aux points faibles), `prompt`, `hint`, `explain` (tous `{fr,en}`).
@@ -46,6 +50,7 @@ tools/smoke-test.cjs     test E2E Playwright (mobile, hors-ligne, FR/EN) — voi
 - `line` : `fen` + `line:["e4","e5","Nf3"]` (le joueur joue les coups pairs, l'app répond).
 - `reach` : `fen` + `square` → marquer toutes les cases atteignables (la réponse est **calculée** par chess.js).
 - `tap` : `targets:["e4"]`, `fen` (placement seul accepté), `orientation?`.
+- `puzzle` : `theme` (clé de `themes.*` i18n), `fen` (position AVANT le 1er coup), `uci:["e2e4",...]` ; le 1er coup est joué par l'adversaire, le joueur trouve les suivants (un mat est toujours accepté). Prompt/indice/explication/tag viennent de l'i18n (`themes.<theme>.*`, tag `puzzle:<theme>`).
 - `mc` : `options:[...]` (chaînes neutres ou `{fr,en}`), `answer` (index), `fen?`, `expect?:{status}` (vérifié par validate.js : checkmate|stalemate|check|none).
 
 **Lexique** : `{ id, fen|moves?, expect?, arrows?, circles?, see?:[ids], fr:{term,def,alt?,example?,noPlural?}, en:{…} }`. `alt` = variantes reconnues par les infobulles. Minimum 120 entrées.
@@ -63,5 +68,5 @@ Chaque leçon : explication courte + position interactive + 3 à 10 exercices v�
 
 ## Phases
 - **Phase 1 (faite)** : squelette, i18n, plateau, hub, lexique (≥120), infobulles, PWA, déploiement, niveau 1 complet.
-- **Phase 2** : niveau 2 (tactique) + puzzles Lichess (CC0, JSON compacts par thème, `data/puzzles/`) + jouer contre Stockfish (`lib/stockfish`, lite mono-thread, analyse après partie).
+- **Phase 2 (faite)** : niveau 2 (12 leçons + quiz), entraîneur de puzzles Lichess (34 thèmes, niveau adaptatif), jeu contre Stockfish (10 niveaux, annuler, analyse après partie), Stockfish précaché pour le hors-ligne.
 - **Phase 3** : niveaux 3 à 6 un par un + mode répertoire d'ouvertures (explorateur d'arbre, entraînement, répétition espacée).
