@@ -1,0 +1,157 @@
+{
+ "id": "sicilian",
+ "level": 3,
+ "title": {
+  "fr": "La défense sicilienne",
+  "en": "The Sicilian Defense"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**1.e4 c5** : la réponse la plus populaire. Les noirs combattent le centre **de côté** avec le pion c, sans imiter les blancs. Après 2.Nf3 et 3.d4, les blancs échangent leur pion d contre le pion c noir : la partie devient **déséquilibrée**. Les blancs ont plus d'espace central, les noirs plus de pions sur la colonne c ouverte.\n\nDeux grandes structures à connaître : la **Najdorf** (...a6) et le **Dragon** (...g6, fou en g7).",
+    "en": "**1.e4 c5**: the most popular reply. Black fights the centre **from the side** with the c-pawn, without copying White. After 2.Nf3 and 3.d4, White trades the d-pawn for Black's c-pawn: the game becomes **unbalanced**. White has more central space, Black more play on the open c-file.\n\nTwo big structures to know: the **Najdorf** (...a6) and the **Dragon** (...g6, bishop on g7)."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "c5",
+     "Nf3",
+     "d6",
+     "d4",
+     "cxd4",
+     "Nxd4",
+     "Nf6",
+     "Nc3",
+     "a6"
+    ],
+    "caption": {
+     "fr": "La Najdorf : 5...a6 prépare ...e5 ou ...b5 et enlève b5 aux pièces blanches.",
+     "en": "The Najdorf: 5...a6 prepares ...e5 or ...b5 and takes b5 away from White's pieces."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Le **Dragon** : après 5.Nc3 g6, le fou noir va en g7 et exerce une pression énorme sur la grande diagonale. Les blancs répondent souvent par l'**Attaque yougoslave** (Be3, f3, Qd2, 0-0-0) : roques opposés et attaque sauvage des deux côtés.",
+    "en": "The **Dragon**: after 5.Nc3 g6, the black bishop goes to g7 and exerts huge pressure on the long diagonal. White often replies with the **Yugoslav Attack** (Be3, f3, Qd2, 0-0-0): opposite-side castling and wild attacks on both wings."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "c5",
+     "Nf3",
+     "d6",
+     "d4",
+     "cxd4",
+     "Nxd4",
+     "Nf6",
+     "Nc3",
+     "g6",
+     "Be3",
+     "Bg7",
+     "f3",
+     "O-O",
+     "Qd2",
+     "Nc6"
+    ],
+    "caption": {
+     "fr": "Le Dragon, attaque yougoslave : les blancs vont roquer à gauche et attaquer sur la colonne h.",
+     "en": "The Dragon, Yugoslav Attack: White will castle queenside and attack on the h-file."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "si-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs dans la Sicilienne ouverte : **1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6**.",
+    "en": "Play White in the Open Sicilian: **1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, d4, Nxd4, Nc3.",
+    "en": "Your moves: e4, Nf3, d4, Nxd4, Nc3."
+   },
+   "explain": {
+    "fr": "Les blancs ont un centre plus fort mais doivent faire attention à la contre-attaque noire.",
+    "en": "White has a stronger centre but must watch for Black's counterattack."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "a6"
+   ]
+  },
+  {
+   "id": "si-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs : **1...c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6**.",
+    "en": "Play Black: **1...c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6**."
+   },
+   "hint": {
+    "fr": "Tes coups : c5, d6, cxd4, Nf6, a6.",
+    "en": "Your moves: c5, d6, cxd4, Nf6, a6."
+   },
+   "explain": {
+    "fr": "C'est la Najdorf, l'arme favorite de nombreux champions.",
+    "en": "This is the Najdorf, the favourite weapon of many champions."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "a6"
+   ]
+  },
+  {
+   "id": "si-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Que signifie un « jeu déséquilibré » dans la Sicilienne ?",
+    "en": "What does an \"unbalanced game\" mean in the Sicilian?"
+   },
+   "hint": {
+    "fr": "Les structures de pions ne sont pas symétriques.",
+    "en": "The pawn structures are not symmetrical."
+   },
+   "explain": {
+    "fr": "C'est pourquoi la Sicilienne est populaire pour gagner avec les noirs : il y a des chances des deux côtés.",
+    "en": "That is why the Sicilian is popular for winning with Black: both sides have chances."
+   },
+   "options": [
+    {
+     "fr": "Les deux camps ont des atouts différents et attaquent sur des ailes différentes",
+     "en": "Both sides have different assets and attack on different wings"
+    },
+    {
+     "fr": "Les blancs ont un pion de plus",
+     "en": "White has an extra pawn"
+    },
+    {
+     "fr": "La partie est forcément nulle",
+     "en": "The game is necessarily drawn"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

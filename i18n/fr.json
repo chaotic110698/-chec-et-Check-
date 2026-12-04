@@ -126,7 +126,11 @@
     "notation": "Notation",
     "opening": "Principes d'ouverture",
     "firstmates": "Premiers mats",
-    "general": "Général"
+    "general": "Général",
+    "endgames": "Finales",
+    "kpk": "Finales de pions",
+    "rookend": "Finales de tours",
+    "repertoire": "Ouvertures"
   },
   "settings": {
     "language": "Langue",

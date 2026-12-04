@@ -69,4 +69,4 @@ Chaque leçon : explication courte + position interactive + 3 à 10 exercices v�
 ## Phases
 - **Phase 1 (faite)** : squelette, i18n, plateau, hub, lexique (≥120), infobulles, PWA, déploiement, niveau 1 complet.
 - **Phase 2 (faite)** : niveau 2 (12 leçons + quiz), entraîneur de puzzles Lichess (34 thèmes, niveau adaptatif), jeu contre Stockfish (10 niveaux, annuler, analyse après partie), Stockfish précaché pour le hors-ligne.
-- **Phase 3** : niveaux 3 à 6 un par un + mode répertoire d'ouvertures (explorateur d'arbre, entraînement, répétition espacée).
+- **Phase 3 (en cours)** : niveau 3 fait (10 leçons : finales de base vérifiées avec Stockfish + 5 ouvertures, lignes théoriques connues seulement). Reste : niveaux 4 à 6 un par un + mode répertoire d'ouvertures (explorateur d'arbre, entraînement, répétition espacée).

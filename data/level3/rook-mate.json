@@ -1,0 +1,108 @@
+{
+ "id": "rook-mate",
+ "level": 3,
+ "title": {
+  "fr": "Mat avec la tour et le roi",
+  "en": "King and rook mate"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Le mat de **la tour** est un peu plus long que celui de la dame, mais la méthode est claire : on repousse le roi adverse **rangée par rangée** vers le bord, grâce à la tour qui coupe l'échiquier et au roi qui prend **l'opposition** (face à face avec une case d'écart).\n\nUne fois le roi adverse sur le bord, ton roi se place en face de lui (opposition) et la tour donne mat **le long du bord**.",
+    "en": "The **rook** mate takes a little longer than the queen's, but the method is clear: you push the enemy king back **rank by rank** towards the edge, thanks to the rook cutting the board and your king taking **the opposition** (face to face with one square between).\n\nOnce the enemy king is on the edge, your king stands opposite it (opposition) and the rook mates **along the edge**."
+   },
+   "board": {
+    "fen": "7k/8/6K1/8/8/8/8/1R6 w - - 0 1",
+    "caption": {
+     "fr": "Tb8# : le roi g6 tient g7 et h7, la tour contrôle toute la rangée 8.",
+     "en": "Rb8#: the g6 king holds g7 and h7, the rook controls the whole 8th rank."
+    },
+    "arrows": [
+     [
+      "b1",
+      "b8",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**Attention au pat** aussi : si le roi adverse est dans un coin sans case libre et sans échec, c'est nul. Garde toujours la tour **à distance** du roi adverse, pour qu'il ne puisse pas la prendre.",
+    "en": "**Beware of stalemate** here too: if the enemy king is in a corner with no free square and no check, it is a draw. Always keep the rook **at a distance** from the enemy king so it can't capture it."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "rm-1",
+   "type": "find",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Mate en un coup avec la tour.",
+    "en": "Mate in one with the rook."
+   },
+   "hint": {
+    "fr": "Toute la rangée 8 doit être surveillée.",
+    "en": "The whole 8th rank must be covered."
+   },
+   "explain": {
+    "fr": "Tb8# : le roi est coincé en h8.",
+    "en": "Rb8#: the king is stuck on h8."
+   },
+   "fen": "7k/8/6K1/8/8/8/8/1R6 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "rm-2",
+   "type": "find",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Mate en un coup.",
+    "en": "Mate in one."
+   },
+   "hint": {
+    "fr": "La tour doit aller sur la rangée 8, loin du roi.",
+    "en": "The rook must go to the 8th rank, away from the king."
+   },
+   "explain": {
+    "fr": "Th8# : le roi b6 couvre a7 et b7 ; la tour couvre la rangée 8.",
+    "en": "Rh8#: the b6 king covers a7 and b7; the rook covers the 8th rank."
+   },
+   "fen": "k7/8/1K6/8/8/8/8/7R w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "rm-3",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Où doit se trouver ton roi pour que la tour puisse donner mat sur le bord ?",
+    "en": "Where must your king be so the rook can mate on the edge?"
+   },
+   "hint": {
+    "fr": "Pense à « face à face ».",
+    "en": "Think \"face to face\"."
+   },
+   "explain": {
+    "fr": "Le roi prend l'opposition pour fermer les cases de fuite ; la tour mate le long du bord.",
+    "en": "The king takes the opposition to close the escape squares; the rook mates along the edge."
+   },
+   "options": [
+    {
+     "fr": "En face du roi adverse, avec une case d'écart (l'opposition)",
+     "en": "Facing the enemy king with one square between (the opposition)"
+    },
+    {
+     "fr": "Dans le coin opposé",
+     "en": "In the opposite corner"
+    },
+    {
+     "fr": "N'importe où",
+     "en": "Anywhere"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

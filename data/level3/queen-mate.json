@@ -1,0 +1,132 @@
+{
+ "id": "queen-mate",
+ "level": 3,
+ "title": {
+  "fr": "Mat avec la dame et le roi",
+  "en": "King and queen mate"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Avec une dame et un roi contre un roi seul, le mat est **toujours** possible. Le principe : la dame **réduit l'espace** du roi adverse (à distance d'un saut de cavalier, pour ne pas se faire prendre), le roi arrive en renfort, puis la dame donne mat à côté du roi, **protégée par ton roi**.\n\n**Danger n°1 : le pat.** Si le roi adverse n'a plus de case ET n'est pas en échec, la partie est nulle. Avant de jouer, demande-toi : « a-t-il encore un coup légal ? »",
+    "en": "With a queen and king against a lone king, mate is **always** possible. The principle: the queen **shrinks the space** of the enemy king (a knight's jump away, so it cannot be captured), your king comes to help, then the queen mates next to the king, **protected by your king**.\n\n**Danger no. 1: stalemate.** If the enemy king has no square AND is not in check, the game is drawn. Before you move, ask yourself: \"does he still have a legal move?\""
+   },
+   "board": {
+    "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+    "caption": {
+     "fr": "Qf8# est mat. Mais Qf7 serait un **pat** : le roi h8 n'aurait aucun coup sans être en échec !",
+     "en": "Qf8# is mate. But Qf7 would be **stalemate**: the h8 king would have no move without being in check!"
+    },
+    "arrows": [
+     [
+      "f1",
+      "f8",
+      "green"
+     ],
+     [
+      "f1",
+      "f7",
+      "red"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**La méthode en bref** : 1) enferme le roi sur un bord avec la dame, 2) amène ton roi, 3) mate. Ne te précipite pas : un coup « d'attente » vaut mieux qu'un pat.",
+    "en": "**The method in short**: 1) trap the king on an edge with the queen, 2) bring your king, 3) mate. Don't rush: a waiting move is better than stalemate."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "qm-1",
+   "type": "find",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Mate en un coup (attention au pat !).",
+    "en": "Mate in one (beware of stalemate!)."
+   },
+   "hint": {
+    "fr": "La dame doit donner échec sur la rangée 8, protégée par le roi.",
+    "en": "The queen must check along the 8th rank, protected by the king."
+   },
+   "explain": {
+    "fr": "Df8# : le roi g6 contrôle g7 et h7. Df7 serait pat.",
+    "en": "Qf8#: the g6 king controls g7 and h7. Qf7 would be stalemate."
+   },
+   "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "qm-2",
+   "type": "find",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Mate en un coup.",
+    "en": "Mate in one."
+   },
+   "hint": {
+    "fr": "Le roi b6 contrôle a7 et b7. Où la dame doit-elle aller ?",
+    "en": "The b6 king controls a7 and b7. Where should the queen go?"
+   },
+   "explain": {
+    "fr": "Dh8# (ou Da1#) : le roi noir ne peut aller ni en a7 ni en b7.",
+    "en": "Qh8# (or Qa1#): the black king can go neither to a7 nor to b7."
+   },
+   "fen": "k7/8/1K6/8/8/8/8/7Q w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "qm-3",
+   "type": "find",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Mate en un coup.",
+    "en": "Mate in one."
+   },
+   "hint": {
+    "fr": "La dame se place à côté du roi, protégée par le roi blanc.",
+    "en": "The queen goes next to the king, protected by the white king."
+   },
+   "explain": {
+    "fr": "Dg7#, Dg8# ou Dh1# : toute dame qui donne échec sans laisser de case de fuite mate.",
+    "en": "Qg7#, Qg8# or Qh1#: any queen check that leaves no flight square is mate."
+   },
+   "fen": "7k/5K2/8/8/8/8/8/6Q1 w - - 0 1",
+   "goal": "mate"
+  },
+  {
+   "id": "qm-4",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Dans le mat dame + roi, que dois-tu toujours vérifier avant de jouer ?",
+    "en": "In the king and queen mate, what must you always check before moving?"
+   },
+   "hint": {
+    "fr": "Pense au mot « pat ».",
+    "en": "Think of the word \"stalemate\"."
+   },
+   "explain": {
+    "fr": "Si le roi adverse n'a plus de coup et n'est pas en échec : pat = nulle. C'est le piège le plus courant.",
+    "en": "If the enemy king has no move and is not in check: stalemate = draw. It is the most common trap."
+   },
+   "options": [
+    {
+     "fr": "Que le roi adverse a encore un coup légal (sinon c'est pat)",
+     "en": "That the enemy king still has a legal move (otherwise it's stalemate)"
+    },
+    {
+     "fr": "Que la dame est protégée par un pion",
+     "en": "That the queen is protected by a pawn"
+    },
+    {
+     "fr": "Que mon roi est au centre",
+     "en": "That my king is in the centre"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

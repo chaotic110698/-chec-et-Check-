@@ -1,0 +1,119 @@
+{
+ "id": "minor-endings",
+ "level": 3,
+ "title": {
+  "fr": "Finales de fous et de cavaliers",
+  "en": "Bishop and knight endings"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**Fous de couleurs opposées** : si chaque camp a un fou, mais sur des cases de couleurs différentes, la partie est très souvent **nulle**, même avec un ou deux pions de moins. Le fou défenseur bloque les pions sur des cases que l'autre fou ne peut pas attaquer.\n\n**Fous de même couleur** : l'avantage d'un pion est souvent suffisant pour gagner.",
+    "en": "**Opposite-coloured bishops**: if each side has a bishop, but on different square colours, the game is very often a **draw**, even a pawn or two down. The defending bishop blocks pawns on squares the other bishop cannot attack.\n\n**Same-coloured bishops**: a one-pawn advantage is often enough to win."
+   },
+   "board": {
+    "fen": "8/5k2/4b3/5p2/5P2/4BK2/8/8 w - - 0 1",
+    "caption": {
+     "fr": "Fous de couleurs opposées (Fe3 sombre, Fe6 clair) et pions bloqués : aucun camp ne peut progresser, c'est nul.",
+     "en": "Opposite-coloured bishops (Be3 dark, Be6 light) and blocked pawns: neither side can make progress, it is a draw."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Cavalier** : il est lent. En finale, compte précisément le nombre de coups dont il a besoin pour attraper un pion ou rejoindre une case. Le cavalier est mauvais contre un pion de la colonne a ou h (la **bordure**), car il y contrôle moins de cases.",
+    "en": "**Knight**: it is slow. In an ending, count precisely how many moves it needs to catch a pawn or reach a square. The knight is poor against a rook pawn (a- or h-file) because it controls fewer squares near the edge."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "mi-1",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Finale avec fous de couleurs opposées : plutôt…",
+    "en": "Ending with opposite-coloured bishops: usually…"
+   },
+   "hint": {
+    "fr": "Le fou défenseur bloque sur l'autre couleur.",
+    "en": "The defending bishop blocks on the other colour."
+   },
+   "explain": {
+    "fr": "C'est la finale la plus nulle des échecs. Seuls plusieurs pions d'avance, bien placés, peuvent gagner.",
+    "en": "It is the most drawish ending in chess. Only several well-placed extra pawns can win."
+   },
+   "options": [
+    {
+     "fr": "Nulle, même avec un pion d'avance",
+     "en": "A draw, even a pawn up"
+    },
+    {
+     "fr": "Gagnée pour celui qui a un pion de plus",
+     "en": "Won for the side with an extra pawn"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "mi-2",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Quelle pièce est la plus lente pour rattraper un pion passé à l'autre bout de l'échiquier ?",
+    "en": "Which piece is slowest at catching a passed pawn on the other side of the board?"
+   },
+   "hint": {
+    "fr": "Pense à son déplacement en L.",
+    "en": "Think of its L-shaped move."
+   },
+   "explain": {
+    "fr": "Le cavalier avance de 2 cases au mieux en diagonale : lent sur de longues distances.",
+    "en": "The knight moves at best two squares: slow over long distances."
+   },
+   "options": [
+    {
+     "fr": "Le cavalier",
+     "en": "The knight"
+    },
+    {
+     "fr": "La tour",
+     "en": "The rook"
+    },
+    {
+     "fr": "Le fou",
+     "en": "The bishop"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "mi-3",
+   "type": "mc",
+   "tag": "endgames",
+   "prompt": {
+    "fr": "Dans une finale de fou contre cavalier avec pions des deux côtés, qui est généralement meilleur ?",
+    "en": "In a bishop vs knight ending with pawns on both wings, who is usually better?"
+   },
+   "hint": {
+    "fr": "Pense à la portée des pièces.",
+    "en": "Think about the range of the pieces."
+   },
+   "explain": {
+    "fr": "Le fou, grâce à sa longue portée, domine le cavalier quand il y a des pions des deux côtés.",
+    "en": "The bishop, thanks to its long range, beats the knight when there are pawns on both wings."
+   },
+   "options": [
+    {
+     "fr": "Le fou",
+     "en": "The bishop"
+    },
+    {
+     "fr": "Le cavalier",
+     "en": "The knight"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "id": "italian",
+ "level": 3,
+ "title": {
+  "fr": "La partie italienne",
+  "en": "The Italian Game"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**1.e4 e5 2.Nf3 Nc6 3.Bc4** : le fou vise **f7**, le point faible noir (protégé seulement par le roi). Idées : développer vite, prendre le centre avec c3 et d4, roquer.\n\nSi 3...Bc5 (**Giuoco Piano**, « jeu tranquille »), les blancs jouent c3 puis d4 pour construire un grand centre.",
+    "en": "**1.e4 e5 2.Nf3 Nc6 3.Bc4**: the bishop aims at **f7**, Black's weak point (protected only by the king). Ideas: develop quickly, take the centre with c3 and d4, castle.\n\nAfter 3...Bc5 (**Giuoco Piano**, \"quiet game\"), White plays c3 then d4 to build a big centre."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bc4",
+     "Bc5"
+    ],
+    "caption": {
+     "fr": "Après 3...Bc5, les fous se font face. Prochains coups : c3 et d4.",
+     "en": "After 3...Bc5 the bishops face each other. Next: c3 and d4."
+    },
+    "arrows": [
+     [
+      "c4",
+      "f7",
+      "red"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "Si les noirs jouent 3...Nf6 (**Deux Cavaliers**), 4.Ng5 attaque f7 : 4...d5 5.exd5 Na5 est la bonne réponse. Les noirs prennent le temps de chasser le fou en c4 avec 6.Bb5+ c6.",
+    "en": "If Black plays 3...Nf6 (**Two Knights**), 4.Ng5 attacks f7: 4...d5 5.exd5 Na5 is the right reply. Black gains time to chase the c4 bishop with 6.Bb5+ c6."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bc4",
+     "Nf6",
+     "Ng5",
+     "d5",
+     "exd5",
+     "Na5",
+     "Bb5+",
+     "c6",
+     "dxc6",
+     "bxc6",
+     "Be2",
+     "h6",
+     "Nf3",
+     "e4"
+    ],
+    "caption": {
+     "fr": "Les noirs ont sacrifié un pion pour un jeu actif. C'est la ligne principale du Deux Cavaliers.",
+     "en": "Black sacrificed a pawn for active play. This is the main line of the Two Knights."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "it-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs dans le Giuoco Piano : **1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5**.",
+    "en": "Play White in the Giuoco Piano: **1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, Bc4, c3, d4, cxd4, Bd2, Nbxd2.",
+    "en": "Your moves: e4, Nf3, Bc4, c3, d4, cxd4, Bd2, Nbxd2."
+   },
+   "explain": {
+    "fr": "Les blancs ont un beau centre (e4 et d4) et un développement harmonieux.",
+    "en": "White has a fine centre (e4 and d4) and harmonious development."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Bc5",
+    "c3",
+    "Nf6",
+    "d4",
+    "exd4",
+    "cxd4",
+    "Bb4+",
+    "Bd2",
+    "Bxd2+",
+    "Nbxd2",
+    "d5"
+   ]
+  },
+  {
+   "id": "it-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs : **3...Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4**.",
+    "en": "Play Black: **3...Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4**."
+   },
+   "hint": {
+    "fr": "Tes coups : Nf6, d5, Na5, c6, bxc6, h6, e4.",
+    "en": "Your moves: Nf6, d5, Na5, c6, bxc6, h6, e4."
+   },
+   "explain": {
+    "fr": "Les noirs chassent le cavalier g5 et gagnent du temps en attaquant avec e4.",
+    "en": "Black chases the g5 knight and gains time by attacking with e4."
+   },
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "line": [
+    "Nf6",
+    "Ng5",
+    "d5",
+    "exd5",
+    "Na5",
+    "Bb5+",
+    "c6",
+    "dxc6",
+    "bxc6",
+    "Be2",
+    "h6",
+    "Nf3",
+    "e4"
+   ]
+  },
+  {
+   "id": "it-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Dans la partie italienne, quelle case le fou c4 vise-t-il ?",
+    "en": "In the Italian Game, which square does the c4 bishop aim at?"
+   },
+   "hint": {
+    "fr": "Le point faible noir au début de la partie.",
+    "en": "Black's weak point early in the game."
+   },
+   "explain": {
+    "fr": "f7 n'est défendue que par le roi : la menace permanente sur f7 donne aux blancs de l'initiative.",
+    "en": "f7 is only defended by the king: the constant threat on f7 gives White the initiative."
+   },
+   "options": [
+    {
+     "fr": "f7",
+     "en": "f7"
+    },
+    {
+     "fr": "e5",
+     "en": "e5"
+    },
+    {
+     "fr": "h7",
+     "en": "h7"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "it-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quelle est l'idée de c3 dans le Giuoco Piano ?",
+    "en": "What is the idea of c3 in the Giuoco Piano?"
+   },
+   "hint": {
+    "fr": "Pense aux pions e4 et d4.",
+    "en": "Think of the e4 and d4 pawns."
+   },
+   "explain": {
+    "fr": "c3 prépare d4. Les blancs veulent contrôler le centre avec deux pions côte à côte.",
+    "en": "c3 prepares d4. White wants to control the centre with two pawns side by side."
+   },
+   "options": [
+    {
+     "fr": "Préparer d4 pour avoir un grand centre",
+     "en": "Prepare d4 to build a big centre"
+    },
+    {
+     "fr": "Protéger le roi",
+     "en": "Protect the king"
+    },
+    {
+     "fr": "Attaquer f7",
+     "en": "Attack f7"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "id": "pawn-endings",
+ "level": 3,
+ "title": {
+  "fr": "Finales de pions : opposition et règle du carré",
+  "en": "Pawn endings: opposition and the square"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "En finale de pions, le **roi est une pièce de combat**. Deux idées gouvernent presque tout :\n\n- **L'opposition** : les deux rois se font face avec une case entre eux. Celui qui doit jouer est obligé de s'écarter.\n- **Les cases clés** : si ton roi atteint une case clé devant ton pion (pour un pion en d5 : c6, d6, e6), le pion promeut presque toujours.",
+    "en": "In pawn endings the **king is a fighting piece**. Two ideas govern almost everything:\n\n- **The opposition**: the two kings face each other with one square between them. The side that must move has to give way.\n- **Key squares**: if your king reaches a key square in front of your pawn (for a pawn on d5: c6, d6, e6), the pawn almost always promotes."
+   },
+   "board": {
+    "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+    "caption": {
+     "fr": "Le roi blanc est sur la 6e rangée, devant son pion : Re6 (ou Rc6) gagne. Un roi à la 5e (Re5) ne gagnerait pas.",
+     "en": "The white king is on the 6th rank in front of its pawn: Ke6 (or Kc6) wins. A king on the 5th (Ke5) would not win."
+    },
+    "arrows": [
+     [
+      "d6",
+      "e6",
+      "green"
+     ]
+    ],
+    "circles": [
+     [
+      "c6",
+      "green"
+     ],
+     [
+      "d6",
+      "green"
+     ],
+     [
+      "e6",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**La règle du carré** : pour savoir si un roi rattrape un pion passé, dessine un carré dont un côté va du pion à sa case de promotion. Si le roi (avec le trait) peut entrer dans le carré, il le rattrape ; sinon le pion promeut.",
+    "en": "**The rule of the square**: to know whether a king catches a passed pawn, draw a square with one side from the pawn to its promotion square. If the king (with the move) can step into the square, it catches the pawn; if not, the pawn promotes."
+   },
+   "board": {
+    "fen": "4k3/8/8/P7/8/8/8/7K w - - 0 1",
+    "caption": {
+     "fr": "Pion a5 : le carré va de a5 à d8. Le roi e8 est **hors** du carré : a6 et le pion court sans être rattrapé.",
+     "en": "Pawn a5: the square runs from a5 to d8. The e8 king is **outside** the square: a6 and the pawn runs unstoppable."
+    },
+    "arrows": [
+     [
+      "a5",
+      "a8",
+      "green"
+     ]
+    ],
+    "circles": [
+     [
+      "a5",
+      "blue"
+     ],
+     [
+      "d5",
+      "blue"
+     ],
+     [
+      "d8",
+      "blue"
+     ],
+     [
+      "a8",
+      "blue"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "pe-1",
+   "type": "find",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Les blancs gagnent. Quel coup de roi garantit la victoire ?",
+    "en": "White wins. Which king move guarantees the win?"
+   },
+   "hint": {
+    "fr": "Va sur une case clé : c6, d6 ou e6.",
+    "en": "Go to a key square: c6, d6 or e6."
+   },
+   "explain": {
+    "fr": "Re6 (ou Rc6) : le roi passe sur la 6e rangée et le pion avance sans risque. Re5 ou Rc5 ne gagnent pas.",
+    "en": "Ke6 (or Kc6): the king reaches the 6th rank and the pawn can advance safely. Ke5 or Kc5 don't win."
+   },
+   "fen": "3k4/8/3K4/3P4/8/8/8/8 w - - 0 1",
+   "solutions": [
+    "Ke6",
+    "Kc6"
+   ]
+  },
+  {
+   "id": "pe-2",
+   "type": "find",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Le pion peut-il être rattrapé ? Joue le coup qui gagne.",
+    "en": "Can the pawn be caught? Play the winning move."
+   },
+   "hint": {
+    "fr": "Le roi noir est hors du carré. Que doit faire le pion ?",
+    "en": "The black king is outside the square. What should the pawn do?"
+   },
+   "explain": {
+    "fr": "a6 ! Le roi e8 est hors du carré du pion : il ne le rattrape pas. Un coup de roi blanc laisserait le temps au roi noir de revenir.",
+    "en": "a6! The e8 king is outside the pawn's square: it cannot catch it. A white king move would give the black king time to come back."
+   },
+   "fen": "4k3/8/8/P7/8/8/8/7K w - - 0 1",
+   "solutions": [
+    "a6"
+   ]
+  },
+  {
+   "id": "pe-3",
+   "type": "mc",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Pion blanc en a4, roi noir en e8, aux blancs de jouer, roi blanc très loin. Le pion promeut-il ?",
+    "en": "White pawn on a4, black king on e8, White to move, white king very far. Does the pawn promote?"
+   },
+   "hint": {
+    "fr": "Dessine le carré de a4 à a8 : côté de 4 cases.",
+    "en": "Draw the square from a4 to a8: side of 4 squares."
+   },
+   "explain": {
+    "fr": "Le carré va de a4 à e8 : le roi e8 est dans le carré, il rattrape le pion. Comparer avec a5 !",
+    "en": "The square goes from a4 to e8: the e8 king is inside, so it catches the pawn. Compare with a5!"
+   },
+   "options": [
+    {
+     "fr": "Non : le roi noir rattrape le pion",
+     "en": "No: the black king catches the pawn"
+    },
+    {
+     "fr": "Oui : le pion court sans être rattrapé",
+     "en": "Yes: the pawn runs through"
+    }
+   ],
+   "answer": 0,
+   "fen": "4k3/8/8/8/P7/8/8/7K w - - 0 1"
+  },
+  {
+   "id": "pe-4",
+   "type": "mc",
+   "tag": "kpk",
+   "prompt": {
+    "fr": "Roi blanc en d1, pion d2 ; roi noir en d5 ; aux blancs de jouer. Résultat ?",
+    "en": "White king d1, pawn d2; black king d5; White to move. Result?"
+   },
+   "hint": {
+    "fr": "Le roi adverse est en avant du pion, sur une case clé.",
+    "en": "The enemy king is in front of the pawn, on a key square."
+   },
+   "explain": {
+    "fr": "Quand le roi défenseur est devant le pion et que le roi attaquant est derrière, c'est presque toujours nul.",
+    "en": "When the defending king is in front of the pawn and the attacking king behind, it is almost always a draw."
+   },
+   "options": [
+    {
+     "fr": "Nulle : le roi noir bloque le pion",
+     "en": "Draw: the black king blocks the pawn"
+    },
+    {
+     "fr": "Victoire des blancs",
+     "en": "White wins"
+    }
+   ],
+   "answer": 0,
+   "fen": "8/8/8/3k4/8/8/3P4/3K4 w - - 0 1"
+  }
+ ]
+}

@@ -126,7 +126,11 @@
     "notation": "Notation",
     "opening": "Opening principles",
     "firstmates": "First checkmates",
-    "general": "General"
+    "general": "General",
+    "endgames": "Endgames",
+    "kpk": "Pawn endings",
+    "rookend": "Rook endings",
+    "repertoire": "Openings"
   },
   "settings": {
     "language": "Language",

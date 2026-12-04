@@ -1,0 +1,167 @@
+{
+ "id": "rook-endings",
+ "level": 3,
+ "title": {
+  "fr": "Finales de tours",
+  "en": "Rook endings"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Les finales de tours sont les plus fréquentes. Quelques règles d'or :\n\n- **La tour derrière le pion passé** (règle de Tarrasch) : la tienne comme celle de l'adversaire.\n- **Une tour active** vaut mieux qu'un pion de plus : mieux vaut être actif que passif.\n- **Coupe le roi adverse** sur une colonne ou une rangée.",
+    "en": "Rook endings are the most common. A few golden rules:\n\n- **Rook behind the passed pawn** (Tarrasch rule): yours as well as the opponent's.\n- **An active rook** is worth more than an extra pawn: better to be active than passive.\n- **Cut off the enemy king** along a file or rank."
+   },
+   "board": {
+    "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+    "caption": {
+     "fr": "La **position de Lucena** : le pion est en 7e rangée et le roi devant lui. On gagne grâce au « pont » : Td1+ Re7 Td4 !, la tour construit un abri contre les échecs.",
+     "en": "The **Lucena position**: the pawn is on the 7th rank with the king in front. You win with the \"bridge\": Rd1+ Ke7 Rd4!, the rook builds a shelter against checks."
+    },
+    "arrows": [
+     [
+      "c1",
+      "d1",
+      "green"
+     ],
+     [
+      "d1",
+      "d4",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "La **position de Philidor** est la grande position de nulle : le défenseur garde sa tour sur la **6e rangée** (empêche le roi adverse d'avancer), puis la ramène **derrière le pion** quand celui-ci avance en 6e.",
+    "en": "The **Philidor position** is the great drawing position: the defender keeps the rook on the **6th rank** (stopping the enemy king from advancing), then swings it **behind the pawn** as it advances to the 6th."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "re-1",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Où placer sa tour en finale avec un pion passé ?",
+    "en": "Where should you put your rook in an ending with a passed pawn?"
+   },
+   "hint": {
+    "fr": "Règle de Tarrasch.",
+    "en": "Tarrasch's rule."
+   },
+   "explain": {
+    "fr": "Derrière le pion, la tour garde toute sa force quand le pion avance : elle protège le pion et attaque derrière.",
+    "en": "Behind the pawn, the rook keeps all its power as the pawn advances: it protects the pawn and attacks from behind."
+   },
+   "options": [
+    {
+     "fr": "Derrière le pion passé",
+     "en": "Behind the passed pawn"
+    },
+    {
+     "fr": "Devant le pion passé",
+     "en": "In front of the passed pawn"
+    },
+    {
+     "fr": "Sur le côté, loin",
+     "en": "To the side, far away"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "re-2",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Quelle position est célèbre comme la méthode pour GAGNER avec pion en 7e et roi devant lui ?",
+    "en": "Which position is famous as the method to WIN with a pawn on the 7th and the king in front of it?"
+   },
+   "hint": {
+    "fr": "Le « pont ».",
+    "en": "The \"bridge\"."
+   },
+   "explain": {
+    "fr": "Lucena = gagner par le pont. Philidor = faire nulle.",
+    "en": "Lucena = win with the bridge. Philidor = draw."
+   },
+   "options": [
+    {
+     "fr": "Lucena",
+     "en": "Lucena"
+    },
+    {
+     "fr": "Philidor",
+     "en": "Philidor"
+    },
+    {
+     "fr": "Tarrasch",
+     "en": "Tarrasch"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "re-3",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Dans la position de Philidor, où le défenseur garde-t-il sa tour au début ?",
+    "en": "In the Philidor position, where does the defender keep the rook at first?"
+   },
+   "hint": {
+    "fr": "Pour empêcher le roi adverse de monter.",
+    "en": "To stop the enemy king from advancing."
+   },
+   "explain": {
+    "fr": "La tour en 6e coupe la route au roi attaquant. Quand le pion avance en 6e, la tour file derrière lui pour donner des échecs.",
+    "en": "The rook on the 6th cuts off the attacking king. When the pawn advances to the 6th, the rook goes behind it to give checks."
+   },
+   "options": [
+    {
+     "fr": "Sur la 6e rangée",
+     "en": "On the 6th rank"
+    },
+    {
+     "fr": "Sur la 1re rangée",
+     "en": "On the 1st rank"
+    },
+    {
+     "fr": "Dans le coin",
+     "en": "In the corner"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "re-4",
+   "type": "mc",
+   "tag": "rookend",
+   "prompt": {
+    "fr": "Une tour passive derrière ses propres pions, ou une tour active qui attaque, avec un pion de moins ?",
+    "en": "A passive rook stuck behind its own pawns, or an active rook that attacks, with one pawn less?"
+   },
+   "hint": {
+    "fr": "Activité > matériel en finale de tours.",
+    "en": "Activity > material in rook endings."
+   },
+   "explain": {
+    "fr": "En finale de tours, l'activité compte plus qu'un pion : la tour active crée des menaces et sauve souvent la partie.",
+    "en": "In rook endings, activity matters more than a pawn: the active rook creates threats and often saves the game."
+   },
+   "options": [
+    {
+     "fr": "La tour active est souvent meilleure",
+     "en": "The active rook is often better"
+    },
+    {
+     "fr": "La tour passive est toujours meilleure",
+     "en": "The passive rook is always better"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

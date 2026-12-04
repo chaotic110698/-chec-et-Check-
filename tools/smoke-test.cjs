@@ -181,9 +181,9 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.screenshot({ path: `${shots}/quiz-result.png` });
 
   // ---- Phase 2: level 2 lessons (puzzle exercises), puzzle trainer, play vs engine, analysis ----
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
-  for (const id of levels[1].lessons) {
-    await page.goto(base + `lesson.html?l=2&id=${id}`);
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true, 3: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
+  for (const li of [1, 2]) for (const id of levels[li].lessons) {
+    await page.goto(base + `lesson.html?l=${li + 1}&id=${id}`);
     await page.waitForSelector('.exercises .ex-prompt');
     for (;;) {
       await page.waitForTimeout(700); // the puzzle opponent plays its first move
@@ -192,7 +192,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
       if (await page.locator('.exercises h2').count()) break;
     }
   }
-  check(true, `walked through all ${levels[1].lessons.length} level-2 lessons`);
+  check(true, `walked through all level-2 and level-3 lessons`);
   // solve one puzzle exercise for real, by playing the scripted moves
   await page.goto(base + 'lesson.html?l=2&id=mate1');
   await page.waitForSelector('.exercises .ex-prompt'); await page.waitForTimeout(900);

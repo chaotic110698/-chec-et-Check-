@@ -1,0 +1,198 @@
+{
+ "id": "queens-gambit-london",
+ "level": 3,
+ "title": {
+  "fr": "Gambit dame et système de Londres",
+  "en": "Queen's Gambit and the London System"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**1.d4 d5 2.c4** : le **Gambit dame** (ce n'est pas un vrai gambit !). Les blancs attaquent le pion d5 avec le pion c. Si 2...dxc4, les blancs reprennent facilement le pion (Gambit accepté) ; si 2...e6, c'est le **Gambit dame refusé**, solide et classique : les noirs gardent le pion d5 mais enferment un peu leur fou c8.",
+    "en": "**1.d4 d5 2.c4**: the **Queen's Gambit** (not a real gambit!). White attacks the d5 pawn with the c-pawn. If 2...dxc4, White easily wins the pawn back (Queen's Gambit Accepted); if 2...e6, it is the **Queen's Gambit Declined**, solid and classic: Black keeps the d5 pawn but closes in their c8 bishop a little."
+   },
+   "board": {
+    "moves": [
+     "d4",
+     "d5",
+     "c4",
+     "e6",
+     "Nc3",
+     "Nf6",
+     "Bg5",
+     "Be7",
+     "e3",
+     "O-O",
+     "Nf3",
+     "Nbd7"
+    ],
+    "caption": {
+     "fr": "Gambit dame refusé : un schéma de développement très stable pour les deux camps.",
+     "en": "Queen's Gambit Declined: a very stable development scheme for both sides."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "Le **système de Londres** (1.d4 d5 2.Bf4) est un schéma de développement simple que les blancs jouent presque quelle que soit la réponse : Bf4, e3, c3, Nd2, Ngf3, Bd3. Peu de théorie à apprendre : idéal pour débuter avec 1.d4.",
+    "en": "The **London System** (1.d4 d5 2.Bf4) is a simple development scheme White plays against almost any reply: Bf4, e3, c3, Nd2, Ngf3, Bd3. Little theory to learn: ideal for starting with 1.d4."
+   },
+   "board": {
+    "moves": [
+     "d4",
+     "d5",
+     "Bf4",
+     "Nf6",
+     "e3",
+     "c5",
+     "c3",
+     "Nc6",
+     "Nd2",
+     "e6",
+     "Ngf3",
+     "Bd6",
+     "Bg3",
+     "O-O",
+     "Bd3"
+    ],
+    "caption": {
+     "fr": "Le système de Londres complet : les pièces blanches sont toutes bien placées.",
+     "en": "The full London System: all White's pieces are well placed."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "qg-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs dans le Gambit dame refusé : **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7**.",
+    "en": "Play White in the Queen's Gambit Declined: **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7**."
+   },
+   "hint": {
+    "fr": "Tes coups : d4, c4, Nc3, Bg5, e3, Nf3.",
+    "en": "Your moves: d4, c4, Nc3, Bg5, e3, Nf3."
+   },
+   "explain": {
+    "fr": "Les blancs ont une position solide avec un peu plus d'espace.",
+    "en": "White has a solid position with slightly more space."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Be7",
+    "e3",
+    "O-O",
+    "Nf3",
+    "Nbd7"
+   ]
+  },
+  {
+   "id": "qg-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs dans le système de Londres : **1.d4 d5 2.Bf4 Nf6 3.e3 c5 4.c3 Nc6 5.Nd2 e6 6.Ngf3 Bd6 7.Bg3 O-O 8.Bd3**.",
+    "en": "Play White in the London System: **1.d4 d5 2.Bf4 Nf6 3.e3 c5 4.c3 Nc6 5.Nd2 e6 6.Ngf3 Bd6 7.Bg3 O-O 8.Bd3**."
+   },
+   "hint": {
+    "fr": "Tes coups : d4, Bf4, e3, c3, Nd2, Ngf3, Bg3, Bd3.",
+    "en": "Your moves: d4, Bf4, e3, c3, Nd2, Ngf3, Bg3, Bd3."
+   },
+   "explain": {
+    "fr": "Un schéma simple et sûr : le fou f4 reste actif hors de la chaîne de pions.",
+    "en": "A simple, safe scheme: the f4 bishop stays active outside the pawn chain."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "d4",
+    "d5",
+    "Bf4",
+    "Nf6",
+    "e3",
+    "c5",
+    "c3",
+    "Nc6",
+    "Nd2",
+    "e6",
+    "Ngf3",
+    "Bd6",
+    "Bg3",
+    "O-O",
+    "Bd3"
+   ]
+  },
+  {
+   "id": "qg-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Pourquoi dit-on que le Gambit dame n'est pas un vrai gambit ?",
+    "en": "Why is the Queen's Gambit not a real gambit?"
+   },
+   "hint": {
+    "fr": "Après 2...dxc4 3.Nf3 / 3.e3, les blancs reprennent en c4.",
+    "en": "After 2...dxc4 3.Nf3 / 3.e3, White retakes on c4."
+   },
+   "explain": {
+    "fr": "Les blancs récupèrent le pion c4 par exemple avec e3 et Bxc4 : aucun risque de rester un pion en moins.",
+    "en": "White regains the c4 pawn, for example with e3 and Bxc4: no risk of being a pawn down."
+   },
+   "options": [
+    {
+     "fr": "Si les noirs prennent c4, les blancs récupèrent facilement le pion",
+     "en": "If Black takes on c4, White easily regains the pawn"
+    },
+    {
+     "fr": "Parce qu'il n'y a pas de sacrifice du tout",
+     "en": "Because there is no sacrifice at all"
+    },
+    {
+     "fr": "Parce que les noirs ne peuvent pas prendre",
+     "en": "Because Black cannot take"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "qg-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quel est l'avantage du système de Londres pour un débutant ?",
+    "en": "What is the advantage of the London System for a beginner?"
+   },
+   "hint": {
+    "fr": "Peu de théorie à retenir.",
+    "en": "Little theory to remember."
+   },
+   "explain": {
+    "fr": "On joue les mêmes coups quelle que soit la réponse : on peut se concentrer sur les plans et la tactique.",
+    "en": "You play the same moves whatever the reply: you can focus on plans and tactics."
+   },
+   "options": [
+    {
+     "fr": "Un schéma de développement identique contre presque tout",
+     "en": "The same development scheme against almost everything"
+    },
+    {
+     "fr": "Il gagne par force",
+     "en": "It wins by force"
+    },
+    {
+     "fr": "Il n'a aucune faiblesse",
+     "en": "It has no weaknesses"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

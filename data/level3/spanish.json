@@ -1,0 +1,151 @@
+{
+ "id": "spanish",
+ "level": 3,
+ "title": {
+  "fr": "La partie espagnole",
+  "en": "The Spanish Game (Ruy Lopez)"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "**1.e4 e5 2.Nf3 Nc6 3.Bb5** : le fou attaque le cavalier qui protège e5. La menace n'est pas immédiate (après Bxc6 dxc6 Nxe5, ...Qd4 permet aux noirs de regagner le pion), mais elle crée une **pression durable** sur le centre noir.\n\nL'ouverture la plus riche et la plus jouée au très haut niveau, mais ses idées sont simples : développer, roquer, préparer c3 et d4.",
+    "en": "**1.e4 e5 2.Nf3 Nc6 3.Bb5**: the bishop attacks the knight that defends e5. The threat is not immediate (after Bxc6 dxc6 Nxe5, ...Qd4 lets Black win the pawn back), but it creates **lasting pressure** on Black's centre.\n\nThe richest and most played opening at the top level, but its ideas are simple: develop, castle, prepare c3 and d4."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bb5",
+     "a6",
+     "Ba4",
+     "Nf6",
+     "O-O",
+     "Be7",
+     "Re1",
+     "b5",
+     "Bb3",
+     "d6",
+     "c3",
+     "O-O",
+     "h3"
+    ],
+    "caption": {
+     "fr": "La ligne « fermée » de la Espagnole : un jeu de manœuvres où les blancs préparent d4.",
+     "en": "The \"closed\" Spanish: a manoeuvring game where White prepares d4."
+    },
+    "arrows": [
+     [
+      "b3",
+      "f7",
+      "red"
+     ]
+    ]
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "sp-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs dans l'Espagnole fermée : **1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3**.",
+    "en": "Play White in the closed Spanish: **1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, Bb5, Ba4, O-O, Re1, Bb3, c3, h3.",
+    "en": "Your moves: e4, Nf3, Bb5, Ba4, O-O, Re1, Bb3, c3, h3."
+   },
+   "explain": {
+    "fr": "h3 empêche ...Bg4, qui clouerait le cavalier f3 et gênerait d4.",
+    "en": "h3 stops ...Bg4, which would pin the f3 knight and hamper d4."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "a6",
+    "Ba4",
+    "Nf6",
+    "O-O",
+    "Be7",
+    "Re1",
+    "b5",
+    "Bb3",
+    "d6",
+    "c3",
+    "O-O",
+    "h3"
+   ]
+  },
+  {
+   "id": "sp-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs : **3...a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3**.",
+    "en": "Play Black: **3...a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3**."
+   },
+   "hint": {
+    "fr": "Tes coups : a6, Nf6, Be7, b5, d6, O-O.",
+    "en": "Your moves: a6, Nf6, Be7, b5, d6, O-O."
+   },
+   "explain": {
+    "fr": "Les noirs demandent au fou de choisir (a6) puis développent solidement.",
+    "en": "Black asks the bishop to decide (a6) then develops solidly."
+   },
+   "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "line": [
+    "a6",
+    "Ba4",
+    "Nf6",
+    "O-O",
+    "Be7",
+    "Re1",
+    "b5",
+    "Bb3",
+    "d6",
+    "c3",
+    "O-O",
+    "h3"
+   ]
+  },
+  {
+   "id": "sp-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Que pense-t-on de 3...a6 dans l'Espagnole ?",
+    "en": "What is the idea of 3...a6 in the Spanish?"
+   },
+   "hint": {
+    "fr": "C'est la « question » posée au fou.",
+    "en": "It is the \"question\" asked of the bishop."
+   },
+   "explain": {
+    "fr": "Le fou doit rendre des comptes : après Ba4 b5 il est repoussé, ce qui gagne de l'espace aux noirs.",
+    "en": "The bishop must declare itself: after Ba4 b5 it is pushed back, gaining space for Black."
+   },
+   "options": [
+    {
+     "fr": "On demande au fou blanc de choisir : prendre en c6 ou reculer",
+     "en": "We ask the white bishop to decide: capture on c6 or retreat"
+    },
+    {
+     "fr": "On prépare le roque",
+     "en": "We prepare castling"
+    },
+    {
+     "fr": "On attaque f2",
+     "en": "We attack f2"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

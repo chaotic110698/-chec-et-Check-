@@ -1,0 +1,172 @@
+{
+ "id": "french-caro",
+ "level": 3,
+ "title": {
+  "fr": "Les défenses française et Caro-Kann",
+  "en": "French and Caro-Kann Defenses"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Deux défenses **solides** contre 1.e4 : les noirs préparent ...d5 en jouant d'abord un pion.\n\n**Française** (1.e4 e6 2.d4 d5) : structure solide, mais le fou c8 est parfois « mauvais » (bloqué par e6). Contre 3.e5 (variante d'avance), les noirs attaquent la base de la chaîne de pions avec ...c5.",
+    "en": "Two **solid** defenses against 1.e4: Black prepares ...d5 by first playing a pawn.\n\n**French** (1.e4 e6 2.d4 d5): solid structure, but the c8 bishop is sometimes \"bad\" (blocked by e6). Against 3.e5 (Advance variation), Black attacks the base of the pawn chain with ...c5."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e6",
+     "d4",
+     "d5",
+     "e5",
+     "c5",
+     "c3",
+     "Nc6",
+     "Nf3",
+     "Qb6",
+     "a3"
+    ],
+    "caption": {
+     "fr": "Variante d'avance : les noirs minent le centre blanc avec ...c5 et ...Qb6.",
+     "en": "Advance variation: Black undermines White's centre with ...c5 and ...Qb6."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Caro-Kann** (1.e4 c6 2.d4 d5) : comme la Française, mais le fou c8 **reste libre**. Après 3.Nc3 dxe4 4.Nxe4, les noirs sortent le fou avec ...Bf5, puis ...Bg6 et ...e6. Une défense très sûre, appréciée des joueurs patients.",
+    "en": "**Caro-Kann** (1.e4 c6 2.d4 d5): like the French, but the c8 bishop **stays free**. After 3.Nc3 dxe4 4.Nxe4, Black develops the bishop with ...Bf5, then ...Bg6 and ...e6. A very safe defense, loved by patient players."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "c6",
+     "d4",
+     "d5",
+     "Nc3",
+     "dxe4",
+     "Nxe4",
+     "Bf5",
+     "Ng3",
+     "Bg6",
+     "h4",
+     "h6",
+     "Nf3",
+     "Nd7",
+     "h5",
+     "Bh7",
+     "Bd3",
+     "Bxd3",
+     "Qxd3",
+     "e6"
+    ],
+    "caption": {
+     "fr": "Caro-Kann classique : les noirs ont développé le fou à l'extérieur de la chaîne de pions, puis fermé avec e6.",
+     "en": "Classical Caro-Kann: Black developed the bishop outside the pawn chain, then closed with e6."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "fc-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs dans la Française, variante d'avance : **1...e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.a3**.",
+    "en": "Play Black in the French, Advance variation: **1...e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.a3**."
+   },
+   "hint": {
+    "fr": "Tes coups : e6, d5, c5, Nc6, Qb6.",
+    "en": "Your moves: e6, d5, c5, Nc6, Qb6."
+   },
+   "explain": {
+    "fr": "Les noirs mettent la pression sur d4 et b2.",
+    "en": "Black puts pressure on d4 and b2."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "c3",
+    "Nc6",
+    "Nf3",
+    "Qb6",
+    "a3"
+   ]
+  },
+  {
+   "id": "fc-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs dans la Caro-Kann classique : **1...c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6**.",
+    "en": "Play Black in the Classical Caro-Kann: **1...c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6**."
+   },
+   "hint": {
+    "fr": "Tes coups : c6, d5, dxe4, Bf5, Bg6, h6, Nd7, Bh7, Bxd3, e6.",
+    "en": "Your moves: c6, d5, dxe4, Bf5, Bg6, h6, Nd7, Bh7, Bxd3, e6."
+   },
+   "explain": {
+    "fr": "Les noirs ont échangé le fou « actif » des blancs et ont une position solide, sans faiblesse.",
+    "en": "Black exchanged White's \"active\" bishop and has a solid position, without weaknesses."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "c6",
+    "d4",
+    "d5",
+    "Nc3",
+    "dxe4",
+    "Nxe4",
+    "Bf5",
+    "Ng3",
+    "Bg6",
+    "h4",
+    "h6",
+    "Nf3",
+    "Nd7",
+    "h5",
+    "Bh7",
+    "Bd3",
+    "Bxd3",
+    "Qxd3",
+    "e6"
+   ]
+  },
+  {
+   "id": "fc-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quelle différence principale entre la Française et la Caro-Kann ?",
+    "en": "What is the main difference between the French and the Caro-Kann?"
+   },
+   "hint": {
+    "fr": "Regarde où se trouve le fou de cases blanches.",
+    "en": "Look at where the light-squared bishop is."
+   },
+   "explain": {
+    "fr": "En Caro-Kann les noirs jouent c6 (pas e6) : la diagonale c8-h3 reste ouverte pour le fou.",
+    "en": "In the Caro-Kann Black plays c6 (not e6): the c8-h3 diagonal stays open for the bishop."
+   },
+   "options": [
+    {
+     "fr": "Dans la Caro-Kann, le fou c8 peut sortir avant ...e6",
+     "en": "In the Caro-Kann, the c8 bishop can come out before ...e6"
+    },
+    {
+     "fr": "La Française n'a pas de pion d5",
+     "en": "The French has no d5 pawn"
+    },
+    {
+     "fr": "Il n'y en a pas",
+     "en": "There is none"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -71,7 +71,7 @@
         1200,
         1500
       ],
-      "status": "soon",
+      "status": "ready",
       "title": {
         "fr": "Finales et ouvertures de base",
         "en": "Endgames and basic openings"
@@ -80,7 +80,18 @@
         "fr": "Mats de base, finales de pions, premières ouvertures et plans simples.",
         "en": "Basic mates, pawn endgames, first openings and simple plans."
       },
-      "lessons": []
+      "lessons": [
+        "queen-mate",
+        "rook-mate",
+        "pawn-endings",
+        "rook-endings",
+        "minor-endings",
+        "italian",
+        "spanish",
+        "sicilian",
+        "french-caro",
+        "queens-gambit-london"
+      ]
     },
     {
       "id": 4,
