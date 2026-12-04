@@ -1,0 +1,94 @@
+{
+ "id": "slav-black",
+ "side": "black",
+ "title": {
+  "fr": "Défense slave (noirs)",
+  "en": "Slav Defense (Black)"
+ },
+ "desc": {
+  "fr": "1.d4 d5 2.c4 c6 : défendre d5 sans enfermer le fou c8.",
+  "en": "1.d4 d5 2.c4 c6: defend d5 without shutting in the c8 bishop."
+ },
+ "tree": [
+  {
+   "m": "d4",
+   "n": [
+    {
+     "m": "d5",
+     "n": [
+      {
+       "m": "c4",
+       "n": [
+        {
+         "m": "c6",
+         "c": {
+          "fr": "Le pion c6 soutient d5 ; le fou c8 sortira.",
+          "en": "The c6 pawn supports d5; the c8 bishop will come out."
+         },
+         "n": [
+          {
+           "m": "Nf3",
+           "n": [
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "Nc3",
+               "n": [
+                {
+                 "m": "dxc4",
+                 "n": [
+                  {
+                   "m": "a4",
+                   "n": [
+                    {
+                     "m": "Bf5",
+                     "c": {
+                      "fr": "Les noirs prennent c4 et sortent le fou avant de jouer e6.",
+                      "en": "Black takes c4 and develops the bishop before playing e6."
+                     },
+                     "n": [
+                      {
+                       "m": "e3",
+                       "n": [
+                        {
+                         "m": "e6",
+                         "n": [
+                          {
+                           "m": "Bxc4",
+                           "n": [
+                            {
+                             "m": "Bb4"
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "fr": "Tu joues les noirs contre 1.d4.",
+  "en": "You play Black against 1.d4."
+ }
+}

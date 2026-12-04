@@ -337,6 +337,39 @@ let nPuzzles = 0;
   if (idx && !idx.themes.length) err('data/puzzles', 'no themes');
 }
 
+// ---------- opening repertoire trees ----------
+let nOpenings = 0; let nOpeningLines = 0;
+{
+  const dir = path.join(ROOT, 'data/openings');
+  const idx = readJSON(path.join(dir, 'index.json'));
+  for (const id of (idx && idx.openings) || []) {
+    const f = `data/openings/${id}.json`;
+    const d = readJSON(path.join(ROOT, f));
+    if (!d) continue;
+    nOpenings++;
+    if (d.id !== id) err(f, 'id does not match file name');
+    if (!['white', 'black'].includes(d.side)) err(f, 'side must be white or black');
+    checkText(f, d.title, 'title'); checkText(f, d.desc, 'desc');
+    if (d.vs) checkText(f, d.vs, 'vs');
+    const mine = d.side === 'white' ? 'w' : 'b';
+    const walkTree = (nodes, chess, trail) => {
+      if (!Array.isArray(nodes) || !nodes.length) { err(f, `empty branch after ${trail.join(' ')}`); return; }
+      if (chess.turn() === mine && nodes.length > 1) err(f, `repertoire needs ONE move for you at ${trail.join(' ') || 'start'} (found ${nodes.map((n) => n.m).join(', ')})`);
+      const seen = new Set();
+      for (const n of nodes) {
+        if (seen.has(n.m)) err(f, `duplicate move ${n.m} after ${trail.join(' ')}`);
+        seen.add(n.m);
+        const c = new Chess(chess.fen());
+        let ok = null; try { ok = c.move(n.m); } catch (e) { ok = null; }
+        if (!ok) { err(f, `illegal move "${n.m}" after ${trail.join(' ') || 'start'}`); continue; }
+        if (n.c) checkText(f, n.c, `comment at ${[...trail, n.m].join(' ')}`);
+        if (n.n) walkTree(n.n, c, [...trail, n.m]); else nOpeningLines++;
+      }
+    };
+    walkTree(d.tree, new Chess(), []);
+  }
+}
+
 // ---------- offline precache ----------
 const pre = buildPrecache(ROOT);
 
@@ -345,4 +378,4 @@ if (errors.length) {
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-console.log(`✓ OK — ${lexCount} lexicon entries, ${nLessons} lessons, ${nExercises} exercises, ${nPuzzles} puzzles, ${pre.files.length} precached files (v ${pre.version.slice(0, 8)})`);
+console.log(`✓ OK — ${lexCount} lexicon entries, ${nLessons} lessons, ${nExercises} exercises, ${nPuzzles} puzzles, ${nOpenings} openings (${nOpeningLines} lines), ${pre.files.length} precached files (v ${pre.version.slice(0, 8)})`);

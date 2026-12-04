@@ -1,0 +1,90 @@
+{
+ "id": "nimzo-black",
+ "side": "black",
+ "title": {
+  "fr": "Nimzo-indienne (noirs)",
+  "en": "Nimzo-Indian (Black)"
+ },
+ "desc": {
+  "fr": "1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 : clouer le cavalier c3 et contrôler e4.",
+  "en": "1.d4 Nf6 2.c4 e6 3.Nc3 Bb4: pin the c3 knight and control e4."
+ },
+ "tree": [
+  {
+   "m": "d4",
+   "n": [
+    {
+     "m": "Nf6",
+     "n": [
+      {
+       "m": "c4",
+       "n": [
+        {
+         "m": "e6",
+         "n": [
+          {
+           "m": "Nc3",
+           "n": [
+            {
+             "m": "Bb4",
+             "c": {
+              "fr": "La Nimzo-indienne : le fou contrôle e4 et menace de doubler les pions blancs.",
+              "en": "The Nimzo-Indian: the bishop controls e4 and threatens to double White's pawns."
+             },
+             "n": [
+              {
+               "m": "e3",
+               "n": [
+                {
+                 "m": "O-O",
+                 "n": [
+                  {
+                   "m": "Bd3",
+                   "n": [
+                    {
+                     "m": "d5",
+                     "n": [
+                      {
+                       "m": "Nf3",
+                       "n": [
+                        {
+                         "m": "c5",
+                         "n": [
+                          {
+                           "m": "O-O",
+                           "n": [
+                            {
+                             "m": "Nc6"
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "fr": "Tu joues les noirs contre 1.d4.",
+  "en": "You play Black against 1.d4."
+ }
+}

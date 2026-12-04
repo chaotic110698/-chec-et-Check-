@@ -1,0 +1,189 @@
+{
+ "id": "sicilian-white",
+ "level": 4,
+ "title": {
+  "fr": "Avec les blancs : 1.e4 c5",
+  "en": "As White: 1.e4 c5"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Contre la Sicilienne, la méthode la plus claire est la **Sicilienne ouverte** : 2.Nf3 puis 3.d4. Selon le 2e coup noir, trois grands plans :\n\n- **2...d6 puis ...Nf6 et ...a6 (Najdorf)** : l'**attaque anglaise** : Be3, f3, Qd2, O-O-O, puis g4 et attaque sur le roque noir.\n- **...g6 (Dragon)** : l'**attaque yougoslave** : Be3, f3, Qd2, O-O-O, h4 et h5.\n- **2...Nc6** : la **Richter-Rauzer** (Bg5) : on cloue le cavalier f6 et on roque long.",
+    "en": "Against the Sicilian, the clearest method is the **Open Sicilian**: 2.Nf3 then 3.d4. Depending on Black's 2nd move, three main plans:\n\n- **2...d6 then ...Nf6 and ...a6 (Najdorf)**: the **English Attack**: Be3, f3, Qd2, O-O-O, then g4 and an attack on Black's king.\n- **...g6 (Dragon)**: the **Yugoslav Attack**: Be3, f3, Qd2, O-O-O, h4 and h5.\n- **2...Nc6**: the **Richter-Rauzer** (Bg5): pin the f6 knight and castle long."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "c5",
+     "Nf3",
+     "d6",
+     "d4",
+     "cxd4",
+     "Nxd4",
+     "Nf6",
+     "Nc3",
+     "g6",
+     "Be3",
+     "Bg7",
+     "f3",
+     "O-O",
+     "Qd2",
+     "Nc6"
+    ],
+    "caption": {
+     "fr": "Attaque yougoslave : les blancs vont roquer à gauche et pousser h4-h5.",
+     "en": "Yugoslav Attack: White will castle queenside and push h4-h5."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Une alternative plus calme : l'Alapin (2.c3)**. Les blancs préparent d4 et évitent une grande partie de la théorie de l'Open. Après 2...d5 3.exd5 Qxd5 4.d4 Nf6, les blancs ont un petit avantage de développement. À toi de choisir : *attaquer* avec l'Open ou *simplifier* avec l'Alapin.",
+    "en": "**A calmer alternative: the Alapin (2.c3)**. White prepares d4 and avoids much of the Open's theory. After 2...d5 3.exd5 Qxd5 4.d4 Nf6, White has a small development edge. Your choice: *attack* with the Open or *simplify* with the Alapin."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "sw-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Najdorf, attaque anglaise) : **1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3**.",
+    "en": "Play White (Najdorf, English Attack): **1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, d4, Nxd4, Nc3, Be3, Nb3, f3.",
+    "en": "Your moves: e4, Nf3, d4, Nxd4, Nc3, Be3, Nb3, f3."
+   },
+   "explain": {
+    "fr": "L'attaque anglaise : Be3, f3 et un jeu d'attaque sur l'aile roi noir.",
+    "en": "The English Attack: Be3, f3 and attacking play against Black's king."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "a6",
+    "Be3",
+    "e5",
+    "Nb3",
+    "Be6",
+    "f3"
+   ]
+  },
+  {
+   "id": "sw-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Dragon, attaque yougoslave) : **1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4**.",
+    "en": "Play White (Dragon, Yugoslav Attack): **1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, d4, Nxd4, Nc3, Be3, f3, Qd2, Bc4.",
+    "en": "Your moves: e4, Nf3, d4, Nxd4, Nc3, Be3, f3, Qd2, Bc4."
+   },
+   "explain": {
+    "fr": "L'attaque yougoslave : les blancs ont roqué (ou vont roquer) à gauche, les noirs sur la colonne c.",
+    "en": "The Yugoslav Attack: White castles long, Black counterattacks on the c-file."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "g6",
+    "Be3",
+    "Bg7",
+    "f3",
+    "O-O",
+    "Qd2",
+    "Nc6",
+    "Bc4"
+   ]
+  },
+  {
+   "id": "sw-3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Richter-Rauzer) : **1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Bg5 e6 7.Qd2 a6 8.O-O-O Bd7 9.f4**.",
+    "en": "Play White (Richter-Rauzer): **1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 d6 6.Bg5 e6 7.Qd2 a6 8.O-O-O Bd7 9.f4**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, d4, Nxd4, Nc3, Bg5, Qd2, O-O-O, f4.",
+    "en": "Your moves: e4, Nf3, d4, Nxd4, Nc3, Bg5, Qd2, O-O-O, f4."
+   },
+   "explain": {
+    "fr": "La Richter-Rauzer : Bg5 cloue le cavalier f6, puis les blancs roquent long.",
+    "en": "The Richter-Rauzer: Bg5 pins the f6 knight, then White castles long."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "c5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "d6",
+    "Bg5",
+    "e6",
+    "Qd2",
+    "a6",
+    "O-O-O",
+    "Bd7",
+    "f4"
+   ]
+  },
+  {
+   "id": "sw-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quel est le but de l'attaque anglaise (Be3, f3, Qd2, O-O-O) ?",
+    "en": "What is the aim of the English Attack (Be3, f3, Qd2, O-O-O)?"
+   },
+   "hint": {
+    "fr": "Les roques sont de côtés opposés.",
+    "en": "The kings castle on opposite sides."
+   },
+   "explain": {
+    "fr": "Roques opposés = les deux camps attaquent ; ici les blancs foncent avec g4-g5.",
+    "en": "Opposite-side castling = both sides attack; here White rushes with g4-g5."
+   },
+   "options": [
+    {
+     "fr": "Roquer long et lancer une attaque avec g4 sur le roque noir",
+     "en": "Castle long and launch an attack with g4 on Black's king"
+    },
+    {
+     "fr": "Échanger les dames",
+     "en": "Trade queens"
+    },
+    {
+     "fr": "Défendre e4 uniquement",
+     "en": "Only defend e4"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "id": "traps",
+ "level": 4,
+ "title": {
+  "fr": "Pièges classiques",
+  "en": "Classic traps"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un **piège** est un coup qui a l'air bon mais perd. Les connaître te donne deux armes : **gagner** quand l'adversaire tombe dedans, et **ne pas tomber** toi-même.\n\n**Le mat de Légal** : 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6? 5.Nxe5! : les noirs prennent la dame (5...Bxd1) mais 6.Bxf7+ Ke7 7.Nd5# est un mat avec seulement trois pièces mineures.",
+    "en": "A **trap** is a move that looks good but loses. Knowing them gives you two weapons: **win** when the opponent falls for it, and **not fall** into it yourself.\n\n**Légal's mate**: 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6? 5.Nxe5! Black takes the queen (5...Bxd1) but 6.Bxf7+ Ke7 7.Nd5# is a mate with only three minor pieces."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "d6",
+     "Bc4",
+     "Bg4",
+     "Nc3",
+     "g6",
+     "Nxe5",
+     "Bxd1",
+     "Bxf7+",
+     "Ke7"
+    ],
+    "caption": {
+     "fr": "Après 6...Ke7, Nd5# est mat : le roi est piégé par ses propres pièces.",
+     "en": "After 6...Ke7, Nd5# is mate: the king is trapped by its own pieces."
+    },
+    "arrows": [
+     [
+      "c3",
+      "d5",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "text": {
+    "fr": "**Le piège de l'éléphant** (Gambit dame refusé) : 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5?? Nxd5! 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8 : les noirs gagnent une pièce.\n\n**Le piège de l'Englund** : 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3 Bb4 7.Qd2?? Bxc3 8.Qxc3 Qc1# : mat !",
+    "en": "**The Elephant Trap** (Queen's Gambit Declined): 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5?? Nxd5! 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8: Black wins a piece.\n\n**The Englund trap**: 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3 Bb4 7.Qd2?? Bxc3 8.Qxc3 Qc1#: checkmate!"
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "tr-1",
+   "type": "find",
+   "tag": "firstmates",
+   "prompt": {
+    "fr": "Les blancs jouent et font mat en un coup (mat de Légal).",
+    "en": "White to play and mates in one (Légal's mate)."
+   },
+   "hint": {
+    "fr": "Un cavalier peut mater un roi étouffé par ses propres pièces.",
+    "en": "A knight can mate a king smothered by its own pieces."
+   },
+   "explain": {
+    "fr": "Cd5# : le roi e7 est entouré de ses pions et pièces.",
+    "en": "Nd5#: the e7 king is surrounded by its own pawns and pieces."
+   },
+   "fen": "rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R w KQ - 1 7",
+   "goal": "mate"
+  },
+  {
+   "id": "tr-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs et gagne une pièce (piège de l'éléphant) : **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5 Nxd5 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8**.",
+    "en": "Play Black and win a piece (Elephant Trap): **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5 Nxd5 7.Bxd8 Bb4+ 8.Qd2 Bxd2+ 9.Kxd2 Kxd8**."
+   },
+   "hint": {
+    "fr": "Tes coups : d5, e6, Nf6, Nbd7, exd5, Nxd5, Bb4+, Bxd2+, Kxd8.",
+    "en": "Your moves: d5, e6, Nf6, Nbd7, exd5, Nxd5, Bb4+, Bxd2+, Kxd8."
+   },
+   "explain": {
+    "fr": "Après la prise de la dame, ...Bb4+ force l'échange de dames et les noirs gagnent une pièce.",
+    "en": "After the queen capture, ...Bb4+ forces a queen trade and Black wins a piece."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Nbd7",
+    "cxd5",
+    "exd5",
+    "Nxd5",
+    "Nxd5",
+    "Bxd8",
+    "Bb4+",
+    "Qd2",
+    "Bxd2+",
+    "Kxd2",
+    "Kxd8"
+   ]
+  },
+  {
+   "id": "tr-3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (piège de l'Englund) : **1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3 Bb4 7.Qd2 Bxc3 8.Qxc3 Qc1#**.",
+    "en": "Play Black (Englund trap): **1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Bc3 Bb4 7.Qd2 Bxc3 8.Qxc3 Qc1#**."
+   },
+   "hint": {
+    "fr": "Tes coups : e5, Nc6, Qe7, Qb4+, Qxb2, Bb4, Bxc3, Qc1#.",
+    "en": "Your moves: e5, Nc6, Qe7, Qb4+, Qxb2, Bb4, Bxc3, Qc1#."
+   },
+   "explain": {
+    "fr": "La dame noire prend b2, puis après Qxc3 elle donne mat en c1 : le roi blanc est piégé par ses propres pièces.",
+    "en": "The black queen takes b2, then after Qxc3 mates on c1: the white king is trapped by its own pieces."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "e5",
+    "dxe5",
+    "Nc6",
+    "Nf3",
+    "Qe7",
+    "Bf4",
+    "Qb4+",
+    "Bd2",
+    "Qxb2",
+    "Bc3",
+    "Bb4",
+    "Qd2",
+    "Bxc3",
+    "Qxc3",
+    "Qc1#"
+   ]
+  },
+  {
+   "id": "tr-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Que faut-il faire quand l'adversaire sacrifie une dame « gratuitement » ?",
+    "en": "What should you do when the opponent \"gives\" a queen for free?"
+   },
+   "hint": {
+    "fr": "Pense au mat de Légal.",
+    "en": "Think of Légal's mate."
+   },
+   "explain": {
+    "fr": "Un sacrifice gratuit cache souvent une menace. Regarde ce qui se passe après la capture.",
+    "en": "A free sacrifice often hides a threat. See what happens after the capture."
+   },
+   "options": [
+    {
+     "fr": "Vérifier s'il y a un mat ou une tactique avant de prendre",
+     "en": "Check for a mate or tactic before taking"
+    },
+    {
+     "fr": "Prendre toujours",
+     "en": "Always take"
+    },
+    {
+     "fr": "Ignorer",
+     "en": "Ignore it"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

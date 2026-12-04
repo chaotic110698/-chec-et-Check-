@@ -99,7 +99,7 @@
         1500,
         1800
       ],
-      "status": "soon",
+      "status": "ready",
       "title": {
         "fr": "Ouvertures sérieuses",
         "en": "Serious openings"
@@ -108,7 +108,15 @@
         "fr": "Un répertoire complet : idées, pièges, comment contrer, entraînement avec répétition espacée.",
         "en": "A full repertoire: ideas, traps, how to counter, spaced-repetition training."
       },
-      "lessons": []
+      "lessons": [
+        "repertoire-basics",
+        "e5-white",
+        "sicilian-white",
+        "black-vs-e4",
+        "d4-white",
+        "black-vs-d4",
+        "traps"
+      ]
     },
     {
       "id": 5,

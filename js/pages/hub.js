@@ -23,6 +23,7 @@ main.append(
       nextLink && h('a', { class: 'btn primary', href: nextLink }, done(first) ? t('hub.continue') : t('hub.start')),
       h('a', { class: 'btn', href: url('puzzles.html') }, t('hub.puzzles')),
       h('a', { class: 'btn', href: url('play.html') }, t('hub.play')),
+      h('a', { class: 'btn', href: url('repertoire.html') }, t('hub.repertoire')),
       h('a', { class: 'btn', href: url('lexicon.html') }, t('nav.lexicon'))),
     st > 0 && h('p', { class: 'streak' }, t('hub.streak', { n: st }))),
   h('h2', null, t('hub.path')),

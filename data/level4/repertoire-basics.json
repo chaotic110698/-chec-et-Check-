@@ -1,0 +1,152 @@
+{
+ "id": "repertoire-basics",
+ "level": 4,
+ "title": {
+  "fr": "Construire son répertoire",
+  "en": "Building your repertoire"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Un **répertoire d'ouvertures**, c'est l'ensemble des ouvertures que tu joues : une réponse prête contre chaque premier coup de l'adversaire, avec les blancs **et** avec les noirs.\n\nPour un joueur de 1500 à 1800, un bon répertoire est **petit et cohérent** :\n\n- **Blancs** : un premier coup (1.e4 ou 1.d4) et ses suites principales.\n- **Noirs contre 1.e4** : une défense (par exemple Caro-Kann ou Française, ou 1...e5).\n- **Noirs contre 1.d4** : une défense (Slave, Nimzo-indienne ou Est-indienne).",
+    "en": "An **opening repertoire** is the set of openings you play: a prepared answer to each first move of your opponent, as White **and** as Black.\n\nFor a player rated 1500 to 1800, a good repertoire is **small and consistent**:\n\n- **White**: one first move (1.e4 or 1.d4) and its main lines.\n- **Black against 1.e4**: one defense (for example Caro-Kann or French, or 1...e5).\n- **Black against 1.d4**: one defense (Slav, Nimzo-Indian or King's Indian)."
+   }
+  },
+  {
+   "text": {
+    "fr": "**Comprendre plutôt que réciter.** Chaque ligne a des idées (un plan, une case clé, une structure de pions). Quand l'adversaire sort de la théorie, ce sont les idées qui te sauvent, pas la mémoire.\n\n**Répétition espacée.** Dans le mode **Répertoire** du site, une ligne réussie revient plus tard, une ligne ratée revient bientôt : tu révises surtout ce que tu oublies.",
+    "en": "**Understand rather than recite.** Each line has ideas (a plan, a key square, a pawn structure). When the opponent leaves theory, ideas save you, not memory.\n\n**Spaced repetition.** In the site's **Repertoire** mode, a line you got right returns later, a line you missed returns soon: you mostly review what you forget."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "rb-1",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quelle est la taille idéale d'un répertoire pour progresser ?",
+    "en": "What is the ideal repertoire size for improving?"
+   },
+   "hint": {
+    "fr": "Mieux vaut connaître peu, mais bien.",
+    "en": "Better to know less, but well."
+   },
+   "explain": {
+    "fr": "Un petit répertoire compris à fond rapporte plus qu'un grand répertoire récité sans comprendre.",
+    "en": "A small repertoire understood in depth is worth more than a big one recited without understanding."
+   },
+   "options": [
+    {
+     "fr": "Petit et cohérent, qu'on comprend bien",
+     "en": "Small and consistent, well understood"
+    },
+    {
+     "fr": "Le plus grand possible, pour tout connaître",
+     "en": "As big as possible, to know everything"
+    },
+    {
+     "fr": "Aucun répertoire : jouer au feeling",
+     "en": "None: play by feel"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rb-2",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Que faire quand l'adversaire sort de la théorie ?",
+    "en": "What do you do when the opponent leaves theory?"
+   },
+   "hint": {
+    "fr": "Les principes de base restent valables.",
+    "en": "The basic principles still apply."
+   },
+   "explain": {
+    "fr": "Les idées de l'ouverture te guident bien plus sûrement que la mémoire.",
+    "en": "The opening's ideas guide you far more reliably than memory."
+   },
+   "options": [
+    {
+     "fr": "Appliquer les idées de l'ouverture : développer, centre, sécurité du roi",
+     "en": "Apply the ideas of the opening: develop, centre, king safety"
+    },
+    {
+     "fr": "Abandonner",
+     "en": "Resign"
+    },
+    {
+     "fr": "Jouer au hasard",
+     "en": "Play randomly"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rb-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Dans la répétition espacée, une ligne ratée…",
+    "en": "In spaced repetition, a line you missed…"
+   },
+   "hint": {
+    "fr": "On révise plus souvent ce qu'on oublie.",
+    "en": "You review more often what you forget."
+   },
+   "explain": {
+    "fr": "Les erreurs ramènent la ligne à l'étape 1 : elle revient dès le lendemain environ.",
+    "en": "Mistakes send the line back to box 1: it returns about the next day."
+   },
+   "options": [
+    {
+     "fr": "revient bientôt",
+     "en": "comes back soon"
+    },
+    {
+     "fr": "n'est plus jamais revue",
+     "en": "is never seen again"
+    },
+    {
+     "fr": "revient dans un mois",
+     "en": "comes back in a month"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "rb-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Pourquoi choisir UN premier coup avec les blancs (1.e4 OU 1.d4) ?",
+    "en": "Why pick ONE first move as White (1.e4 OR 1.d4)?"
+   },
+   "hint": {
+    "fr": "Moins de lignes = plus de maîtrise.",
+    "en": "Fewer lines = more mastery."
+   },
+   "explain": {
+    "fr": "Se spécialiser évite la dispersion : on connaît ses structures de pions et ses plans.",
+    "en": "Specialising avoids spreading yourself thin: you know your pawn structures and plans."
+   },
+   "options": [
+    {
+     "fr": "Pour avoir moins de théorie à apprendre et mieux la maîtriser",
+     "en": "To have less theory to learn and master it better"
+    },
+    {
+     "fr": "Parce que les autres coups perdent",
+     "en": "Because the other moves lose"
+    },
+    {
+     "fr": "C'est une règle des échecs",
+     "en": "It is a chess rule"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

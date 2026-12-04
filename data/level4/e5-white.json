@@ -1,0 +1,190 @@
+{
+ "id": "e5-white",
+ "level": 4,
+ "title": {
+  "fr": "Avec les blancs : 1.e4 e5",
+  "en": "As White: 1.e4 e5"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Après **1.e4 e5 2.Nf3 Nc6**, tu choisis entre le fou en **c4** (Italienne : attaque rapide sur f7) et en **b5** (Espagnole : pression durable). Chacune a ses réponses noires à connaître.\n\n**Espagnole, la réponse la plus solide : le mur de Berlin** (3...Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8). Les dames sont échangées dès le début : une finale où les noirs ont la paire de fous mais des pions doublés. C'est une partie patiente.",
+    "en": "After **1.e4 e5 2.Nf3 Nc6**, you choose between the bishop on **c4** (Italian: quick attack on f7) and on **b5** (Spanish: lasting pressure). Each has Black replies you must know.\n\n**Spanish, the most solid reply: the Berlin Wall** (3...Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8). Queens come off early: an ending where Black has the bishop pair but doubled pawns. It is a patient game."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nc6",
+     "Bb5",
+     "Nf6",
+     "O-O",
+     "Nxe4",
+     "d4",
+     "Nd6",
+     "Bxc6",
+     "dxc6",
+     "dxe5",
+     "Nf5",
+     "Qxd8+",
+     "Kxd8"
+    ],
+    "caption": {
+     "fr": "Le mur de Berlin : pas de dames, mais un jeu riche en finale.",
+     "en": "The Berlin Wall: no queens, but a rich endgame."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Contre la Petroff (2...Nf6)** : 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 est la ligne principale. Surtout **ne prends pas e4 tout de suite avec les noirs** : après 3.Nxe5 Nxe4? 4.Qe2 les noirs sont en difficulté (piège classique).\n\n**Ouvrir le jeu avec 4.d4** : dans l'Espagnole ouverte (5...Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6) les noirs ont un jeu actif, les blancs un petit avantage de développement.",
+    "en": "**Against the Petroff (2...Nf6)**: 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 is the main line. Above all **don't take on e4 at once as Black**: after 3.Nxe5 Nxe4? 4.Qe2 Black is in trouble (a classic trap).\n\n**Opening the game with d4**: in the Open Spanish (5...Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6) Black has active play, White a small development edge."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ew-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Deux Cavaliers) : **1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4**.",
+    "en": "Play White (Two Knights): **1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Na5 6.Bb5+ c6 7.dxc6 bxc6 8.Be2 h6 9.Nf3 e4**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, Bc4, Ng5, exd5, Bb5+, dxc6, Be2, Nf3.",
+    "en": "Your moves: e4, Nf3, Bc4, Ng5, exd5, Bb5+, dxc6, Be2, Nf3."
+   },
+   "explain": {
+    "fr": "Les noirs ont sacrifié un pion pour un jeu actif ; les blancs doivent rester précis.",
+    "en": "Black sacrificed a pawn for active play; White must stay precise."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Nf6",
+    "Ng5",
+    "d5",
+    "exd5",
+    "Na5",
+    "Bb5+",
+    "c6",
+    "dxc6",
+    "bxc6",
+    "Be2",
+    "h6",
+    "Nf3",
+    "e4"
+   ]
+  },
+  {
+   "id": "ew-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Espagnole ouverte) : **1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6**.",
+    "en": "Play White (Open Spanish): **1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, Bb5, Ba4, O-O, d4, Bb3, dxe5.",
+    "en": "Your moves: e4, Nf3, Bb5, Ba4, O-O, d4, Bb3, dxe5."
+   },
+   "explain": {
+    "fr": "Les blancs ont un petit avantage de développement.",
+    "en": "White has a small development edge."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "a6",
+    "Ba4",
+    "Nf6",
+    "O-O",
+    "Nxe4",
+    "d4",
+    "b5",
+    "Bb3",
+    "d5",
+    "dxe5",
+    "Be6"
+   ]
+  },
+  {
+   "id": "ew-3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (mur de Berlin) : **1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8**.",
+    "en": "Play White (Berlin Wall): **1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+ Kxd8**."
+   },
+   "hint": {
+    "fr": "Tes coups : e4, Nf3, Bb5, O-O, d4, Bxc6, dxe5, Qxd8+.",
+    "en": "Your moves: e4, Nf3, Bb5, O-O, d4, Bxc6, dxe5, Qxd8+."
+   },
+   "explain": {
+    "fr": "Les dames sont échangées : une finale à jouer avec patience.",
+    "en": "Queens are traded: an endgame to play with patience."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "Nf6",
+    "O-O",
+    "Nxe4",
+    "d4",
+    "Nd6",
+    "Bxc6",
+    "dxc6",
+    "dxe5",
+    "Nf5",
+    "Qxd8+",
+    "Kxd8"
+   ]
+  },
+  {
+   "id": "ew-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Contre la Petroff, que ne doivent pas jouer les noirs en 3e coup ?",
+    "en": "Against the Petroff, what must Black NOT play on move 3?"
+   },
+   "hint": {
+    "fr": "Il faut d'abord chasser le cavalier e5.",
+    "en": "The e5 knight must be kicked first."
+   },
+   "explain": {
+    "fr": "3...d6! chasse d'abord le cavalier. Prendre e4 trop tôt perd du matériel à cause de Qe2.",
+    "en": "3...d6! kicks the knight first. Taking on e4 too early loses material because of Qe2."
+   },
+   "options": [
+    {
+     "fr": "3...Nxe4 (après 3.Nxe5, 4.Qe2 les met en difficulté)",
+     "en": "3...Nxe4 (after 3.Nxe5, 4.Qe2 puts them in trouble)"
+    },
+    {
+     "fr": "3...d6",
+     "en": "3...d6"
+    },
+    {
+     "fr": "3...Nc6",
+     "en": "3...Nc6"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

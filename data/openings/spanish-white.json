@@ -1,0 +1,195 @@
+{
+ "id": "spanish-white",
+ "side": "white",
+ "title": {
+  "fr": "Espagnole (blancs)",
+  "en": "Spanish (White)"
+ },
+ "desc": {
+  "fr": "1.e4 e5 2.Nf3 Nc6 3.Bb5 : pression durable sur le centre noir.",
+  "en": "1.e4 e5 2.Nf3 Nc6 3.Bb5: lasting pressure on Black's centre."
+ },
+ "tree": [
+  {
+   "m": "e4",
+   "n": [
+    {
+     "m": "e5",
+     "n": [
+      {
+       "m": "Nf3",
+       "n": [
+        {
+         "m": "Nc6",
+         "n": [
+          {
+           "m": "Bb5",
+           "c": {
+            "fr": "Le fou attaque le défenseur de e5.",
+            "en": "The bishop attacks the defender of e5."
+           },
+           "n": [
+            {
+             "m": "a6",
+             "n": [
+              {
+               "m": "Ba4",
+               "n": [
+                {
+                 "m": "Nf6",
+                 "n": [
+                  {
+                   "m": "O-O",
+                   "n": [
+                    {
+                     "m": "Be7",
+                     "n": [
+                      {
+                       "m": "Re1",
+                       "n": [
+                        {
+                         "m": "b5",
+                         "n": [
+                          {
+                           "m": "Bb3",
+                           "n": [
+                            {
+                             "m": "d6",
+                             "n": [
+                              {
+                               "m": "c3",
+                               "n": [
+                                {
+                                 "m": "O-O",
+                                 "n": [
+                                  {
+                                   "m": "h3",
+                                   "c": {
+                                    "fr": "h3 empêche ...Bg4 : les blancs préparent d4.",
+                                    "en": "h3 prevents ...Bg4: White prepares d4."
+                                   }
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "m": "Nxe4",
+                     "n": [
+                      {
+                       "m": "d4",
+                       "n": [
+                        {
+                         "m": "b5",
+                         "n": [
+                          {
+                           "m": "Bb3",
+                           "n": [
+                            {
+                             "m": "d5",
+                             "n": [
+                              {
+                               "m": "dxe5",
+                               "n": [
+                                {
+                                 "m": "Be6"
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "O-O",
+               "n": [
+                {
+                 "m": "Nxe4",
+                 "n": [
+                  {
+                   "m": "d4",
+                   "n": [
+                    {
+                     "m": "Nd6",
+                     "n": [
+                      {
+                       "m": "Bxc6",
+                       "n": [
+                        {
+                         "m": "dxc6",
+                         "n": [
+                          {
+                           "m": "dxe5",
+                           "n": [
+                            {
+                             "m": "Nf5",
+                             "n": [
+                              {
+                               "m": "Qxd8+",
+                               "n": [
+                                {
+                                 "m": "Kxd8",
+                                 "c": {
+                                  "fr": "Le mur de Berlin : finale solide, les noirs ont la paire de fous mais des pions doublés.",
+                                  "en": "The Berlin Wall: a solid ending; Black has the bishop pair but doubled pawns."
+                                 }
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

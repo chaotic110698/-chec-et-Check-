@@ -44,7 +44,8 @@
     "locked": "Verrouillé",
     "streak": "Série en cours : {n} jour(s) 🔥",
     "puzzles": "Puzzles",
-    "play": "Jouer contre l'ordinateur"
+    "play": "Jouer contre l'ordinateur",
+    "repertoire": "Répertoire d'ouvertures"
   },
   "level": {
     "heading": "Niveau {n}",
@@ -440,5 +441,26 @@
       "10": "Maximum"
     },
     "accuracyLabel": "Précision"
+  },
+  "repertoire": {
+    "title": "Répertoire d'ouvertures",
+    "lead": "Explore des ouvertures sous forme d'arbre de variantes, puis entraîne-toi : les lignes que tu rates reviennent plus souvent (répétition espacée).",
+    "white": "Avec les blancs",
+    "black": "Avec les noirs",
+    "lines": "{n} lignes",
+    "due": "{n} à réviser",
+    "explore": "Explorer",
+    "train": "Entraînement",
+    "back": "Retour",
+    "restart": "Recommencer",
+    "startHint": "Choisis un premier coup pour explorer.",
+    "endLine": "Fin de la ligne.",
+    "dueLine": "Ligne à réviser",
+    "extraLine": "Ligne en bonus (rien à réviser)",
+    "box": "Boîte {n}",
+    "wrong": "Ce n'est pas le coup du répertoire. Essaie encore.",
+    "doneClean": "Ligne réussie sans faute ! Elle reviendra plus tard.",
+    "doneMistakes": "Ligne terminée avec {n} faute(s) : elle reviendra bientôt.",
+    "nextLine": "Ligne suivante"
   }
 }

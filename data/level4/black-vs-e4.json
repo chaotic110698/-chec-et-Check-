@@ -1,0 +1,202 @@
+{
+ "id": "black-vs-e4",
+ "level": 4,
+ "title": {
+  "fr": "Avec les noirs : contrer 1.e4",
+  "en": "As Black: facing 1.e4"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Trois solutions fiables contre 1.e4 :\n\n- **1...e5** (jeu classique) : si 2.Nf3, les noirs ont la **Petroff** (2...Nf6) : un contre-jeu simple et solide.\n- **1...c6 Caro-Kann** : après 2.d4 d5 les noirs échangent ou gardent la structure, le fou c8 sort avant ...e6.\n- **1...e6 Française** : la **Winawer** (3.Nc3 Bb4) est la plus combative : les noirs ruinent la structure de pions blanche (bxc3).",
+    "en": "Three reliable answers to 1.e4:\n\n- **1...e5** (classical play): after 2.Nf3, Black has the **Petroff** (2...Nf6): simple, solid counterplay.\n- **1...c6 Caro-Kann**: after 2.d4 d5 Black exchanges or keeps the structure; the c8 bishop comes out before ...e6.\n- **1...e6 French**: the **Winawer** (3.Nc3 Bb4) is the most combative: Black wrecks White's pawn structure (bxc3)."
+   },
+   "board": {
+    "moves": [
+     "e4",
+     "e6",
+     "d4",
+     "d5",
+     "Nc3",
+     "Bb4",
+     "e5",
+     "c5",
+     "a3",
+     "Bxc3+",
+     "bxc3",
+     "Ne7",
+     "Qg4"
+    ],
+    "caption": {
+     "fr": "La Winawer : après bxc3, les pions blancs c2-c3 sont doublés mais les blancs ont la paire de fous et de l'initiative.",
+     "en": "The Winawer: after bxc3 White's c-pawns are doubled but White has the bishop pair and the initiative."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Idée de la Caro-Kann** : on prend le centre avec ...d5, mais en gardant le fou **dehors** de la chaîne de pions (...Bf5 avant ...e6). Contre la variante d'avance (3.e5), ...Bf5 et ...c5 attaquent la chaîne. Contre l'échange (3.exd5 cxd5 4.c4, **Panov**), on joue ...Nf6 puis ...e6 et on obtient un jeu égal.",
+    "en": "**Caro-Kann idea**: take the centre with ...d5, but keep the bishop **outside** the pawn chain (...Bf5 before ...e6). Against the Advance variation (3.e5), ...Bf5 and ...c5 attack the chain. Against the Exchange (3.exd5 cxd5 4.c4, **Panov**), play ...Nf6 then ...e6 and you get an equal game."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "bv-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Caro-Kann, Panov) : **1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6**.",
+    "en": "Play Black (Caro-Kann, Panov): **1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6**."
+   },
+   "hint": {
+    "fr": "Tes coups : c6, d5, cxd5, Nf6, e6.",
+    "en": "Your moves: c6, d5, cxd5, Nf6, e6."
+   },
+   "explain": {
+    "fr": "Contre l'échange (Panov), les noirs développent normalement et gardent un jeu égal.",
+    "en": "Against the Exchange (Panov), Black develops normally and keeps equality."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "c6",
+    "d4",
+    "d5",
+    "exd5",
+    "cxd5",
+    "c4",
+    "Nf6",
+    "Nc3",
+    "e6"
+   ]
+  },
+  {
+   "id": "bv-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Caro-Kann, variante d'avance) : **1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5**.",
+    "en": "Play Black (Caro-Kann, Advance): **1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5**."
+   },
+   "hint": {
+    "fr": "Tes coups : c6, d5, Bf5, e6, c5.",
+    "en": "Your moves: c6, d5, Bf5, e6, c5."
+   },
+   "explain": {
+    "fr": "Contre la variante d'avance, ...c5 attaque la base de la chaîne.",
+    "en": "Against the Advance variation, ...c5 attacks the base of the chain."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "c6",
+    "d4",
+    "d5",
+    "e5",
+    "Bf5",
+    "Nf3",
+    "e6",
+    "Be2",
+    "c5"
+   ]
+  },
+  {
+   "id": "bv-3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Française, Winawer) : **1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 7.Qg4**.",
+    "en": "Play Black (French, Winawer): **1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 7.Qg4**."
+   },
+   "hint": {
+    "fr": "Tes coups : e6, d5, Bb4, c5, Bxc3+, Ne7.",
+    "en": "Your moves: e6, d5, Bb4, c5, Bxc3+, Ne7."
+   },
+   "explain": {
+    "fr": "Les noirs ont brisé la structure blanche avec ...Bxc3+.",
+    "en": "Black broke White's structure with ...Bxc3+."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "e6",
+    "d4",
+    "d5",
+    "Nc3",
+    "Bb4",
+    "e5",
+    "c5",
+    "a3",
+    "Bxc3+",
+    "bxc3",
+    "Ne7",
+    "Qg4"
+   ]
+  },
+  {
+   "id": "bv-4",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Petroff) : **1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 d5 6.Bd3 Be7 7.O-O Nc6 8.Re1 Bg4**.",
+    "en": "Play Black (Petroff): **1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.d4 d5 6.Bd3 Be7 7.O-O Nc6 8.Re1 Bg4**."
+   },
+   "hint": {
+    "fr": "Tes coups : e5, Nf6, d6, Nxe4, d5, Be7, Nc6, Bg4.",
+    "en": "Your moves: e5, Nf6, d6, Nxe4, d5, Be7, Nc6, Bg4."
+   },
+   "explain": {
+    "fr": "La Petroff : les noirs ont répondu à la menace et le jeu est égal.",
+    "en": "The Petroff: Black has met the threat and the game is level."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "e5",
+    "Nf3",
+    "Nf6",
+    "Nxe5",
+    "d6",
+    "Nf3",
+    "Nxe4",
+    "d4",
+    "d5",
+    "Bd3",
+    "Be7",
+    "O-O",
+    "Nc6",
+    "Re1",
+    "Bg4"
+   ]
+  },
+  {
+   "id": "bv-5",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Dans la Winawer, quel est le but du coup ...Bb4 ?",
+    "en": "In the Winawer, what is the point of ...Bb4?"
+   },
+   "hint": {
+    "fr": "Le cavalier c3 défend le pion e4.",
+    "en": "The c3 knight defends the e4 pawn."
+   },
+   "explain": {
+    "fr": "Le fou clouant c3, les noirs menacent de doubler les pions blancs avec ...Bxc3+.",
+    "en": "With the bishop pinning c3, Black threatens to double White's pawns with ...Bxc3+."
+   },
+   "options": [
+    {
+     "fr": "Clouer le cavalier c3 pour affaiblir le contrôle de e4/d4",
+     "en": "Pin the c3 knight to weaken control of e4/d4"
+    },
+    {
+     "fr": "Attaquer f2",
+     "en": "Attack f2"
+    },
+    {
+     "fr": "Roquer",
+     "en": "Castle"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

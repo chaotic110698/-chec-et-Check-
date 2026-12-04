@@ -1,0 +1,104 @@
+{
+ "id": "kings-indian-black",
+ "side": "black",
+ "title": {
+  "fr": "Est-indienne (noirs)",
+  "en": "King's Indian (Black)"
+ },
+ "desc": {
+  "fr": "1.d4 Nf6 2.c4 g6 : laisser un grand centre puis l'attaquer.",
+  "en": "1.d4 Nf6 2.c4 g6: allow a big centre, then attack it."
+ },
+ "tree": [
+  {
+   "m": "d4",
+   "n": [
+    {
+     "m": "Nf6",
+     "n": [
+      {
+       "m": "c4",
+       "n": [
+        {
+         "m": "g6",
+         "c": {
+          "fr": "Le fou ira en g7 : il pèsera sur toute la grande diagonale.",
+          "en": "The bishop goes to g7: it will press on the whole long diagonal."
+         },
+         "n": [
+          {
+           "m": "Nc3",
+           "n": [
+            {
+             "m": "Bg7",
+             "n": [
+              {
+               "m": "e4",
+               "n": [
+                {
+                 "m": "d6",
+                 "n": [
+                  {
+                   "m": "Nf3",
+                   "n": [
+                    {
+                     "m": "O-O",
+                     "n": [
+                      {
+                       "m": "Be2",
+                       "n": [
+                        {
+                         "m": "e5",
+                         "c": {
+                          "fr": "...e5 attaque le centre blanc : le coup typique de l'Est-indienne.",
+                          "en": "...e5 attacks White's centre: the typical King's Indian move."
+                         },
+                         "n": [
+                          {
+                           "m": "O-O",
+                           "n": [
+                            {
+                             "m": "Nc6",
+                             "n": [
+                              {
+                               "m": "d5",
+                               "n": [
+                                {
+                                 "m": "Ne7"
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "fr": "Tu joues les noirs contre 1.d4.",
+  "en": "You play Black against 1.d4."
+ }
+}

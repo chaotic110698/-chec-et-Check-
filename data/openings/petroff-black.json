@@ -1,0 +1,104 @@
+{
+ "id": "petroff-black",
+ "side": "black",
+ "title": {
+  "fr": "Défense Petroff (noirs)",
+  "en": "Petroff Defense (Black)"
+ },
+ "desc": {
+  "fr": "1.e4 e5 2.Nf3 Nf6 : contre-attaquer au lieu de défendre e5.",
+  "en": "1.e4 e5 2.Nf3 Nf6: counterattack instead of defending e5."
+ },
+ "tree": [
+  {
+   "m": "e4",
+   "n": [
+    {
+     "m": "e5",
+     "n": [
+      {
+       "m": "Nf3",
+       "n": [
+        {
+         "m": "Nf6",
+         "c": {
+          "fr": "Au lieu de défendre e5, les noirs attaquent e4.",
+          "en": "Instead of defending e5, Black attacks e4."
+         },
+         "n": [
+          {
+           "m": "Nxe5",
+           "n": [
+            {
+             "m": "d6",
+             "c": {
+              "fr": "Ne reprends pas tout de suite en e4 : d6 chasse d'abord le cavalier. Sinon 3...Nxe4? 4.Qe2 tend un piège.",
+              "en": "Don't take on e4 at once: ...d6 first kicks the knight. Otherwise 3...Nxe4? 4.Qe2 sets a trap."
+             },
+             "n": [
+              {
+               "m": "Nf3",
+               "n": [
+                {
+                 "m": "Nxe4",
+                 "n": [
+                  {
+                   "m": "d4",
+                   "n": [
+                    {
+                     "m": "d5",
+                     "n": [
+                      {
+                       "m": "Bd3",
+                       "n": [
+                        {
+                         "m": "Be7",
+                         "n": [
+                          {
+                           "m": "O-O",
+                           "n": [
+                            {
+                             "m": "Nc6",
+                             "n": [
+                              {
+                               "m": "Re1",
+                               "n": [
+                                {
+                                 "m": "Bg4"
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "fr": "Tu joues les noirs contre 1.e4 e5.",
+  "en": "You play Black against 1.e4 e5."
+ }
+}

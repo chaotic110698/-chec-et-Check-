@@ -1,0 +1,350 @@
+{
+ "id": "quiz",
+ "level": 4,
+ "title": {
+  "fr": "Quiz du niveau 4",
+  "en": "Level 4 quiz"
+ },
+ "intro": {
+  "fr": "12 questions sur les ouvertures et la construction d'un répertoire. Il faut au moins 9 bonnes réponses. Pas d'indice.",
+  "en": "12 questions on openings and building a repertoire. You need at least 9 correct answers. No hints."
+ },
+ "pass": 0.75,
+ "exercises": [
+  {
+   "id": "q4-1",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quelle réponse noire à 1.e4 laisse le fou c8 sortir avant ...e6 ?",
+    "en": "Which Black reply to 1.e4 lets the c8 bishop out before ...e6?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Dans la Caro-Kann, ...c6 laisse la diagonale du fou ouverte.",
+    "en": "In the Caro-Kann, ...c6 leaves the bishop's diagonal open."
+   },
+   "options": [
+    {
+     "fr": "Caro-Kann",
+     "en": "Caro-Kann"
+    },
+    {
+     "fr": "Française",
+     "en": "French"
+    },
+    {
+     "fr": "Sicilienne",
+     "en": "Sicilian"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-2",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quelle est l'attaque classique des blancs contre le Dragon ?",
+    "en": "What is White's classical attack against the Dragon?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Be3, f3, Qd2, O-O-O et h4-h5.",
+    "en": "Be3, f3, Qd2, O-O-O and h4-h5."
+   },
+   "options": [
+    {
+     "fr": "L'attaque yougoslave",
+     "en": "The Yugoslav Attack"
+    },
+    {
+     "fr": "Le gambit du roi",
+     "en": "The King's Gambit"
+    },
+    {
+     "fr": "Le système de Londres",
+     "en": "The London System"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-3",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Après 1.e4 e5 2.Nf3 Nf6 3.Nxe5, quel est le bon coup noir ?",
+    "en": "After 1.e4 e5 2.Nf3 Nf6 3.Nxe5, which is Black's good move?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "3...Nxe4? 4.Qe2 est un piège pour les noirs.",
+    "en": "3...Nxe4? 4.Qe2 is a trap for Black."
+   },
+   "options": [
+    {
+     "fr": "3...d6",
+     "en": "3...d6"
+    },
+    {
+     "fr": "3...Nxe4",
+     "en": "3...Nxe4"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Qu'est-ce que le mur de Berlin ?",
+    "en": "What is the Berlin Wall?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "3...Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+.",
+    "en": "3...Nf6 4.O-O Nxe4 5.d4 Nd6 6.Bxc6 dxc6 7.dxe5 Nf5 8.Qxd8+."
+   },
+   "options": [
+    {
+     "fr": "Une défense espagnole menant à un échange des dames rapide",
+     "en": "A Spanish defense leading to an early queen trade"
+    },
+    {
+     "fr": "Une attaque contre le Dragon",
+     "en": "An attack against the Dragon"
+    },
+    {
+     "fr": "Un piège dans la Slave",
+     "en": "A trap in the Slav"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-5",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quel but a a4 dans la Slave (1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4) ?",
+    "en": "What is the aim of a4 in the Slav?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Les noirs voudraient garder le pion c4 avec ...b5.",
+    "en": "Black would like to keep the c4 pawn with ...b5."
+   },
+   "options": [
+    {
+     "fr": "Empêcher ...b5",
+     "en": "Stop ...b5"
+    },
+    {
+     "fr": "Attaquer le roi",
+     "en": "Attack the king"
+    },
+    {
+     "fr": "Défendre e4",
+     "en": "Defend e4"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-6",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Dans la Nimzo-indienne, que fait ...Bb4 ?",
+    "en": "In the Nimzo-Indian, what does ...Bb4 do?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Le fou contrôle e4 et peut doubler les pions c.",
+    "en": "The bishop controls e4 and can double the c-pawns."
+   },
+   "options": [
+    {
+     "fr": "Cloue le cavalier c3",
+     "en": "Pins the c3 knight"
+    },
+    {
+     "fr": "Attaque f2",
+     "en": "Attacks f2"
+    },
+    {
+     "fr": "Prépare le roque long",
+     "en": "Prepares long castling"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-7",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Que signifie « Est-indienne » pour les noirs ?",
+    "en": "What does the King's Indian mean for Black?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "...g6, ...Bg7, ...d6 puis ...e5.",
+    "en": "...g6, ...Bg7, ...d6 then ...e5."
+   },
+   "options": [
+    {
+     "fr": "Laisser un grand centre puis l'attaquer",
+     "en": "Let White build a big centre then attack it"
+    },
+    {
+     "fr": "Imiter chaque coup blanc",
+     "en": "Copy every white move"
+    },
+    {
+     "fr": "Jouer tout de suite 1...e5",
+     "en": "Play 1...e5 at once"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-8",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Pourquoi un répertoire doit-il être petit et cohérent ?",
+    "en": "Why should a repertoire be small and consistent?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Mieux vaut peu mais bien.",
+    "en": "Better few but well."
+   },
+   "options": [
+    {
+     "fr": "Pour le comprendre et le maîtriser",
+     "en": "To understand and master it"
+    },
+    {
+     "fr": "Parce qu'il y a peu de coups légaux",
+     "en": "Because there are few legal moves"
+    },
+    {
+     "fr": "Parce que c'est obligatoire",
+     "en": "Because it's mandatory"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "q4-l1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Espagnole fermée) : **1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3**.",
+    "en": "Play White (Closed Spanish): **1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3**."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Le fou se retire en b3 : il garde la diagonale a2-g8.",
+    "en": "The bishop retreats to b3: it keeps the a2-g8 diagonal."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5",
+    "a6",
+    "Ba4",
+    "Nf6",
+    "O-O",
+    "Be7",
+    "Re1",
+    "b5",
+    "Bb3"
+   ]
+  },
+  {
+   "id": "q4-l2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Dragon) : **1...c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6**.",
+    "en": "Play Black (Dragon): **1...c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6**."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "...g6 prépare le fianchetto en g7.",
+    "en": "...g6 prepares the fianchetto on g7."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "c5",
+    "Nf3",
+    "d6",
+    "d4",
+    "cxd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "g6"
+   ]
+  },
+  {
+   "id": "q4-l3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Slave) : **1...d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5**.",
+    "en": "Play Black (Slav): **1...d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5**."
+   },
+   "hint": null,
+   "explain": {
+    "fr": "Le fou sort avant ...e6.",
+    "en": "The bishop comes out before ...e6."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "d5",
+    "c4",
+    "c6",
+    "Nf3",
+    "Nf6",
+    "Nc3",
+    "dxc4",
+    "a4",
+    "Bf5"
+   ]
+  },
+  {
+   "id": "q4-9",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Dans le mode Répertoire, quelle ligne revient le plus vite ?",
+    "en": "In Repertoire mode, which line comes back soonest?"
+   },
+   "hint": null,
+   "explain": {
+    "fr": "On révise ce qu'on oublie.",
+    "en": "You review what you forget."
+   },
+   "options": [
+    {
+     "fr": "Celle que tu as ratée",
+     "en": "The one you missed"
+    },
+    {
+     "fr": "Celle que tu as réussie sans faute",
+     "en": "The one you got right with no mistakes"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

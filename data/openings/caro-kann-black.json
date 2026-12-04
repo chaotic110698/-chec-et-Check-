@@ -1,0 +1,180 @@
+{
+ "id": "caro-kann-black",
+ "side": "black",
+ "title": {
+  "fr": "Caro-Kann (noirs)",
+  "en": "Caro-Kann (Black)"
+ },
+ "desc": {
+  "fr": "1.e4 c6 : une défense solide où le fou c8 reste libre.",
+  "en": "1.e4 c6: a solid defense where the c8 bishop stays free."
+ },
+ "tree": [
+  {
+   "m": "e4",
+   "n": [
+    {
+     "m": "c6",
+     "n": [
+      {
+       "m": "d4",
+       "n": [
+        {
+         "m": "d5",
+         "n": [
+          {
+           "m": "Nc3",
+           "n": [
+            {
+             "m": "dxe4",
+             "n": [
+              {
+               "m": "Nxe4",
+               "n": [
+                {
+                 "m": "Bf5",
+                 "c": {
+                  "fr": "Le fou sort avant ...e6 : l'idée de la Caro-Kann.",
+                  "en": "The bishop comes out before ...e6: the idea of the Caro-Kann."
+                 },
+                 "n": [
+                  {
+                   "m": "Ng3",
+                   "n": [
+                    {
+                     "m": "Bg6",
+                     "n": [
+                      {
+                       "m": "h4",
+                       "n": [
+                        {
+                         "m": "h6",
+                         "n": [
+                          {
+                           "m": "Nf3",
+                           "n": [
+                            {
+                             "m": "Nd7",
+                             "n": [
+                              {
+                               "m": "h5",
+                               "n": [
+                                {
+                                 "m": "Bh7",
+                                 "n": [
+                                  {
+                                   "m": "Bd3",
+                                   "n": [
+                                    {
+                                     "m": "Bxd3",
+                                     "n": [
+                                      {
+                                       "m": "Qxd3",
+                                       "n": [
+                                        {
+                                         "m": "e6"
+                                        }
+                                       ]
+                                      }
+                                     ]
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "m": "e5",
+           "n": [
+            {
+             "m": "Bf5",
+             "c": {
+              "fr": "Variante d'avance : le fou reste actif hors de la chaîne.",
+              "en": "Advance variation: the bishop stays active outside the chain."
+             },
+             "n": [
+              {
+               "m": "Nf3",
+               "n": [
+                {
+                 "m": "e6",
+                 "n": [
+                  {
+                   "m": "Be2",
+                   "n": [
+                    {
+                     "m": "c5"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "m": "exd5",
+           "n": [
+            {
+             "m": "cxd5",
+             "n": [
+              {
+               "m": "c4",
+               "n": [
+                {
+                 "m": "Nf6",
+                 "n": [
+                  {
+                   "m": "Nc3",
+                   "n": [
+                    {
+                     "m": "e6"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "fr": "Tu joues les noirs contre 1.e4.",
+  "en": "You play Black against 1.e4."
+ }
+}

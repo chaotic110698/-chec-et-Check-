@@ -181,8 +181,8 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.screenshot({ path: `${shots}/quiz-result.png` });
 
   // ---- Phase 2: level 2 lessons (puzzle exercises), puzzle trainer, play vs engine, analysis ----
-  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true, 3: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
-  for (const li of [1, 2]) for (const id of levels[li].lessons) {
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('chessLearn.v1') || '{}'); s.lang = 'fr'; s.unlocked = { 2: true, 3: true, 4: true }; localStorage.setItem('chessLearn.v1', JSON.stringify(s)); });
+  for (const li of [1, 2, 3]) for (const id of levels[li].lessons) {
     await page.goto(base + `lesson.html?l=${li + 1}&id=${id}`);
     await page.waitForSelector('.exercises .ex-prompt');
     for (;;) {
@@ -192,7 +192,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
       if (await page.locator('.exercises h2').count()) break;
     }
   }
-  check(true, `walked through all level-2 and level-3 lessons`);
+  check(true, `walked through all level-2, 3 and 4 lessons`);
   // solve one puzzle exercise for real, by playing the scripted moves
   await page.goto(base + 'lesson.html?l=2&id=mate1');
   await page.waitForSelector('.exercises .ex-prompt'); await page.waitForTimeout(900);
@@ -237,6 +237,30 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   check((await page.locator('.analysis .stat').count()) === 3, 'play: post-game analysis shown');
   await page.screenshot({ path: `${shots}/play-analysis.png`, fullPage: true });
 
+  // Opening repertoire: list, explorer and one training line played to the end
+  await page.goto(base + 'repertoire.html');
+  await page.waitForSelector('.card');
+  check((await page.locator('.card').count()) >= 10, 'repertoire: opening cards listed');
+  await page.goto(base + 'repertoire.html?o=italian-white');
+  await page.waitForSelector('.board-wrap');
+  await page.locator('.ex-actions .btn.primary').first().click();
+  check((await page.locator('.movelist span').count()) === 1, 'repertoire: explorer plays a move');
+  await page.click('button[data-k=train]'); await page.waitForTimeout(1200);
+  const finished = await page.evaluate(async () => {
+    const d = await (await fetch('data/openings/italian-white.json')).json();
+    const b = document.querySelector('.board-wrap').__board;
+    const lines = []; const go = (ns, a) => ns.forEach((n) => { const x = [...a, n.m]; if (n.n) go(n.n, x); else lines.push(x); }); go(d.tree, []);
+    const norm = (m) => m.replace(/[+#]/g, '');
+    for (let g = 0; g < 60; g++) {
+      await new Promise((r) => setTimeout(r, 650));
+      if (document.querySelector('.ex-actions .btn.primary')) return true;
+      const hst = b.chess.history(); const cand = lines.find((l) => hst.every((m, i) => l[i] === m));
+      if (cand && hst.length < cand.length && b.chess.turn() === 'w') { const m = b.chess.moves({ verbose: true }).find((x) => norm(x.san) === norm(cand[hst.length])); b.cg.selectSquare(m.from); b.cg.selectSquare(m.to); }
+    }
+    return false;
+  });
+  check(finished, 'repertoire: a training line completes');
+
   // Offline
   await page.goto(base + 'index.html');
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -258,6 +282,9 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.goto(base + 'puzzles.html');
   await page.waitForSelector('.board-wrap', { timeout: 8000 });
   check(true, 'offline: puzzles load');
+  await page.goto(base + 'repertoire.html?o=caro-kann-black');
+  await page.waitForSelector('.board-wrap', { timeout: 8000 });
+  check(true, 'offline: repertoire loads');
   await ctx.setOffline(false);
 
   check(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

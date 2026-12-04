@@ -1,0 +1,217 @@
+{
+ "id": "d4-white",
+ "level": 4,
+ "title": {
+  "fr": "Avec les blancs : 1.d4 d5 2.c4",
+  "en": "As White: 1.d4 d5 2.c4"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Avec **1.d4 d5 2.c4**, les blancs attaquent le centre noir. Selon la réponse :\n\n- **2...e6 (Gambit dame refusé)** : développement classique Nc3, Bg5, e3, Nf3. Contre ...h6 7.Bh4 b6 (**Tartakower**), le jeu est riche.\n- **2...dxc4 (Gambit accepté)** : les blancs reprennent le pion avec Bxc4 et ont le centre.\n- **2...c6 (Slave)** : on joue Nf3, Nc3, puis a4 pour empêcher ...b5.",
+    "en": "With **1.d4 d5 2.c4**, White attacks Black's centre. Depending on the reply:\n\n- **2...e6 (Queen's Gambit Declined)**: classical development Nc3, Bg5, e3, Nf3. Against ...h6 7.Bh4 b6 (**Tartakower**), the play is rich.\n- **2...dxc4 (Accepted)**: White regains the pawn with Bxc4 and holds the centre.\n- **2...c6 (Slav)**: play Nf3, Nc3, then a4 to stop ...b5."
+   },
+   "board": {
+    "moves": [
+     "d4",
+     "d5",
+     "c4",
+     "e6",
+     "Nc3",
+     "Nf6",
+     "Bg5",
+     "Be7",
+     "e3",
+     "O-O",
+     "Nf3",
+     "h6",
+     "Bh4",
+     "b6"
+    ],
+    "caption": {
+     "fr": "La Tartakower : les noirs jouent b6 pour fianchetter le fou en b7.",
+     "en": "The Tartakower: Black plays b6 to fianchetto the bishop on b7."
+    }
+   }
+  },
+  {
+   "text": {
+    "fr": "**Idée clé** : dans toutes ces lignes, les blancs cherchent un petit avantage d'espace et de développement, puis jouent sur la colonne c ou en avançant e4 au bon moment.",
+    "en": "**Key idea**: in all these lines, White seeks a small space and development edge, then plays on the c-file or pushes e4 at the right moment."
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "dw-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (QGD Tartakower) : **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6**.",
+    "en": "Play White (QGD Tartakower): **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6**."
+   },
+   "hint": {
+    "fr": "Tes coups : d4, c4, Nc3, Bg5, e3, Nf3, Bh4.",
+    "en": "Your moves: d4, c4, Nc3, Bg5, e3, Nf3, Bh4."
+   },
+   "explain": {
+    "fr": "Les noirs ont fianchetté le fou ; les blancs ont un petit avantage d'espace.",
+    "en": "Black fianchettoed the bishop; White has a small space edge."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Be7",
+    "e3",
+    "O-O",
+    "Nf3",
+    "h6",
+    "Bh4",
+    "b6"
+   ]
+  },
+  {
+   "id": "dw-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (QGD, ligne principale) : **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5**.",
+    "en": "Play White (QGD, main line): **1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3 dxc4 9.Bxc4 Nd5**."
+   },
+   "hint": {
+    "fr": "Tes coups : d4, c4, Nc3, Bg5, e3, Nf3, Rc1, Bd3, Bxc4.",
+    "en": "Your moves: d4, c4, Nc3, Bg5, e3, Nf3, Rc1, Bd3, Bxc4."
+   },
+   "explain": {
+    "fr": "Les blancs ont repris le pion c4 avec le fou : développement actif.",
+    "en": "White regained the c4 pawn with the bishop: active development."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Be7",
+    "e3",
+    "O-O",
+    "Nf3",
+    "Nbd7",
+    "Rc1",
+    "c6",
+    "Bd3",
+    "dxc4",
+    "Bxc4",
+    "Nd5"
+   ]
+  },
+  {
+   "id": "dw-3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Gambit dame accepté) : **1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 e6 5.Bxc4 c5 6.O-O a6**.",
+    "en": "Play White (Queen's Gambit Accepted): **1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 e6 5.Bxc4 c5 6.O-O a6**."
+   },
+   "hint": {
+    "fr": "Tes coups : d4, c4, Nf3, e3, Bxc4, O-O.",
+    "en": "Your moves: d4, c4, Nf3, e3, Bxc4, O-O."
+   },
+   "explain": {
+    "fr": "Gambit accepté : les blancs ont repris le pion et tiennent le centre.",
+    "en": "Accepted: White regained the pawn and holds the centre."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "dxc4",
+    "Nf3",
+    "Nf6",
+    "e3",
+    "e6",
+    "Bxc4",
+    "c5",
+    "O-O",
+    "a6"
+   ]
+  },
+  {
+   "id": "dw-4",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les blancs (Slave) : **1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O**.",
+    "en": "Play White (Slav): **1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O**."
+   },
+   "hint": {
+    "fr": "Tes coups : d4, c4, Nf3, Nc3, a4, e3, Bxc4, O-O.",
+    "en": "Your moves: d4, c4, Nf3, Nc3, a4, e3, Bxc4, O-O."
+   },
+   "explain": {
+    "fr": "Contre la Slave, a4 empêche ...b5 et les blancs reprennent en c4.",
+    "en": "Against the Slav, a4 stops ...b5 and White retakes on c4."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "c6",
+    "Nf3",
+    "Nf6",
+    "Nc3",
+    "dxc4",
+    "a4",
+    "Bf5",
+    "e3",
+    "e6",
+    "Bxc4",
+    "Bb4",
+    "O-O"
+   ]
+  },
+  {
+   "id": "dw-5",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Pourquoi joue-t-on a4 dans la Slave après 4...dxc4 ?",
+    "en": "Why do you play a4 in the Slav after 4...dxc4?"
+   },
+   "hint": {
+    "fr": "Les noirs voudraient garder le pion c4.",
+    "en": "Black would like to keep the c4 pawn."
+   },
+   "explain": {
+    "fr": "a4 interdit ...b5 : les blancs récupèrent facilement le pion c4.",
+    "en": "a4 prevents ...b5: White easily regains the c4 pawn."
+   },
+   "options": [
+    {
+     "fr": "Pour empêcher ...b5 qui défendrait le pion c4",
+     "en": "To stop ...b5, which would defend the c4 pawn"
+    },
+    {
+     "fr": "Pour roquer",
+     "en": "To castle"
+    },
+    {
+     "fr": "Pour attaquer le roi",
+     "en": "To attack the king"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

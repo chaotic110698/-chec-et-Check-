@@ -1,0 +1,167 @@
+{
+ "id": "italian-white",
+ "side": "white",
+ "title": {
+  "fr": "Italienne (blancs)",
+  "en": "Italian (White)"
+ },
+ "desc": {
+  "fr": "1.e4 e5 2.Nf3 Nc6 3.Bc4 : développer vite et viser f7.",
+  "en": "1.e4 e5 2.Nf3 Nc6 3.Bc4: develop quickly and aim at f7."
+ },
+ "tree": [
+  {
+   "m": "e4",
+   "n": [
+    {
+     "m": "e5",
+     "n": [
+      {
+       "m": "Nf3",
+       "n": [
+        {
+         "m": "Nc6",
+         "n": [
+          {
+           "m": "Bc4",
+           "c": {
+            "fr": "Le fou vise f7, le point faible noir.",
+            "en": "The bishop aims at f7, Black's weak point."
+           },
+           "n": [
+            {
+             "m": "Bc5",
+             "n": [
+              {
+               "m": "c3",
+               "c": {
+                "fr": "c3 prépare d4 pour un grand centre.",
+                "en": "c3 prepares d4 for a big centre."
+               },
+               "n": [
+                {
+                 "m": "Nf6",
+                 "n": [
+                  {
+                   "m": "d4",
+                   "n": [
+                    {
+                     "m": "exd4",
+                     "n": [
+                      {
+                       "m": "cxd4",
+                       "n": [
+                        {
+                         "m": "Bb4+",
+                         "n": [
+                          {
+                           "m": "Bd2",
+                           "n": [
+                            {
+                             "m": "Bxd2+",
+                             "n": [
+                              {
+                               "m": "Nbxd2",
+                               "n": [
+                                {
+                                 "m": "d5"
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "Ng5",
+               "c": {
+                "fr": "Deux Cavaliers : la menace sur f7 est immédiate.",
+                "en": "Two Knights: the threat on f7 is immediate."
+               },
+               "n": [
+                {
+                 "m": "d5",
+                 "n": [
+                  {
+                   "m": "exd5",
+                   "n": [
+                    {
+                     "m": "Na5",
+                     "n": [
+                      {
+                       "m": "Bb5+",
+                       "n": [
+                        {
+                         "m": "c6",
+                         "n": [
+                          {
+                           "m": "dxc6",
+                           "n": [
+                            {
+                             "m": "bxc6",
+                             "n": [
+                              {
+                               "m": "Be2",
+                               "n": [
+                                {
+                                 "m": "h6",
+                                 "n": [
+                                  {
+                                   "m": "Nf3",
+                                   "n": [
+                                    {
+                                     "m": "e4"
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

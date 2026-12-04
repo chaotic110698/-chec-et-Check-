@@ -7,7 +7,7 @@ Site statique **bilingue (FR/EN)** pour apprendre les échecs de zéro jusqu'au 
 ## État d'avancement
 - ✅ **Phase 1** : socle (i18n, plateau, hub, lexique, PWA, déploiement) + **niveau 1 « Les bases »** (17 leçons + quiz).
 - ✅ **Phase 2** : **niveau 2 « Tactique »** (12 leçons + quiz), **puzzles Lichess** (34 thèmes, niveau adaptatif), **jouer contre Stockfish** (10 niveaux, annuler, analyse de la partie).
-- ⏳ Phase 3 : niveaux 3 à 6, mode répertoire d'ouvertures.
+- 🔄 **Phase 3** (en cours) : ✅ niveau 3 (finales + ouvertures de base), ✅ niveau 4 (ouvertures sérieuses) + **mode Répertoire** (arbres, entraînement, répétition espacée) ; ⏳ niveaux 5 (stratégie) et 6 (avancé).
 
 ## Publier sur GitHub Pages (une seule fois)
 1. Fusionner la branche de travail dans `main` (via une Pull Request).

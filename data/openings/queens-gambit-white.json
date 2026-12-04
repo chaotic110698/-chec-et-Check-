@@ -1,0 +1,228 @@
+{
+ "id": "queens-gambit-white",
+ "side": "white",
+ "title": {
+  "fr": "Gambit dame (blancs)",
+  "en": "Queen's Gambit (White)"
+ },
+ "desc": {
+  "fr": "1.d4 d5 2.c4 : attaquer le centre noir avec le pion c.",
+  "en": "1.d4 d5 2.c4: attack Black's centre with the c-pawn."
+ },
+ "tree": [
+  {
+   "m": "d4",
+   "n": [
+    {
+     "m": "d5",
+     "n": [
+      {
+       "m": "c4",
+       "c": {
+        "fr": "Ce n'est pas un vrai gambit : si dxc4, les blancs reprennent le pion.",
+        "en": "Not a real gambit: after dxc4, White regains the pawn."
+       },
+       "n": [
+        {
+         "m": "e6",
+         "n": [
+          {
+           "m": "Nc3",
+           "n": [
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "Bg5",
+               "c": {
+                "fr": "Le fou clouera le cavalier f6 qui défend d5.",
+                "en": "The bishop pins the f6 knight that defends d5."
+               },
+               "n": [
+                {
+                 "m": "Be7",
+                 "n": [
+                  {
+                   "m": "e3",
+                   "n": [
+                    {
+                     "m": "O-O",
+                     "n": [
+                      {
+                       "m": "Nf3",
+                       "n": [
+                        {
+                         "m": "h6",
+                         "n": [
+                          {
+                           "m": "Bh4",
+                           "n": [
+                            {
+                             "m": "b6"
+                            }
+                           ]
+                          }
+                         ]
+                        },
+                        {
+                         "m": "Nbd7",
+                         "n": [
+                          {
+                           "m": "Rc1",
+                           "n": [
+                            {
+                             "m": "c6",
+                             "n": [
+                              {
+                               "m": "Bd3",
+                               "n": [
+                                {
+                                 "m": "dxc4",
+                                 "n": [
+                                  {
+                                   "m": "Bxc4",
+                                   "n": [
+                                    {
+                                     "m": "Nd5"
+                                    }
+                                   ]
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "m": "dxc4",
+         "n": [
+          {
+           "m": "Nf3",
+           "n": [
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "e3",
+               "n": [
+                {
+                 "m": "e6",
+                 "n": [
+                  {
+                   "m": "Bxc4",
+                   "n": [
+                    {
+                     "m": "c5",
+                     "n": [
+                      {
+                       "m": "O-O",
+                       "n": [
+                        {
+                         "m": "a6"
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "m": "c6",
+         "n": [
+          {
+           "m": "Nf3",
+           "n": [
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "Nc3",
+               "n": [
+                {
+                 "m": "dxc4",
+                 "n": [
+                  {
+                   "m": "a4",
+                   "c": {
+                    "fr": "a4 empêche ...b5 et permet de récupérer le pion c4.",
+                    "en": "a4 stops ...b5 and lets White win back the c4 pawn."
+                   },
+                   "n": [
+                    {
+                     "m": "Bf5",
+                     "n": [
+                      {
+                       "m": "e3",
+                       "n": [
+                        {
+                         "m": "e6",
+                         "n": [
+                          {
+                           "m": "Bxc4",
+                           "n": [
+                            {
+                             "m": "Bb4",
+                             "n": [
+                              {
+                               "m": "O-O"
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

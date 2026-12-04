@@ -4,12 +4,14 @@ const fresh = () => ({
   v: 1, lang: null, theme: 'auto', sound: false,
   lessons: {}, exercises: {}, quizzes: {}, unlocked: {}, activity: {}, tags: {},
   puzzle: { rating: 800, solved: 0, failed: 0, seen: [] },
+  rep: {},
 });
 let state = fresh();
 try {
   const raw = localStorage.getItem(KEY);
   if (raw) state = Object.assign(fresh(), JSON.parse(raw));
   if (!state.puzzle) state.puzzle = fresh().puzzle;
+  if (!state.rep) state.rep = {};
 } catch (e) { /* storage unavailable: memory only */ }
 
 export const get = () => state;
@@ -35,6 +37,23 @@ export function recordExercise(lessonId, exId, tag, ok, firstTry) {
   bump();
   save();
 }
+// Opening repertoire: Leitner boxes per line. rep[openingId][lineKey] = { box, due } (due = day number).
+const DAY = 86400000;
+export const REP_INTERVALS = [0, 1, 3, 7, 14, 30];
+export const dayNumber = () => Math.floor(Date.now() / DAY);
+export function repLine(openingId, key) {
+  return (state.rep[openingId] && state.rep[openingId][key]) || { box: 0, due: 0, seen: 0 };
+}
+export function repRecord(openingId, key, ok) {
+  const r = repLine(openingId, key);
+  r.box = ok ? Math.min(REP_INTERVALS.length - 1, r.box + 1) : 0;
+  r.due = dayNumber() + REP_INTERVALS[r.box];
+  r.seen = (r.seen || 0) + 1;
+  (state.rep[openingId] ||= {})[key] = r;
+  bump();
+  save();
+}
+
 // Puzzle trainer: Elo-like rating, per-theme weak points (tag "puzzle:<theme>").
 export function recordPuzzle(id, theme, puzzleRating, ok) {
   const p = state.puzzle;
@@ -87,6 +106,7 @@ export function importJSON(text) {
   }
   state = Object.assign(fresh(), data);
   if (!state.puzzle) state.puzzle = fresh().puzzle;
+  if (!state.rep) state.rep = {};
   save();
 }
 export function resetAll() { state = fresh(); save(); }

@@ -1,0 +1,205 @@
+{
+ "id": "black-vs-d4",
+ "level": 4,
+ "title": {
+  "fr": "Avec les noirs : contrer 1.d4",
+  "en": "As Black: facing 1.d4"
+ },
+ "sections": [
+  {
+   "text": {
+    "fr": "Trois systèmes fiables contre 1.d4 (choisis-en **un**) :\n\n- **Défense slave** (1...d5 2.c4 c6) : solide, le fou c8 sort ensuite en f5.\n- **Nimzo-indienne** (1...Nf6 2.c4 e6 3.Nc3 Bb4) : le fou clouera le cavalier c3, les noirs contrôlent e4 sans occuper le centre avec des pions.\n- **Est-indienne** (1...Nf6 2.c4 g6) : les noirs laissent un grand centre aux blancs puis l'attaquent avec ...e5 ou ...c5.",
+    "en": "Three reliable systems against 1.d4 (choose **one**):\n\n- **Slav Defense** (1...d5 2.c4 c6): solid, the c8 bishop then comes out to f5.\n- **Nimzo-Indian** (1...Nf6 2.c4 e6 3.Nc3 Bb4): the bishop pins the c3 knight, Black controls e4 without occupying the centre with pawns.\n- **King's Indian** (1...Nf6 2.c4 g6): Black lets White build a big centre then attacks it with ...e5 or ...c5."
+   },
+   "board": {
+    "moves": [
+     "d4",
+     "Nf6",
+     "c4",
+     "e6",
+     "Nc3",
+     "Bb4",
+     "e3",
+     "O-O",
+     "Bd3",
+     "d5",
+     "Nf3",
+     "c5",
+     "O-O",
+     "Nc6"
+    ],
+    "caption": {
+     "fr": "La Nimzo-indienne : e3 et Bd3 solides, les noirs obtiennent ...d5 et ...c5.",
+     "en": "The Nimzo-Indian: e3 and Bd3 are solid, Black gets ...d5 and ...c5."
+    }
+   }
+  }
+ ],
+ "exercises": [
+  {
+   "id": "bd-1",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Slave) : **1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4**.",
+    "en": "Play Black (Slav): **1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4**."
+   },
+   "hint": {
+    "fr": "Tes coups : d5, c6, Nf6, dxc4, Bf5, e6, Bb4.",
+    "en": "Your moves: d5, c6, Nf6, dxc4, Bf5, e6, Bb4."
+   },
+   "explain": {
+    "fr": "Les noirs ont développé le fou en f5 avant e6 : l'idée de la Slave.",
+    "en": "Black developed the bishop on f5 before e6: the idea of the Slav."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "d5",
+    "c4",
+    "c6",
+    "Nf3",
+    "Nf6",
+    "Nc3",
+    "dxc4",
+    "a4",
+    "Bf5",
+    "e3",
+    "e6",
+    "Bxc4",
+    "Bb4"
+   ]
+  },
+  {
+   "id": "bd-2",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Nimzo-indienne) : **1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O Nc6**.",
+    "en": "Play Black (Nimzo-Indian): **1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O Nc6**."
+   },
+   "hint": {
+    "fr": "Tes coups : Nf6, e6, Bb4, O-O, d5, c5, Nc6.",
+    "en": "Your moves: Nf6, e6, Bb4, O-O, d5, c5, Nc6."
+   },
+   "explain": {
+    "fr": "Les noirs ont obtenu un jeu égal avec ...d5 et ...c5.",
+    "en": "Black has equal play with ...d5 and ...c5."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "Nf6",
+    "c4",
+    "e6",
+    "Nc3",
+    "Bb4",
+    "e3",
+    "O-O",
+    "Bd3",
+    "d5",
+    "Nf3",
+    "c5",
+    "O-O",
+    "Nc6"
+   ]
+  },
+  {
+   "id": "bd-3",
+   "type": "line",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Joue les noirs (Est-indienne) : **1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7**.",
+    "en": "Play Black (King's Indian): **1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7**."
+   },
+   "hint": {
+    "fr": "Tes coups : Nf6, g6, Bg7, d6, O-O, e5, Nc6, Ne7.",
+    "en": "Your moves: Nf6, g6, Bg7, d6, O-O, e5, Nc6, Ne7."
+   },
+   "explain": {
+    "fr": "Les noirs vont attaquer sur l'aile roi après ...f5 ; les blancs jouent sur l'aile dame.",
+    "en": "Black will attack on the kingside with ...f5; White plays on the queenside."
+   },
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "line": [
+    "Nf6",
+    "c4",
+    "g6",
+    "Nc3",
+    "Bg7",
+    "e4",
+    "d6",
+    "Nf3",
+    "O-O",
+    "Be2",
+    "e5",
+    "O-O",
+    "Nc6",
+    "d5",
+    "Ne7"
+   ]
+  },
+  {
+   "id": "bd-4",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quelle idée caractérise l'Est-indienne ?",
+    "en": "What idea characterises the King's Indian?"
+   },
+   "hint": {
+    "fr": "Les noirs « laissent faire » au début.",
+    "en": "Black \"lets it happen\" at first."
+   },
+   "explain": {
+    "fr": "Le fou g7 et les pions ...e5 / ...f5 contre-attaquent le centre blanc.",
+    "en": "The g7 bishop and the ...e5 / ...f5 pawns counterattack White's centre."
+   },
+   "options": [
+    {
+     "fr": "Laisser un grand centre aux blancs puis l'attaquer",
+     "en": "Let White build a big centre then attack it"
+    },
+    {
+     "fr": "Échanger toutes les dames",
+     "en": "Trade all queens"
+    },
+    {
+     "fr": "Jouer 1...e5 d'emblée",
+     "en": "Play 1...e5 at once"
+    }
+   ],
+   "answer": 0
+  },
+  {
+   "id": "bd-5",
+   "type": "mc",
+   "tag": "repertoire",
+   "prompt": {
+    "fr": "Quel est le point fort de la Nimzo-indienne ?",
+    "en": "What is the strength of the Nimzo-Indian?"
+   },
+   "hint": {
+    "fr": "Pense à la case e4.",
+    "en": "Think of the e4 square."
+   },
+   "explain": {
+    "fr": "Le fou b4 gêne le centre blanc et peut doubler les pions c3-c2.",
+    "en": "The b4 bishop hampers White's centre and can double the c-pawns."
+   },
+   "options": [
+    {
+     "fr": "Le fou b4 cloue c3 et contrôle e4",
+     "en": "The b4 bishop pins c3 and controls e4"
+    },
+    {
+     "fr": "Elle gagne un pion",
+     "en": "It wins a pawn"
+    },
+    {
+     "fr": "Elle évite toute théorie",
+     "en": "It avoids all theory"
+    }
+   ],
+   "answer": 0
+  }
+ ]
+}

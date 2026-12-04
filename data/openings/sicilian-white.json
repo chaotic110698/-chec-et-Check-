@@ -1,0 +1,205 @@
+{
+ "id": "sicilian-white",
+ "side": "white",
+ "title": {
+  "fr": "Sicilienne (blancs)",
+  "en": "Sicilian (White)"
+ },
+ "desc": {
+  "fr": "1.e4 c5 2.Nf3 : la Sicilienne ouverte, avec trois schémas selon la réponse noire.",
+  "en": "1.e4 c5 2.Nf3: the Open Sicilian, with three schemes depending on Black's reply."
+ },
+ "tree": [
+  {
+   "m": "e4",
+   "n": [
+    {
+     "m": "c5",
+     "n": [
+      {
+       "m": "Nf3",
+       "n": [
+        {
+         "m": "d6",
+         "n": [
+          {
+           "m": "d4",
+           "n": [
+            {
+             "m": "cxd4",
+             "n": [
+              {
+               "m": "Nxd4",
+               "n": [
+                {
+                 "m": "Nf6",
+                 "n": [
+                  {
+                   "m": "Nc3",
+                   "n": [
+                    {
+                     "m": "a6",
+                     "n": [
+                      {
+                       "m": "Be3",
+                       "c": {
+                        "fr": "L'attaque anglaise contre la Najdorf : Be3, f3, Qd2, O-O-O.",
+                        "en": "The English Attack against the Najdorf: Be3, f3, Qd2, O-O-O."
+                       },
+                       "n": [
+                        {
+                         "m": "e5",
+                         "n": [
+                          {
+                           "m": "Nb3",
+                           "n": [
+                            {
+                             "m": "Be6",
+                             "n": [
+                              {
+                               "m": "f3"
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    },
+                    {
+                     "m": "g6",
+                     "n": [
+                      {
+                       "m": "Be3",
+                       "n": [
+                        {
+                         "m": "Bg7",
+                         "n": [
+                          {
+                           "m": "f3",
+                           "c": {
+                            "fr": "Attaque yougoslave contre le Dragon.",
+                            "en": "Yugoslav Attack against the Dragon."
+                           },
+                           "n": [
+                            {
+                             "m": "O-O",
+                             "n": [
+                              {
+                               "m": "Qd2",
+                               "n": [
+                                {
+                                 "m": "Nc6",
+                                 "n": [
+                                  {
+                                   "m": "Bc4"
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "m": "Nc6",
+         "n": [
+          {
+           "m": "d4",
+           "n": [
+            {
+             "m": "cxd4",
+             "n": [
+              {
+               "m": "Nxd4",
+               "n": [
+                {
+                 "m": "Nf6",
+                 "n": [
+                  {
+                   "m": "Nc3",
+                   "n": [
+                    {
+                     "m": "d6",
+                     "n": [
+                      {
+                       "m": "Bg5",
+                       "c": {
+                        "fr": "Richter-Rauzer : le fou clou le cavalier f6.",
+                        "en": "Richter-Rauzer: the bishop pins the f6 knight."
+                       },
+                       "n": [
+                        {
+                         "m": "e6",
+                         "n": [
+                          {
+                           "m": "Qd2",
+                           "n": [
+                            {
+                             "m": "a6",
+                             "n": [
+                              {
+                               "m": "O-O-O",
+                               "n": [
+                                {
+                                 "m": "Bd7",
+                                 "n": [
+                                  {
+                                   "m": "f4"
+                                  }
+                                 ]
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "id": "french-black",
+ "side": "black",
+ "title": {
+  "fr": "Française (noirs)",
+  "en": "French (Black)"
+ },
+ "desc": {
+  "fr": "1.e4 e6 2.d4 d5 : un jeu solide avec contre-attaque sur le centre.",
+  "en": "1.e4 e6 2.d4 d5: a solid game with counterplay against the centre."
+ },
+ "tree": [
+  {
+   "m": "e4",
+   "n": [
+    {
+     "m": "e6",
+     "n": [
+      {
+       "m": "d4",
+       "n": [
+        {
+         "m": "d5",
+         "n": [
+          {
+           "m": "Nc3",
+           "n": [
+            {
+             "m": "Bb4",
+             "c": {
+              "fr": "La Winawer : le fou clouera le cavalier c3 et ruinera la structure blanche.",
+              "en": "The Winawer: the bishop pins the c3 knight and will wreck White's structure."
+             },
+             "n": [
+              {
+               "m": "e5",
+               "n": [
+                {
+                 "m": "c5",
+                 "n": [
+                  {
+                   "m": "a3",
+                   "n": [
+                    {
+                     "m": "Bxc3+",
+                     "n": [
+                      {
+                       "m": "bxc3",
+                       "n": [
+                        {
+                         "m": "Ne7",
+                         "n": [
+                          {
+                           "m": "Qg4"
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "m": "e5",
+           "n": [
+            {
+             "m": "c5",
+             "c": {
+              "fr": "Les noirs attaquent la base de la chaîne de pions en d4.",
+              "en": "Black attacks the base of the pawn chain on d4."
+             },
+             "n": [
+              {
+               "m": "c3",
+               "n": [
+                {
+                 "m": "Nc6",
+                 "n": [
+                  {
+                   "m": "Nf3",
+                   "n": [
+                    {
+                     "m": "Qb6",
+                     "n": [
+                      {
+                       "m": "a3"
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "m": "Nd2",
+           "c": {
+            "fr": "La Tarrasch : les blancs évitent le clouage en c3.",
+            "en": "The Tarrasch: White avoids the pin on c3."
+           },
+           "n": [
+            {
+             "m": "Nf6",
+             "n": [
+              {
+               "m": "e5",
+               "n": [
+                {
+                 "m": "Nfd7",
+                 "n": [
+                  {
+                   "m": "Bd3",
+                   "n": [
+                    {
+                     "m": "c5",
+                     "n": [
+                      {
+                       "m": "c3",
+                       "n": [
+                        {
+                         "m": "Nc6",
+                         "n": [
+                          {
+                           "m": "Ne2",
+                           "n": [
+                            {
+                             "m": "cxd4",
+                             "n": [
+                              {
+                               "m": "cxd4",
+                               "n": [
+                                {
+                                 "m": "f6"
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "vs": {
+  "fr": "Tu joues les noirs contre 1.e4.",
+  "en": "You play Black against 1.e4."
+ }
+}

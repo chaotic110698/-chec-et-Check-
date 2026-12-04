@@ -13,7 +13,7 @@ Site statique **bilingue FR/EN** pour apprendre les échecs de zéro à ~2200 El
 
 ## Structure
 ```
-index.html level.html lesson.html lexicon.html progress.html settings.html credits.html puzzles.html play.html   pages (coquilles vides, tout est rendu par JS)
+index.html level.html lesson.html lexicon.html progress.html settings.html credits.html puzzles.html play.html repertoire.html   pages (coquilles vides, tout est rendu par JS)
 sw.js  manifest.webmanifest  precache.json (généré)   PWA / hors-ligne
 js/app.js          coquille commune (langue, thème, en-tête, SW)
 js/i18n.js         t(clé), L({fr,en}), détection de langue
@@ -29,6 +29,7 @@ css/style.css      thème clair/sombre via variables CSS
 data/levels.json   les 6 niveaux (titre, Elo, liste ordonnée des leçons, statut ready|soon)
 data/levelN/<id>.json   leçons ; data/levelN/quiz.json = quiz de fin de niveau
 data/puzzles/<theme>.json  puzzles Lichess (CC0) : {theme, puzzles:[[id,fen,"uci uci",rating]]} + index.json
+data/openings/<id>.json  arbres de répertoire : {id, side, title, desc, vs?, tree:[{m,c?{fr,en},n?:[...]}]} + index.json
 data/lexicon/*.json     lexique (index.json liste les fichiers)
 data/credits.json
 i18n/fr.json en.json
@@ -53,6 +54,8 @@ tools/smoke-test.cjs     test E2E Playwright (mobile, hors-ligne, FR/EN) — voi
 - `puzzle` : `theme` (clé de `themes.*` i18n), `fen` (position AVANT le 1er coup), `uci:["e2e4",...]` ; le 1er coup est joué par l'adversaire, le joueur trouve les suivants (un mat est toujours accepté). Prompt/indice/explication/tag viennent de l'i18n (`themes.<theme>.*`, tag `puzzle:<theme>`).
 - `mc` : `options:[...]` (chaînes neutres ou `{fr,en}`), `answer` (index), `fen?`, `expect?:{status}` (vérifié par validate.js : checkmate|stalemate|check|none).
 
+**Répertoire** (`data/openings/`) : arbre de coups SAN ; `side` = camp de l'utilisateur. Règle validée : **un seul coup** par nœud où c'est à l'utilisateur de jouer (les coups adverses peuvent se ramifier). Lignes théoriques connues uniquement. Entraînement = boîtes de Leitner (`storage.repRecord`, intervalles 0/1/3/7/14/30 jours).
+
 **Lexique** : `{ id, fen|moves?, expect?, arrows?, circles?, see?:[ids], fr:{term,def,alt?,example?,noPlural?}, en:{…} }`. `alt` = variantes reconnues par les infobulles. Minimum 120 entrées.
 
 ## Workflow
@@ -69,4 +72,4 @@ Chaque leçon : explication courte + position interactive + 3 à 10 exercices v�
 ## Phases
 - **Phase 1 (faite)** : squelette, i18n, plateau, hub, lexique (≥120), infobulles, PWA, déploiement, niveau 1 complet.
 - **Phase 2 (faite)** : niveau 2 (12 leçons + quiz), entraîneur de puzzles Lichess (34 thèmes, niveau adaptatif), jeu contre Stockfish (10 niveaux, annuler, analyse après partie), Stockfish précaché pour le hors-ligne.
-- **Phase 3 (en cours)** : niveau 3 fait (10 leçons : finales de base vérifiées avec Stockfish + 5 ouvertures, lignes théoriques connues seulement). Reste : niveaux 4 à 6 un par un + mode répertoire d'ouvertures (explorateur d'arbre, entraînement, répétition espacée).
+- **Phase 3 (en cours)** : niveau 3 fait (10 leçons : finales de base vérifiées avec Stockfish + 5 ouvertures, lignes théoriques connues seulement). niveau 4 fait (7 leçons + quiz + mode Répertoire : 10 arbres, explorateur, entraînement à répétition espacée). Reste : niveaux 5 (stratégie) et 6 (avancé).
