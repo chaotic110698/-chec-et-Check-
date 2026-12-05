@@ -45,7 +45,8 @@
     "streak": "Current streak: {n} day(s) 🔥",
     "puzzles": "Puzzles",
     "play": "Play the computer",
-    "repertoire": "Opening repertoire"
+    "repertoire": "Opening repertoire",
+    "games": "Famous games"
   },
   "level": {
     "heading": "Level {n}",
@@ -481,5 +482,23 @@
     "doneClean": "Line completed with no mistake! It will come back later.",
     "doneMistakes": "Line finished with {n} mistake(s): it will come back soon.",
     "nextLine": "Next line"
+  },
+  "games": {
+    "title": "Famous games",
+    "lead": "Replay the most famous chess games move by move, with an explanation of each key moment and Stockfish's evaluation.",
+    "sourceNote": "The moves were checked (legality and result). The comments are our own analysis; evaluations come from Stockfish at limited depth: they are approximate, especially in deep combinations.",
+    "first": "Start",
+    "prev": "Previous move",
+    "next": "Next move",
+    "last": "End",
+    "play": "Autoplay",
+    "pause": "Pause",
+    "keyMoments": "Key moments",
+    "moves": "All moves",
+    "lessons": "Key takeaways",
+    "start": "Starting position",
+    "startHint": "Step through the game with the buttons or the keyboard arrows. Moves marked ★ come with an explanation.",
+    "evalLabel": "Stockfish evaluation: {v} (depth {d})",
+    "evalShort": "Stockfish {v}"
   }
 }

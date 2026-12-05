@@ -24,6 +24,7 @@ main.append(
       h('a', { class: 'btn', href: url('puzzles.html') }, t('hub.puzzles')),
       h('a', { class: 'btn', href: url('play.html') }, t('hub.play')),
       h('a', { class: 'btn', href: url('repertoire.html') }, t('hub.repertoire')),
+      h('a', { class: 'btn', href: url('games.html') }, t('hub.games')),
       h('a', { class: 'btn', href: url('lexicon.html') }, t('nav.lexicon'))),
     st > 0 && h('p', { class: 'streak' }, t('hub.streak', { n: st }))),
   h('h2', null, t('hub.path')),

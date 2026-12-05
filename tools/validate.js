@@ -378,4 +378,28 @@ if (errors.length) {
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-console.log(`✓ OK — ${lexCount} lexicon entries, ${nLessons} lessons, ${nExercises} exercises, ${nPuzzles} puzzles, ${nOpenings} openings (${nOpeningLines} lines), ${pre.files.length} precached files (v ${pre.version.slice(0, 8)})`);
+// ---------- famous games ----------
+let nGames = 0;
+{
+  const idx = readJSON(path.join(ROOT, 'data/games/index.json'));
+  for (const id of (idx && idx.games) || []) {
+    const f = `data/games/${id}.json`; const g = readJSON(path.join(ROOT, f));
+    if (!g) continue;
+    nGames++;
+    for (const k of ['title', 'blurb', 'intro', 'event', 'takeaways']) checkText(f, g[k], k);
+    if (!nonEmpty(g.white) || !nonEmpty(g.black) || !/^(1-0|0-1|1\/2-1\/2)$/.test(g.result)) err(f, 'players/result invalid');
+    const c = new Chess();
+    for (let i = 0; i < g.moves.length; i++) { try { c.move(g.moves[i]); } catch (e) { err(f, `illegal move ${g.moves[i]} at ply ${i + 1}`); break; } }
+    if (/#$/.test(g.moves[g.moves.length - 1]) && !c.isCheckmate()) err(f, 'last move is marked mate but position is not');
+    if (g.result === '1-0' && c.isCheckmate() && c.turn() !== 'b') err(f, 'result 1-0 but White is mated');
+    if (!Array.isArray(g.ev) || g.ev.length !== g.moves.length + 1) err(f, 'ev must have moves+1 values');
+    const seen = new Set();
+    for (const n of g.notes || []) {
+      checkText(f, n.t, `note @${n.ply}`);
+      if (!Number.isInteger(n.ply) || n.ply < 1 || n.ply > g.moves.length) err(f, `note ply ${n.ply} out of range`);
+      if (seen.has(n.ply)) err(f, `two notes on ply ${n.ply}`); seen.add(n.ply);
+    }
+    if (!(g.notes || []).length) err(f, 'needs notes');
+  }
+}
+console.log(`✓ OK — ${lexCount} lexicon entries, ${nLessons} lessons, ${nExercises} exercises, ${nPuzzles} puzzles, ${nOpenings} openings (${nOpeningLines} lines), ${nGames} games, ${pre.files.length} precached files (v ${pre.version.slice(0, 8)})`);

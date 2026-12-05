@@ -112,6 +112,21 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.goto(base + 'settings.html');
   await page.click('.skin[data-skin="brown"]');
 
+  // Famous games: list, replay, annotated key moment, keyboard
+  await page.goto(base + 'games.html');
+  await page.waitForSelector('.card');
+  check((await page.locator('.card').count()) >= 6, 'games: list shows the famous games');
+  await page.goto(base + 'games.html?g=opera');
+  await page.waitForSelector('cg-board');
+  check((await page.locator('.game-moves button').count()) === 33, 'games: all 33 moves of the Opera Game listed');
+  await page.locator('.moments button').first().click();
+  check((await page.locator('.game-note').innerText()).length > 20, 'games: key moment shows a comment');
+  await page.locator('.game-moves').scrollIntoViewIfNeeded();
+  await page.keyboard.press('ArrowRight');
+  check((await page.locator('.game-moves button[aria-current="step"]').count()) === 1, 'games: arrow key steps through the game');
+  await page.click('button[title="' + (await page.locator('.game-ctrl button').last().getAttribute('title')) + '"]');
+  check((await page.locator('.game-note').innerText()).includes('Rd8#'), 'games: last position explains the mate');
+
   // Special moves in sandboxes: castling and promotion dialog
   await page.goto(base + 'lesson.html?l=1&id=castling');
   await page.waitForSelector('cg-board');

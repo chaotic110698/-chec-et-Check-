@@ -13,7 +13,7 @@ Site statique **bilingue FR/EN** pour apprendre les échecs de zéro à ~2200 El
 
 ## Structure
 ```
-index.html level.html lesson.html lexicon.html progress.html settings.html credits.html puzzles.html play.html repertoire.html   pages (coquilles vides, tout est rendu par JS)
+index.html level.html lesson.html lexicon.html progress.html settings.html credits.html puzzles.html play.html repertoire.html games.html   pages (coquilles vides, tout est rendu par JS)
 sw.js  manifest.webmanifest  precache.json (généré)   PWA / hors-ligne
 js/app.js          coquille commune (langue, thème, en-tête, SW)
 js/i18n.js         t(clé), L({fr,en}), détection de langue
@@ -30,6 +30,7 @@ data/levels.json   les 6 niveaux (titre, Elo, liste ordonnée des leçons, statu
 data/levelN/<id>.json   leçons ; data/levelN/quiz.json = quiz de fin de niveau
 data/puzzles/<theme>.json  puzzles Lichess (CC0) : {theme, puzzles:[[id,fen,"uci uci",rating]]} + index.json
 data/openings/<id>.json  arbres de répertoire : {id, side, title, desc, vs?, tree:[{m,c?{fr,en},n?:[...]}]} + index.json
+data/games/<id>.json    grandes parties : {id, white, black, year, result, title, blurb, intro, event, moves:[SAN], notes:[{ply,t{fr,en},kind?,arrows?,circles?}], ev:[cp par demi-coup, Stockfish], evalDepth, takeaways} + index.json (js/pages/games.js)
 data/lexicon/*.json     lexique (index.json liste les fichiers)
 data/credits.json
 i18n/fr.json en.json
@@ -73,3 +74,5 @@ Chaque leçon : explication courte + position interactive + 3 à 10 exercices v�
 - **Phase 1 (faite)** : squelette, i18n, plateau, hub, lexique (≥120), infobulles, PWA, déploiement, niveau 1 complet.
 - **Phase 2 (faite)** : niveau 2 (12 leçons + quiz), entraîneur de puzzles Lichess (34 thèmes, niveau adaptatif), jeu contre Stockfish (10 niveaux, annuler, analyse après partie), Stockfish précaché pour le hors-ligne.
 - **Phase 3 (faite)** : niveau 3 fait (10 leçons : finales de base vérifiées avec Stockfish + 5 ouvertures, lignes théoriques connues seulement). niveau 4 fait (7 leçons + quiz + mode Répertoire : 15 arbres, explorateur, entraînement à répétition espacée). niveau 5 fait (9 leçons + quiz : structure de pions, avant-postes, colonnes, échanges, prophylaxie, attaque de roi, plan, conversion, finales ; les exercices `tap` sont calculés, les `mc` positionnels sont du savoir de manuel non vérifiable au moteur). niveau 6 fait (8 leçons + quiz : calcul, Lucena/Philidor, opposition, sacrifices positionnels, dynamique, finales de pièces légères, jeu pratique, partie de l'Opéra ; positions de finale vérifiées avec Stockfish). Phase 3 terminée.
+
+- **Grandes parties (faite)** : 6 parties commentées point par point (Immortelle, Toujours Verte, Opéra, Partie du siècle, Kasparov–Topalov 1999, Fischer–Spassky 1972 partie 6), lecteur avec évaluation Stockfish ; coups vérifiés par validate.js (légalité), commentaires appuyés sur l'analyse Stockfish. Scores saisis de mémoire : à relire si doute.

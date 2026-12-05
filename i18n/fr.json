@@ -45,7 +45,8 @@
     "streak": "Série en cours : {n} jour(s) 🔥",
     "puzzles": "Puzzles",
     "play": "Jouer contre l'ordinateur",
-    "repertoire": "Répertoire d'ouvertures"
+    "repertoire": "Répertoire d'ouvertures",
+    "games": "Grandes parties"
   },
   "level": {
     "heading": "Niveau {n}",
@@ -481,5 +482,23 @@
     "doneClean": "Ligne réussie sans faute ! Elle reviendra plus tard.",
     "doneMistakes": "Ligne terminée avec {n} faute(s) : elle reviendra bientôt.",
     "nextLine": "Ligne suivante"
+  },
+  "games": {
+    "title": "Grandes parties",
+    "lead": "Rejoue les plus célèbres parties d'échecs coup par coup, avec l'explication de chaque moment clé et l'évaluation de Stockfish.",
+    "sourceNote": "Les coups ont été vérifiés (légalité et résultat). Les commentaires sont notre propre analyse ; les évaluations viennent de Stockfish à profondeur limitée : elles sont approximatives, surtout dans les combinaisons profondes.",
+    "first": "Début",
+    "prev": "Coup précédent",
+    "next": "Coup suivant",
+    "last": "Fin",
+    "play": "Lecture automatique",
+    "pause": "Pause",
+    "keyMoments": "Moments clés",
+    "moves": "Tous les coups",
+    "lessons": "Ce qu'il faut retenir",
+    "start": "Position de départ",
+    "startHint": "Avance coup par coup avec les boutons ou les flèches du clavier. Les coups marqués ★ ont une explication.",
+    "evalLabel": "Évaluation Stockfish : {v} (profondeur {d})",
+    "evalShort": "Stockfish {v}"
   }
 }
