@@ -32,7 +32,7 @@ if (!lvl) { main.append(h('p', null, t('common.notFound'))); } else {
     })));
     const q = store.get().quizzes[lvl.id];
     main.append(h('h2', null, t('level.quiz')), h('p', null, t('level.quizText')),
-      q && h('p', { class: 'notice' }, t('level.quizBest', { s: q.best, n: q.total }) + (q.passed ? ' ✓' : '')),
+      q ? h('p', { class: 'notice' }, t('level.quizBest', { s: q.best, n: q.total }) + (q.passed ? ' ✓' : '')) : '',
       h('a', { class: 'btn primary', href: url('lesson.html') + '?l=' + lvl.id + '&id=quiz' }, t('level.startQuiz')));
   }
 }

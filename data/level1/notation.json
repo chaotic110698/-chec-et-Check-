@@ -1,219 +1,249 @@
 {
- "id": "notation",
- "level": 1,
- "title": {
-  "fr": "La notation des coups",
-  "en": "Writing down moves"
- },
- "sections": [
-  {
-   "text": {
-    "fr": "Pour noter une partie, on écrit chaque coup avec une **lettre pour la pièce** : **K** roi, **Q** dame, **R** tour, **B** fou, **N** cavalier. Un pion n'a pas de lettre. On ajoute la **case d'arrivée**. Ce site utilise les lettres anglaises, standard international (les livres en français écrivent R, D, T, F, C).",
-    "en": "To record a game, each move is written with a **letter for the piece**: **K** king, **Q** queen, **R** rook, **B** bishop, **N** knight. A pawn has no letter. Then you add the **destination square**."
-   },
-   "board": {
-    "moves": [
-     "e4",
-     "e5",
-     "Nf3",
-     "Nc6",
-     "Bb5"
-    ],
-    "caption": {
-     "fr": "1.e4 e5 2.Nf3 Nc6 3.Bb5 : trois coups complets (blanc et noir).",
-     "en": "1.e4 e5 2.Nf3 Nc6 3.Bb5: three full moves (White and Black)."
+  "id": "notation",
+  "level": 1,
+  "title": {
+    "fr": "La notation des coups",
+    "en": "Writing down moves"
+  },
+  "sections": [
+    {
+      "text": {
+        "fr": "Pour noter une partie, on écrit chaque coup avec une **lettre pour la pièce** : **K** roi, **Q** dame, **R** tour, **B** fou, **N** cavalier. Un pion n'a pas de lettre. On ajoute la **case d'arrivée**. Ce site utilise les lettres anglaises, standard international (les livres en français écrivent R, D, T, F, C).",
+        "en": "To record a game, each move is written with a **letter for the piece**: **K** king, **Q** queen, **R** rook, **B** bishop, **N** knight. A pawn has no letter. Then you add the **destination square**."
+      },
+      "board": {
+        "moves": [
+          "e4",
+          "e5",
+          "Nf3",
+          "Nc6",
+          "Bb5"
+        ],
+        "caption": {
+          "fr": "1.e4 e5 2.Nf3 Nc6 3.Bb5 : trois coups complets (blanc et noir).",
+          "en": "1.e4 e5 2.Nf3 Nc6 3.Bb5: three full moves (White and Black)."
+        }
+      }
+    },
+    {
+      "text": {
+        "fr": "Signes à retenir : **x** pour une prise (Bxc6, exd5), **+** pour un échec, **#** pour un mat, **O-O** et **O-O-O** pour les roques, **=Q** pour une promotion. Si deux pièces identiques peuvent aller sur la même case, on précise la colonne : **Nbd2**.",
+        "en": "Signs to remember: **x** for a capture (Bxc6, exd5), **+** for check, **#** for mate, **O-O** and **O-O-O** for castling, **=Q** for promotion. If two identical pieces can go to the same square, you add the file: **Nbd2**."
+      },
+      "board": {
+        "fen": "4k3/8/8/8/8/5N2/8/1N2K3 w - - 0 1",
+        "caption": {
+          "fr": "Deux cavaliers peuvent aller en d2 : Nbd2 ou Nfd2.",
+          "en": "Two knights can go to d2: Nbd2 or Nfd2."
+        },
+        "arrows": [
+          [
+            "b1",
+            "d2",
+            "green"
+          ],
+          [
+            "f3",
+            "d2",
+            "green"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": {
+        "fr": "Lire un coup, pas à pas",
+        "en": "Reading one move, step by step"
+      },
+      "text": {
+        "fr": "Dans les ouvertures, on écrit les coups à la suite : **1.e4 e5 2.Nf3 Nc6 3.Bc4**. Sur ce site, **chaque coup est dans son petit cadre** pour que tu les distingues.\n\nPrenons **3.Bc4** :\n\n- **3.** : c'est le troisième coup de la partie (le numéro est écrit une seule fois, devant le coup des blancs) ;\n- **B** : la pièce qui bouge, ici le fou (*Bishop*) ;\n- **c4** : la case où il arrive.\n\nLe coup suivant, sans numéro, est la réponse des noirs : après **3.Bc4**, les noirs jouent par exemple **Nf6**, un cavalier qui arrive en f6. Un coup sans lettre, comme **e4**, est un coup de pion.",
+        "en": "In openings, moves are written one after another: **1.e4 e5 2.Nf3 Nc6 3.Bc4**. On this site, **each move sits in its own small frame** so you can tell them apart.\n\nLet's take **3.Bc4**:\n\n- **3.** : it is the third move of the game (the number is written once, before White's move);\n- **B** : the piece that moves, here the bishop;\n- **c4** : the square where it lands.\n\nThe next move, without a number, is Black's reply: after **3.Bc4**, Black might play **Nf6**, a knight landing on f6. A move with no letter, like **e4**, is a pawn move."
+      },
+      "board": {
+        "moves": [
+          "e4",
+          "e5",
+          "Nf3",
+          "Nc6",
+          "Bc4"
+        ],
+        "arrows": [
+          [
+            "f1",
+            "c4",
+            "green"
+          ]
+        ],
+        "caption": {
+          "fr": "**3.Bc4** : le fou de f1 arrive en c4.",
+          "en": "**3.Bc4**: the bishop from f1 lands on c4."
+        }
+      }
+    },
+    {
+      "text": {
+        "fr": "Voici l'échec du berger écrit en entier : **1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7#**. Chaque numéro correspond à un coup des blancs, suivi de la réponse des noirs.",
+        "en": "Here is the scholar's mate written out in full: **1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7#**. Each number is a White move followed by Black's reply."
+      },
+      "board": {
+        "moves": [
+          "e4",
+          "e5",
+          "Bc4",
+          "Nc6",
+          "Qh5",
+          "Nf6",
+          "Qxf7#"
+        ],
+        "caption": {
+          "fr": "Le roi noir est mat.",
+          "en": "The black king is mated."
+        }
+      }
     }
-   }
-  },
-  {
-   "text": {
-    "fr": "Signes à retenir : **x** pour une prise (Bxc6, exd5), **+** pour un échec, **#** pour un mat, **O-O** et **O-O-O** pour les roques, **=Q** pour une promotion. Si deux pièces identiques peuvent aller sur la même case, on précise la colonne : **Nbd2**.",
-    "en": "Signs to remember: **x** for a capture (Bxc6, exd5), **+** for check, **#** for mate, **O-O** and **O-O-O** for castling, **=Q** for promotion. If two identical pieces can go to the same square, you add the file: **Nbd2**."
-   },
-   "board": {
-    "fen": "4k3/8/8/8/8/5N2/8/1N2K3 w - - 0 1",
-    "caption": {
-     "fr": "Deux cavaliers peuvent aller en d2 : Nbd2 ou Nfd2.",
-     "en": "Two knights can go to d2: Nbd2 or Nfd2."
+  ],
+  "exercises": [
+    {
+      "id": "not-knight",
+      "type": "mc",
+      "tag": "notation",
+      "prompt": {
+        "fr": "Que veut dire **Nf3** ?",
+        "en": "What does **Nf3** mean?"
+      },
+      "hint": {
+        "fr": "N est la lettre du cavalier (Knight).",
+        "en": "N is the knight's letter (Knight)."
+      },
+      "explain": {
+        "fr": "Le cavalier va sur la case f3.",
+        "en": "The knight goes to the f3 square."
+      },
+      "options": [
+        {
+          "fr": "Le cavalier va en f3",
+          "en": "The knight goes to f3"
+        },
+        {
+          "fr": "Le pion va en f3",
+          "en": "The pawn goes to f3"
+        },
+        {
+          "fr": "Le fou va en f3",
+          "en": "The bishop goes to f3"
+        }
+      ],
+      "answer": 0
     },
-    "arrows": [
-     [
-      "b1",
-      "d2",
-      "green"
-     ],
-     [
-      "f3",
-      "d2",
-      "green"
-     ]
-    ]
-   }
-  },
-  {
-   "text": {
-    "fr": "Voici l'échec du berger écrit en entier : **1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7#**. Chaque numéro correspond à un coup des blancs, suivi de la réponse des noirs.",
-    "en": "Here is the scholar's mate written out in full: **1.e4 e5 2.Bc4 Nc6 3.Qh5 Nf6 4.Qxf7#**. Each number is a White move followed by Black's reply."
-   },
-   "board": {
-    "moves": [
-     "e4",
-     "e5",
-     "Bc4",
-     "Nc6",
-     "Qh5",
-     "Nf6",
-     "Qxf7#"
-    ],
-    "caption": {
-     "fr": "Le roi noir est mat.",
-     "en": "The black king is mated."
+    {
+      "id": "not-capture",
+      "type": "mc",
+      "tag": "notation",
+      "prompt": {
+        "fr": "Que veut dire **exd5** ?",
+        "en": "What does **exd5** mean?"
+      },
+      "hint": {
+        "fr": "Un pion n'a pas de lettre : e est sa colonne.",
+        "en": "A pawn has no letter: e is its file."
+      },
+      "explain": {
+        "fr": "Le pion de la colonne e prend sur la case d5.",
+        "en": "The e-file pawn captures on d5."
+      },
+      "options": [
+        {
+          "fr": "Le pion e prend en d5",
+          "en": "The e-pawn captures on d5"
+        },
+        {
+          "fr": "Le roi va en d5",
+          "en": "The king goes to d5"
+        },
+        {
+          "fr": "La tour prend en e",
+          "en": "The rook captures on e"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "id": "not-mate",
+      "type": "mc",
+      "tag": "notation",
+      "prompt": {
+        "fr": "Que signifie **Qh5#** ?",
+        "en": "What does **Qh5#** mean?"
+      },
+      "hint": {
+        "fr": "Regarde le signe à la fin.",
+        "en": "Look at the sign at the end."
+      },
+      "explain": {
+        "fr": "La dame va en h5 et donne échec et mat (#).",
+        "en": "The queen goes to h5 and gives checkmate (#)."
+      },
+      "options": [
+        {
+          "fr": "La dame va en h5 et donne mat",
+          "en": "The queen goes to h5 and mates"
+        },
+        {
+          "fr": "La dame va en h5 et donne échec",
+          "en": "The queen goes to h5 and gives check"
+        },
+        {
+          "fr": "La dame prend en h5",
+          "en": "The queen captures on h5"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "id": "play-nf3",
+      "type": "find",
+      "tag": "notation",
+      "prompt": {
+        "fr": "Joue **1.Nf3** : développe le cavalier du roi.",
+        "en": "Play **1.Nf3**: develop the king's knight."
+      },
+      "hint": {
+        "fr": "Le cavalier g1 saute vers f3.",
+        "en": "The g1 knight jumps to f3."
+      },
+      "explain": {
+        "fr": "Nf3 : « cavalier en f3 ».",
+        "en": "Nf3: \"knight to f3\"."
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "solutions": [
+        "Nf3"
+      ]
+    },
+    {
+      "id": "play-line",
+      "type": "line",
+      "tag": "notation",
+      "prompt": {
+        "fr": "Joue les blancs : **1.e4 e5 2.Nf3 Nc6 3.Bb5** (l'ordinateur joue les noirs).",
+        "en": "Play White: **1.e4 e5 2.Nf3 Nc6 3.Bb5** (the computer plays Black)."
+      },
+      "hint": {
+        "fr": "Les trois coups blancs sont e4, Nf3, Bb5.",
+        "en": "White's three moves are e4, Nf3, Bb5."
+      },
+      "explain": {
+        "fr": "C'est la partie espagnole, une ouverture très célèbre.",
+        "en": "This is the Spanish Game, a very famous opening."
+      },
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "line": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5"
+      ]
     }
-   }
-  }
- ],
- "exercises": [
-  {
-   "id": "not-knight",
-   "type": "mc",
-   "tag": "notation",
-   "prompt": {
-    "fr": "Que veut dire **Nf3** ?",
-    "en": "What does **Nf3** mean?"
-   },
-   "hint": {
-    "fr": "N est la lettre du cavalier (Knight).",
-    "en": "N is the knight's letter (Knight)."
-   },
-   "explain": {
-    "fr": "Le cavalier va sur la case f3.",
-    "en": "The knight goes to the f3 square."
-   },
-   "options": [
-    {
-     "fr": "Le cavalier va en f3",
-     "en": "The knight goes to f3"
-    },
-    {
-     "fr": "Le pion va en f3",
-     "en": "The pawn goes to f3"
-    },
-    {
-     "fr": "Le fou va en f3",
-     "en": "The bishop goes to f3"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "id": "not-capture",
-   "type": "mc",
-   "tag": "notation",
-   "prompt": {
-    "fr": "Que veut dire **exd5** ?",
-    "en": "What does **exd5** mean?"
-   },
-   "hint": {
-    "fr": "Un pion n'a pas de lettre : e est sa colonne.",
-    "en": "A pawn has no letter: e is its file."
-   },
-   "explain": {
-    "fr": "Le pion de la colonne e prend sur la case d5.",
-    "en": "The e-file pawn captures on d5."
-   },
-   "options": [
-    {
-     "fr": "Le pion e prend en d5",
-     "en": "The e-pawn captures on d5"
-    },
-    {
-     "fr": "Le roi va en d5",
-     "en": "The king goes to d5"
-    },
-    {
-     "fr": "La tour prend en e",
-     "en": "The rook captures on e"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "id": "not-mate",
-   "type": "mc",
-   "tag": "notation",
-   "prompt": {
-    "fr": "Que signifie **Qh5#** ?",
-    "en": "What does **Qh5#** mean?"
-   },
-   "hint": {
-    "fr": "Regarde le signe à la fin.",
-    "en": "Look at the sign at the end."
-   },
-   "explain": {
-    "fr": "La dame va en h5 et donne échec et mat (#).",
-    "en": "The queen goes to h5 and gives checkmate (#)."
-   },
-   "options": [
-    {
-     "fr": "La dame va en h5 et donne mat",
-     "en": "The queen goes to h5 and mates"
-    },
-    {
-     "fr": "La dame va en h5 et donne échec",
-     "en": "The queen goes to h5 and gives check"
-    },
-    {
-     "fr": "La dame prend en h5",
-     "en": "The queen captures on h5"
-    }
-   ],
-   "answer": 0
-  },
-  {
-   "id": "play-nf3",
-   "type": "find",
-   "tag": "notation",
-   "prompt": {
-    "fr": "Joue **1.Nf3** : développe le cavalier du roi.",
-    "en": "Play **1.Nf3**: develop the king's knight."
-   },
-   "hint": {
-    "fr": "Le cavalier g1 saute vers f3.",
-    "en": "The g1 knight jumps to f3."
-   },
-   "explain": {
-    "fr": "Nf3 : « cavalier en f3 ».",
-    "en": "Nf3: \"knight to f3\"."
-   },
-   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-   "solutions": [
-    "Nf3"
-   ]
-  },
-  {
-   "id": "play-line",
-   "type": "line",
-   "tag": "notation",
-   "prompt": {
-    "fr": "Joue les blancs : **1.e4 e5 2.Nf3 Nc6 3.Bb5** (l'ordinateur joue les noirs).",
-    "en": "Play White: **1.e4 e5 2.Nf3 Nc6 3.Bb5** (the computer plays Black)."
-   },
-   "hint": {
-    "fr": "Les trois coups blancs sont e4, Nf3, Bb5.",
-    "en": "White's three moves are e4, Nf3, Bb5."
-   },
-   "explain": {
-    "fr": "C'est la partie espagnole, une ouverture très célèbre.",
-    "en": "This is the Spanish Game, a very famous opening."
-   },
-   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
-   "line": [
-    "e4",
-    "e5",
-    "Nf3",
-    "Nc6",
-    "Bb5"
-   ]
-  }
- ]
+  ]
 }

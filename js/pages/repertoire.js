@@ -2,7 +2,7 @@
 import { boot } from '../app.js';
 import { getJSON, url } from '../paths.js';
 import { L, t } from '../i18n.js';
-import { h } from '../dom.js';
+import { h, md, chips } from '../dom.js';
 import { Board, Chess } from '../board.js';
 import * as store from '../storage.js';
 import * as sound from '../sound.js';
@@ -34,10 +34,12 @@ function list() {
   }
 }
 
+const prose = (txt) => { const d = h('div', { class: 'prose' }); d.innerHTML = md(txt); return d; };
 function detail(o) {
   const lines = linesOf(o.tree);
   main.append(h('a', { class: 'back', href: url('repertoire.html') }, '← ' + t('repertoire.title')),
-    h('h1', null, L(o.title)), h('p', null, L(o.desc)), o.vs && h('p', { class: 'notice' }, L(o.vs)));
+    h('h1', null, L(o.title)), prose(L(o.desc)), ...(o.vs ? [h('p', { class: 'notice' }, L(o.vs))] : []),
+    h('p', { class: 'sub' }, t('repertoire.notationHelp') + ' ', h('a', { href: url('lesson.html') + '?l=1&id=notation' }, t('repertoire.notationLink'))));
   const mode = h('div', { class: 'seg', role: 'group' });
   const pane = h('div');
   main.append(mode, pane);
@@ -65,13 +67,13 @@ function detail(o) {
       const c = new Chess(); path.forEach((m) => c.move(m));
       board.setPosition(c.fen(), c.history({ verbose: true }).slice(-1).map((m) => [m.from, m.to])[0]);
       const { node, next } = nodesAt();
-      trail.replaceChildren(...path.map((m, i) => h('span', null, (i % 2 === 0 ? (i / 2 + 1) + '.' : '') + m)));
-      info.className = 'feedback'; info.textContent = node && node.c ? L(node.c) : (path.length ? '' : t('repertoire.startHint'));
-      choices.replaceChildren(
+      trail.replaceChildren(...path.map((m, i) => { const e = h('span', { class: 'mv' + (i % 2 ? ' b' : '') }); e.innerHTML = (i % 2 === 0 ? '<span class="mn">' + (i / 2 + 1) + '.</span>' : '') + m; return e; }));
+      info.className = 'feedback'; info.innerHTML = chips(node && node.c ? L(node.c).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) : (path.length ? '' : t('repertoire.startHint')));
+      choices.replaceChildren(...[
         path.length ? h('button', { type: 'button', class: 'btn', onclick: () => { path.pop(); render(); } }, '← ' + t('repertoire.back')) : null,
         ...next.map((n) => h('button', { type: 'button', class: 'btn primary', onclick: () => { path.push(n.m); render(); } }, (c.turn() === 'w' ? (c.moveNumber()) + '.' : c.moveNumber() + '…') + n.m)),
         !next.length ? h('span', { class: 'notice' }, t('repertoire.endLine')) : null,
-        path.length ? h('button', { type: 'button', class: 'btn', onclick: () => { path = []; render(); } }, t('repertoire.restart')) : null);
+        path.length ? h('button', { type: 'button', class: 'btn', onclick: () => { path = []; render(); } }, t('repertoire.restart')) : null].filter(Boolean));
     };
     render();
   }

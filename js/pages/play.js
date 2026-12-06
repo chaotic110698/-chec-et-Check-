@@ -97,7 +97,7 @@ function refresh() {
   const hist = board.chess.history();
   listEl.replaceChildren();
   for (let i = 0; i < hist.length; i += 2) {
-    listEl.append(h('b', null, (i / 2 + 1) + '.'), h('span', null, hist[i]), hist[i + 1] ? h('span', null, hist[i + 1]) : null);
+    listEl.append(h('b', null, (i / 2 + 1) + '.'), h('span', null, hist[i]), ...(hist[i + 1] ? [h('span', null, hist[i + 1])] : []));
   }
   undoBtn.disabled = thinking || over || hist.length < (board.chess.turn() === userColor ? 2 : 1) || (userColor === 'b' && hist.length < 2);
   if (!over && !thinking && board.chess.turn() === userColor) setStatus((board.chess.isCheck() ? t('play.check') + ' ' : '') + t('play.yourTurn'));

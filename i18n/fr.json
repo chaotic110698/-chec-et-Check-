@@ -533,7 +533,9 @@
     "wrong": "Ce n'est pas le coup du répertoire. Essaie encore.",
     "doneClean": "Ligne réussie sans faute ! Elle reviendra plus tard.",
     "doneMistakes": "Ligne terminée avec {n} faute(s) : elle reviendra bientôt.",
-    "nextLine": "Ligne suivante"
+    "nextLine": "Ligne suivante",
+    "notationHelp": "Comment lire les coups ? Chaque cadre est un coup : le chiffre est le numéro du coup, la lettre est la pièce, la fin est la case d'arrivée.",
+    "notationLink": "Voir la leçon sur la notation"
   },
   "games": {
     "title": "Grandes parties",

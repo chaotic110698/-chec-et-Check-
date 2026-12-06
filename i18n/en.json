@@ -533,7 +533,9 @@
     "wrong": "That's not the repertoire move. Try again.",
     "doneClean": "Line completed with no mistake! It will come back later.",
     "doneMistakes": "Line finished with {n} mistake(s): it will come back soon.",
-    "nextLine": "Next line"
+    "nextLine": "Next line",
+    "notationHelp": "How to read the moves? Each frame is one move: the number is the move number, the letter is the piece, the end is the arrival square.",
+    "notationLink": "See the notation lesson"
   },
   "games": {
     "title": "Famous games",

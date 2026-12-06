@@ -345,3 +345,8 @@ a.icon-btn { display: inline-flex; align-items: center; justify-content: center;
 :root[data-pieces="rhosgfx"] .cg-wrap piece.knight.black { background-image: url("../pieces/rhosgfx/bN.svg"); }
 :root[data-pieces="rhosgfx"] .cg-wrap piece.pawn.black { background-image: url("../pieces/rhosgfx/bP.svg"); }
 .skin .pc { display: flex; gap: 2px; height: 64px; align-items: center; } .skin .pc img { width: 32px; height: 32px; }
+
+/* move chips: every move of a written line gets its own small frame */
+.mv { display: inline-block; white-space: nowrap; border: 1px solid var(--line); border-radius: 6px; padding: 0 .4em; margin: .1em .15em; background: var(--surface); font-variant-numeric: tabular-nums; line-height: 1.6; }
+.mv.b { background: var(--accent-soft); }
+.mv .mn { color: var(--muted); margin-right: .15em; }

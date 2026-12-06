@@ -300,7 +300,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.goto(base + 'repertoire.html?o=italian-white');
   await page.waitForSelector('.board-wrap');
   await page.locator('.ex-actions .btn.primary').first().click();
-  check((await page.locator('.movelist span').count()) === 1, 'repertoire: explorer plays a move');
+  check((await page.locator('.movelist .mv').count()) === 1, 'repertoire: explorer plays a move');
   await page.click('button[data-k=train]'); await page.waitForTimeout(1200);
   const finished = await page.evaluate(async () => {
     const d = await (await fetch('data/openings/italian-white.json')).json();
