@@ -28,10 +28,25 @@ const isDark = () => document.documentElement.dataset.theme === 'dark'
   || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 
 function buildShell(page, main) {
-  const items = [['index', 'index.html', 'nav.home', '♞'], ['puzzles', 'puzzles.html', 'nav.puzzles', '♟'], ['play', 'play.html', 'nav.play', '⚔'], ['lexicon', 'lexicon.html', 'nav.lexicon', 'Aa'], ['progress', 'progress.html', 'nav.progress', '★']];
-  const nav = h('nav', { class: 'tabs', 'aria-label': t('nav.label') },
-    items.map(([key, href, label, icon]) => h('a', { href: url(href), 'aria-current': key === page ? 'page' : null },
-      h('span', { class: 'ico', 'aria-hidden': 'true' }, icon), h('span', null, t(label)))));
+  const groups = [
+    ['nav.groupLearn', [['index', 'index.html', 'nav.home', '♞'], ['games', 'games.html', 'nav.games', '♕'], ['lexicon', 'lexicon.html', 'nav.lexicon', 'Aa']]],
+    ['nav.groupTrain', [['puzzles', 'puzzles.html', 'nav.puzzles', '♟'], ['play', 'play.html', 'nav.play', '⚔'], ['repertoire', 'repertoire.html', 'nav.repertoire', '♗']]],
+    ['nav.groupMe', [['progress', 'progress.html', 'nav.progress', '★'], ['settings', 'settings.html', 'nav.settings', '⚙'], ['credits', 'credits.html', 'nav.credits', 'ⓘ']]],
+  ];
+  const link = ([key, href, label, icon]) => h('a', { href: url(href), 'aria-current': key === page ? 'page' : null },
+    h('span', { class: 'ico', 'aria-hidden': 'true' }, icon), h('span', null, t(label)));
+  const drawer = h('nav', { class: 'drawer', id: 'drawer', 'aria-label': t('nav.label') },
+    h('div', { class: 'drawer-head' }, h('span', { class: 'brand' }, h('span', { 'aria-hidden': 'true' }, '♞ '), t('app.name')),
+      h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('nav.closeMenu'), title: t('nav.closeMenu'), onclick: () => setOpen(false) }, '✕')),
+    groups.map(([title, items]) => h('div', { class: 'drawer-group' }, h('p', { class: 'drawer-title' }, t(title)), items.map(link))));
+  const scrim = h('div', { class: 'scrim', onclick: () => setOpen(false) });
+  const menuBtn = h('button', { type: 'button', class: 'icon-btn menu-btn', 'aria-label': t('nav.menu'), title: t('nav.menu'), 'aria-expanded': 'false', 'aria-controls': 'drawer', onclick: () => setOpen(true) }, '☰');
+  function setOpen(on) {
+    document.body.classList.toggle('drawer-open', on);
+    menuBtn.setAttribute('aria-expanded', String(on));
+    if (on) drawer.querySelector('a').focus(); else if (document.activeElement && drawer.contains(document.activeElement)) menuBtn.focus();
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) setOpen(false); });
   const themeBtn = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('nav.theme'), title: t('nav.theme'),
     onclick: () => { store.set('theme', isDark() ? 'light' : 'dark'); applyTheme(); themeBtn.textContent = isDark() ? '☀' : '☾'; } }, isDark() ? '☀' : '☾');
   const soundBtn = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('nav.sound'), 'aria-pressed': String(store.get().sound), title: t('nav.sound'),
@@ -39,20 +54,26 @@ function buildShell(page, main) {
   const other = lang === 'fr' ? 'en' : 'fr';
   const langBtn = h('button', { type: 'button', class: 'icon-btn lang', 'aria-label': t('nav.language'), title: t('nav.language'), onclick: () => setLang(other) }, other.toUpperCase());
   const header = h('header', { class: 'site-header' },
+    menuBtn,
     h('a', { class: 'brand', href: url('index.html') }, h('span', { 'aria-hidden': 'true' }, '♞ '), t('app.name')),
-    nav,
-    h('div', { class: 'tools' }, soundBtn, themeBtn, langBtn,
-      h('a', { class: 'icon-btn gear', href: url('settings.html'), 'aria-label': t('nav.settings'), title: t('nav.settings'), 'aria-current': page === 'settings' ? 'page' : null }, '⚙')));
+    h('div', { class: 'tools' }, soundBtn, themeBtn, langBtn));
   const footer = h('footer', { class: 'site-footer' },
     h('a', { href: url('credits.html') }, t('nav.credits')), ' · GPL-3.0');
-  document.body.prepend(h('a', { class: 'skip', href: '#main' }, t('nav.skip')), header);
+  document.body.prepend(h('a', { class: 'skip', href: '#main' }, t('nav.skip')), header, scrim, drawer);
   main.after(footer);
 }
 
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
   if (location.protocol === 'file:') return;
-  navigator.serviceWorker.register(url('sw.js')).catch(() => {});
+  const hadController = !!navigator.serviceWorker.controller;
+  // When a new version takes over, reload once so the page and its scripts come from the same release.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || sessionStorage.getItem('sw-reloaded')) return;
+    sessionStorage.setItem('sw-reloaded', '1');
+    location.reload();
+  });
+  navigator.serviceWorker.register(url('sw.js'), { updateViaCache: 'none' }).then((reg) => reg.update().catch(() => {})).catch(() => {});
 }
 
 export { getJSON };

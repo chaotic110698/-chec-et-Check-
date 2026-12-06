@@ -7,7 +7,7 @@ import { Board, Chess } from '../board.js';
 import * as store from '../storage.js';
 import * as sound from '../sound.js';
 
-const { main } = await boot('index', { titleKey: 'repertoire.title', glossary: false });
+const { main } = await boot('repertoire', { titleKey: 'repertoire.title', glossary: false });
 const params = new URLSearchParams(location.search);
 const index = await getJSON('data/openings/index.json');
 const openings = await Promise.all(index.openings.map((id) => getJSON('data/openings/' + id + '.json')));

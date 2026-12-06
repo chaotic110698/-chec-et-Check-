@@ -20,19 +20,33 @@ const pawns = (cp) => (cp / 100).toFixed(1);
 const fmtEval = (e) => (e.mate != null ? t('play.mateIn', { n: Math.abs(e.mate) }) : (e.cp >= 0 ? '+' : '') + pawns(e.cp));
 
 // ---------- setup ----------
+const bandOf = (i) => Math.min(5, Math.floor(i / 2) + 1); // levels 1-2, 3-4, ... -> descriptions 1..5
 function setup() {
   gen++; over = false;
   if (board) { board.destroy(); board = null; }
-  const lvl = h('select', { id: 'lvl' }, LEVELS.map((_, i) => h('option', { value: i }, t('play.levelN', { n: i + 1, name: t('play.levels.' + (i + 1)) }))));
-  lvl.value = levelIdx;
-  lvl.addEventListener('change', () => { levelIdx = +lvl.value; store.set('playLevel', levelIdx); });
-  const colors = [['w', 'play.white'], ['b', 'play.black'], ['r', 'play.random']];
-  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': t('play.color') }, colors.map(([k, key]) =>
-    h('button', { type: 'button', class: 'btn', 'aria-pressed': String(colorPick === k), onclick: (e) => {
-      colorPick = k; seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-    } }, t(key))));
-  const err = h('p', { class: 'notice', hidden: true });
-  const go = h('button', { type: 'button', class: 'btn primary', onclick: async () => {
+  const allowUndo = store.get().playUndo !== false;
+  const summary = h('p', { class: 'play-summary', 'aria-live': 'polite' });
+  const lvlName = h('p', { class: 'play-level-name', 'aria-live': 'polite' });
+  const lvlDesc = h('p', { class: 'play-desc' });
+  const sideDesc = h('p', { class: 'play-desc' });
+  const refresh = () => {
+    const sideKey = { w: 'play.white', b: 'play.black', r: 'play.random' }[colorPick];
+    lvlName.textContent = t('play.levelN', { n: levelIdx + 1, name: t('play.levels.' + (levelIdx + 1)) });
+    lvlDesc.textContent = t('play.band.' + bandOf(levelIdx));
+    sideDesc.textContent = t('play.sideHint.' + colorPick);
+    summary.textContent = t('play.summary', { side: t(sideKey), n: levelIdx + 1, name: t('play.levels.' + (levelIdx + 1)) });
+  };
+  const sides = [['w', 'play.white', '♔'], ['b', 'play.black', '♚'], ['r', 'play.random', '🎲']];
+  const sideGrid = h('div', { class: 'tile-grid three', role: 'radiogroup', 'aria-label': t('play.sectionSide') }, sides.map(([k, key, icon]) =>
+    h('button', { type: 'button', class: 'tile', role: 'radio', 'aria-checked': String(colorPick === k), 'data-k': k, onclick: () => {
+      colorPick = k; sideGrid.querySelectorAll('.tile').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.k === k))); refresh();
+    } }, h('span', { class: 'tile-ico', 'aria-hidden': 'true' }, icon), h('span', null, t(key)))));
+  const lvlGrid = h('div', { class: 'tile-grid five', role: 'radiogroup', 'aria-label': t('play.sectionLevel') }, LEVELS.map((_, i) =>
+    h('button', { type: 'button', class: 'tile num', role: 'radio', 'aria-checked': String(levelIdx === i), 'data-i': i, 'aria-label': t('play.pickLevel', { n: i + 1 }) + ' — ' + t('play.levels.' + (i + 1)),
+      onclick: () => { levelIdx = i; store.set('playLevel', i); lvlGrid.querySelectorAll('.tile').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.i === i))); refresh(); } }, String(i + 1))));
+  const undoBox = h('input', { type: 'checkbox', id: 'undoOpt', checked: allowUndo, onchange: (e) => store.set('playUndo', e.target.checked) });
+  const err = h('p', { class: 'notice', hidden: true, role: 'status' });
+  const go = h('button', { type: 'button', class: 'btn primary big', onclick: async () => {
     go.disabled = true; err.hidden = false; err.textContent = t('play.loadingEngine');
     try {
       if (!engine) engine = new Engine();
@@ -41,9 +55,15 @@ function setup() {
     err.hidden = true;
     start(colorPick === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : colorPick);
   } }, t('play.start'));
-  root.replaceChildren(h('p', { class: 'lead' }, t('play.lead')),
-    h('div', { class: 'field' }, h('label', { for: 'lvl' }, t('play.level')), lvl, h('small', null, t('play.lvlHint'))),
-    h('div', { class: 'field' }, h('span', null, t('play.color')), seg), go, err);
+  root.replaceChildren(
+    h('p', { class: 'lead' }, t('play.lead')),
+    h('section', { class: 'setup-card' }, h('h2', null, '1 · ' + t('play.sectionSide')), sideGrid, sideDesc),
+    h('section', { class: 'setup-card' }, h('h2', null, '2 · ' + t('play.sectionLevel')), lvlGrid,
+      lvlName, lvlDesc),
+    h('section', { class: 'setup-card' }, h('h2', null, '3 · ' + t('play.sectionOptions')),
+      h('label', { class: 'set-row', for: 'undoOpt' }, h('span', null, t('play.allowUndo'), h('small', { class: 'sub' }, t('play.allowUndoHint'))), undoBox)),
+    h('div', { class: 'setup-bar' }, summary, go, err));
+  refresh();
 }
 
 // ---------- game ----------
@@ -56,7 +76,7 @@ function start(color) {
   statusEl = h('div', { class: 'status', role: 'status', 'aria-live': 'polite' });
   const host = h('div', { class: 'ex-board' });
   listEl = h('div', { class: 'movelist', 'aria-label': t('play.moves') });
-  undoBtn = h('button', { type: 'button', class: 'btn', onclick: undo }, t('play.undo'));
+  undoBtn = h('button', { type: 'button', class: 'btn', onclick: undo, hidden: store.get().playUndo === false }, t('play.undo'));
   resignBtn = h('button', { type: 'button', class: 'btn danger', onclick: () => finish(t('play.resigned'), 'resign') }, t('play.resign'));
   analyzeBtn = h('button', { type: 'button', class: 'btn primary', hidden: true, onclick: analyze }, t('play.analyze'));
   const flipBtn = h('button', { type: 'button', class: 'btn', onclick: () => board.flip() }, t('play.flip'));

@@ -101,16 +101,33 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   check((await page.locator('.credit').count()) >= 5, 'credits page lists libraries');
 
   // Board skins: choose one in settings, it applies and persists on a lesson board
-  await page.goto(base + 'settings.html');
+  await page.goto(base + 'settings.html#board');
   await page.waitForSelector('.skin');
+  check((await page.locator('.mini-board cg-board').count()) === 1, 'settings: board preview shown');
   await page.click('.skin[data-skin="green"]');
   check((await page.evaluate(() => document.documentElement.dataset.board)) === 'green', 'settings: board skin applied');
   await page.goto(base + 'lesson.html?l=1&id=castling');
   await page.waitForSelector('cg-board');
   check((await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--sq-dark').trim())) === '#739552', 'board skin persists on lessons');
   check((await page.locator('.lesson-nav').count()) === 1, 'lesson: position + prev/next navigation');
-  await page.goto(base + 'settings.html');
+  await page.goto(base + 'settings.html#board');
   await page.click('.skin[data-skin="brown"]');
+
+  // Side drawer menu
+  await page.goto(base + 'index.html');
+  check((await page.locator('.drawer').isVisible()) === false, 'drawer: closed by default');
+  await page.click('.menu-btn');
+  await page.waitForTimeout(350);
+  check((await page.locator('.drawer').isVisible()) === true && (await page.locator('.menu-btn').getAttribute('aria-expanded')) === 'true', 'drawer: opens with the menu button');
+  check((await page.locator('.drawer a').count()) >= 9, 'drawer: lists every section');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(350);
+  check((await page.locator('.drawer').isVisible()) === false, 'drawer: closes with Escape');
+  await page.click('.menu-btn');
+  await page.waitForTimeout(350);
+  await page.locator('.drawer a[href$="games.html"]').click();
+  await page.waitForSelector('.card');
+  check(page.url().includes('games.html'), 'drawer: navigates to a page');
 
   // Famous games: list, replay, annotated key moment, keyboard
   await page.goto(base + 'games.html');
@@ -244,8 +261,10 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.screenshot({ path: `${shots}/puzzles.png` });
 
   await page.goto(base + 'play.html');
-  await page.waitForSelector('#lvl');
-  await page.selectOption('#lvl', '1');
+  await page.waitForSelector('.tile.num');
+  check((await page.locator('.setup-card').count()) === 3, 'play: setup sections (side, difficulty, options)');
+  await page.click('.tile.num[data-i="1"]');
+  check((await page.locator('.tile.num[aria-checked="true"]').getAttribute('data-i')) === '1', 'play: level tile selected');
   await page.locator('button.primary').click();
   await page.waitForSelector('.board-wrap', { timeout: 25000 });
   await page.evaluate(() => { const b = document.querySelector('.board-wrap').__board; b.cg.selectSquare('e2'); b.cg.selectSquare('e4'); });
@@ -300,7 +319,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.waitForSelector('.lex', { timeout: 8000 });
   check(true, 'offline: lexicon loads');
   await page.goto(base + 'play.html');
-  await page.waitForSelector('#lvl', { timeout: 8000 });
+  await page.waitForSelector('.tile.num', { timeout: 8000 });
   await page.locator('button.primary').click();
   await page.waitForSelector('.board-wrap', { timeout: 25000 });
   await page.evaluate(() => { const b = document.querySelector('.board-wrap').__board; b.cg.selectSquare('e2'); b.cg.selectSquare('e4'); });

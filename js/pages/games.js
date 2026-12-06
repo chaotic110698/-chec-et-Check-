@@ -5,7 +5,7 @@ import { L, t } from '../i18n.js';
 import { h, md } from '../dom.js';
 import { Board, Chess } from '../board.js';
 
-const { main } = await boot('index', { titleKey: 'games.title', glossary: true });
+const { main } = await boot('games', { titleKey: 'games.title', glossary: true });
 const params = new URLSearchParams(location.search);
 const index = await getJSON('data/games/index.json');
 const games = await Promise.all(index.games.map((id) => getJSON('data/games/' + id + '.json')));

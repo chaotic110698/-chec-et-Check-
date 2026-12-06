@@ -14,7 +14,14 @@
     "language": "Changer de langue",
     "skip": "Aller au contenu",
     "puzzles": "Puzzles",
-    "play": "Jouer"
+    "play": "Jouer",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "repertoire": "Répertoire d'ouvertures",
+    "games": "Grandes parties",
+    "groupLearn": "Apprendre",
+    "groupTrain": "S'entraîner",
+    "groupMe": "Moi"
   },
   "common": {
     "back": "Retour",
@@ -176,7 +183,16 @@
       "purple": "Violet",
       "coral": "Corail",
       "contrast": "Contraste élevé"
-    }
+    },
+    "catGeneral": "Général",
+    "catBoard": "Échiquier",
+    "catData": "Données",
+    "catLevels": "Niveaux",
+    "appearance": "Apparence",
+    "soundTitle": "Sons",
+    "previewTitle": "Aperçu",
+    "helpers": "Aides à la lecture",
+    "reloadNote": "Ces deux options s'appliquent aux plateaux ouverts à partir de maintenant."
   },
   "credits": {
     "intro": "Ce site est libre et gratuit. Il repose sur le travail de nombreux auteurs, merci à eux.",
@@ -402,7 +418,7 @@
     "white": "Blancs",
     "black": "Noirs",
     "random": "Au hasard",
-    "start": "Commencer la partie",
+    "start": "Commencer à jouer",
     "loadingEngine": "Chargement du moteur…",
     "engineError": "Le moteur n'a pas pu démarrer sur cet appareil.",
     "thinking": "L'ordinateur réfléchit…",
@@ -430,7 +446,7 @@
     "played": "Joué : {m}",
     "prev": "Précédent",
     "nextMove": "Suivant",
-    "summary": "Bilan",
+    "summary": "Résumé : {side} · niveau {n} ({name})",
     "good": "Bon coup",
     "inaccuracy": "Imprécision",
     "mistake": "Erreur",
@@ -460,7 +476,25 @@
       "9": "Très fort",
       "10": "Maximum"
     },
-    "accuracyLabel": "Précision"
+    "accuracyLabel": "Précision",
+    "sectionSide": "Ton camp",
+    "sectionLevel": "Difficulté",
+    "sectionOptions": "Options",
+    "allowUndo": "Autoriser l'annulation d'un coup",
+    "allowUndoHint": "Pratique pour apprendre : tu peux reprendre ton dernier coup.",
+    "pickLevel": "Choisis le niveau {n}",
+    "band": {
+      "1": "Fait beaucoup d'erreurs volontaires : idéal pour découvrir le jeu.",
+      "2": "Joue des coups simples et se trompe souvent.",
+      "3": "Résiste correctement mais laisse passer des tactiques.",
+      "4": "Solide : il faut jouer précisément pour gagner.",
+      "5": "Très fort : le niveau maximum du moteur."
+    },
+    "sideHint": {
+      "w": "Tu joues en premier.",
+      "b": "L'ordinateur joue en premier.",
+      "r": "Le hasard décide."
+    }
   },
   "repertoire": {
     "title": "Répertoire d'ouvertures",

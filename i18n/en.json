@@ -14,7 +14,14 @@
     "language": "Change language",
     "skip": "Skip to content",
     "puzzles": "Puzzles",
-    "play": "Play"
+    "play": "Play",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "repertoire": "Opening repertoire",
+    "games": "Famous games",
+    "groupLearn": "Learn",
+    "groupTrain": "Practise",
+    "groupMe": "Me"
   },
   "common": {
     "back": "Back",
@@ -176,7 +183,16 @@
       "purple": "Purple",
       "coral": "Coral",
       "contrast": "High contrast"
-    }
+    },
+    "catGeneral": "General",
+    "catBoard": "Board",
+    "catData": "Data",
+    "catLevels": "Levels",
+    "appearance": "Appearance",
+    "soundTitle": "Sounds",
+    "previewTitle": "Preview",
+    "helpers": "Reading aids",
+    "reloadNote": "These two options apply to boards opened from now on."
   },
   "credits": {
     "intro": "This site is free and open. It builds on the work of many authors, thank you to them.",
@@ -402,7 +418,7 @@
     "white": "White",
     "black": "Black",
     "random": "Random",
-    "start": "Start the game",
+    "start": "Start playing",
     "loadingEngine": "Loading the engine…",
     "engineError": "The engine could not start on this device.",
     "thinking": "The computer is thinking…",
@@ -430,7 +446,7 @@
     "played": "Played: {m}",
     "prev": "Previous",
     "nextMove": "Next",
-    "summary": "Summary",
+    "summary": "Summary: {side} · level {n} ({name})",
     "good": "Good move",
     "inaccuracy": "Inaccuracy",
     "mistake": "Mistake",
@@ -460,7 +476,25 @@
       "9": "Very strong",
       "10": "Maximum"
     },
-    "accuracyLabel": "Accuracy"
+    "accuracyLabel": "Accuracy",
+    "sectionSide": "Your side",
+    "sectionLevel": "Difficulty",
+    "sectionOptions": "Options",
+    "allowUndo": "Allow taking back a move",
+    "allowUndoHint": "Handy for learning: you can retake your last move.",
+    "pickLevel": "Pick level {n}",
+    "band": {
+      "1": "Makes many deliberate mistakes: ideal to discover the game.",
+      "2": "Plays simple moves and often slips.",
+      "3": "Holds up reasonably but misses tactics.",
+      "4": "Solid: you need to play precisely to win.",
+      "5": "Very strong: the engine's top level."
+    },
+    "sideHint": {
+      "w": "You move first.",
+      "b": "The computer moves first.",
+      "r": "Chance decides."
+    }
   },
   "repertoire": {
     "title": "Opening repertoire",

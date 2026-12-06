@@ -1,5 +1,6 @@
 // Service worker: precaches the whole site (precache.json) so it works offline; updates when the version changes.
 const PREFIX = 'chess-site-';
+const BUILD = 'bd46833344e10238106298674b5b22b54fc3d35f';  // stamped by tools/build-precache.js so that every release changes this file (and therefore updates the service worker)
 let versionPromise = null;
 const manifest = () => fetch(new URL('precache.json', self.registration.scope), { cache: 'no-store' }).then((r) => r.json());
 

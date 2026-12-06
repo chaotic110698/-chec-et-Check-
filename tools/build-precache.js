@@ -19,8 +19,20 @@ export function buildPrecache(root) {
   walk(root);
   files.sort();
   const hash = crypto.createHash('sha1');
-  for (const f of files) { hash.update(f); hash.update(fs.readFileSync(path.join(root, f))); }
-  const out = { version: hash.digest('hex'), files };
+  const BUILD_RE = /const BUILD = '[^']*';/;
+  for (const f of files) {
+    hash.update(f);
+    let buf = fs.readFileSync(path.join(root, f));
+    if (f === 'sw.js') buf = Buffer.from(buf.toString('utf8').replace(BUILD_RE, "const BUILD = '';")); // the stamp itself must not change the hash
+    hash.update(buf);
+  }
+  const version = hash.digest('hex');
+  // Stamp the version into sw.js: browsers only install a new service worker when sw.js itself changes byte-wise.
+  const swPath = path.join(root, 'sw.js');
+  const sw = fs.readFileSync(swPath, 'utf8');
+  const stamped = sw.replace(BUILD_RE, `const BUILD = '${version}';`);
+  if (stamped !== sw) fs.writeFileSync(swPath, stamped);
+  const out = { version, files };
   fs.writeFileSync(path.join(root, 'precache.json'), JSON.stringify(out, null, 1) + '\n');
   return out;
 }

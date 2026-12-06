@@ -3,6 +3,7 @@ import { getJSON } from '../paths.js';
 import { t, L, LANGS, setLang, lang } from '../i18n.js';
 import { h } from '../dom.js';
 import * as store from '../storage.js';
+import { Board } from '../board.js';
 
 const { main } = await boot('settings', { titleKey: 'nav.settings', glossary: false });
 const { levels } = await getJSON('data/levels.json');
@@ -17,8 +18,8 @@ const SKINS = { brown: ['#f0d9b5', '#b58863'], green: ['#ebecd0', '#739552'], bl
 const skinBtns = Object.entries(SKINS).map(([id, [l, d]]) => h('button', { type: 'button', class: 'skin', role: 'radio', 'aria-checked': String((s.board || 'brown') === id), 'data-skin': id,
   onclick: () => { store.set('board', id); applyTheme(); skinBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.skin === id))); } },
   h('span', { class: 'sw', style: '--l:' + l + ';--d:' + d, 'aria-hidden': 'true' }), t('settings.skin.' + id)));
-const coordsBox = h('input', { type: 'checkbox', checked: s.coords !== false, onchange: (e) => store.set('coords', e.target.checked) });
-const hintsBox = h('input', { type: 'checkbox', checked: s.hints !== false, onchange: (e) => store.set('hints', e.target.checked) });
+const coordsBox = h('input', { type: 'checkbox', checked: s.coords !== false, onchange: (e) => { store.set('coords', e.target.checked); open('board'); } });
+const hintsBox = h('input', { type: 'checkbox', checked: s.hints !== false, onchange: (e) => { store.set('hints', e.target.checked); open('board'); } });
 const msg = h('p', { class: 'notice', role: 'status', hidden: true });
 const flash = (txt) => { msg.hidden = false; msg.textContent = txt; };
 
@@ -32,18 +33,46 @@ const exportBtn = h('button', { type: 'button', class: 'btn', onclick: () => {
   document.body.append(a); a.click(); a.remove();
 } }, t('settings.export'));
 
-main.append(
-  h('h1', null, t('nav.settings')),
-  h('div', { class: 'settings' }, row(t('settings.language'), langSel), row(t('settings.themeLabel'), themeSel), row(t('settings.sound'), soundBox), row(t('settings.coords'), coordsBox), row(t('settings.hints'), hintsBox)),
-  h('h2', null, t('settings.board')),
-  h('p', null, t('settings.boardHelp')),
-  h('div', { class: 'skin-grid', role: 'radiogroup', 'aria-label': t('settings.board') }, skinBtns),
-  h('h2', null, t('settings.data')),
-  h('p', null, t('settings.dataText')),
-  h('div', { class: 'row' }, exportBtn, h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, t('settings.import')), file,
-    h('button', { type: 'button', class: 'btn danger', onclick: () => { if (confirm(t('settings.resetConfirm'))) { store.resetAll(); flash(t('settings.resetDone')); } } }, t('settings.reset'))),
-  msg,
-  h('h2', null, t('settings.unlock')),
-  h('p', null, t('settings.unlockText')),
-  h('div', { class: 'settings' }, levels.filter((l) => l.id > 1).map((l) => row(l.id + '. ' + L(l.title),
-    h('input', { type: 'checkbox', checked: !!s.unlocked[l.id], onchange: (e) => store.unlock(l.id, e.target.checked) })))));
+const section = (title, ...kids) => h('section', { class: 'setup-card' }, h('h2', null, title), ...kids);
+const preview = h('div', { class: 'mini-board' });
+let previewBoard = null;
+const panels = {
+  general: () => [
+    section(t('settings.appearance'), h('div', { class: 'settings' }, row(t('settings.language'), langSel), row(t('settings.themeLabel'), themeSel))),
+    section(t('settings.soundTitle'), h('div', { class: 'settings' }, row(t('settings.sound'), soundBox))),
+  ],
+  board: () => {
+    queueMicrotask(() => { if (previewBoard) previewBoard.destroy(); previewBoard = new Board(preview, { mode: 'view', fen: 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', arrows: [['h5', 'f7', 'red']] }); });
+    return [
+      section(t('settings.board'), h('p', null, t('settings.boardHelp')), h('div', { class: 'skin-grid', role: 'radiogroup', 'aria-label': t('settings.board') }, skinBtns),
+        h('h3', null, t('settings.previewTitle')), preview),
+      section(t('settings.helpers'), h('div', { class: 'settings' }, row(t('settings.coords'), coordsBox), row(t('settings.hints'), hintsBox)), h('p', { class: 'sub' }, t('settings.reloadNote'))),
+    ];
+  },
+  data: () => [
+    section(t('settings.data'), h('p', null, t('settings.dataText')),
+      h('div', { class: 'row' }, exportBtn, h('button', { type: 'button', class: 'btn', onclick: () => file.click() }, t('settings.import')), file,
+        h('button', { type: 'button', class: 'btn danger', onclick: () => { if (confirm(t('settings.resetConfirm'))) { store.resetAll(); flash(t('settings.resetDone')); } } }, t('settings.reset'))),
+      msg),
+  ],
+  levels: () => [
+    section(t('settings.unlock'), h('p', null, t('settings.unlockText')),
+      h('div', { class: 'settings' }, levels.filter((l) => l.id > 1).map((l) => row(l.id + '. ' + L(l.title),
+        h('input', { type: 'checkbox', checked: !!s.unlocked[l.id], onchange: (e) => store.unlock(l.id, e.target.checked) }))))),
+  ],
+};
+const cats = ['general', 'board', 'data', 'levels'];
+const cap = { general: 'settings.catGeneral', board: 'settings.catBoard', data: 'settings.catData', levels: 'settings.catLevels' };
+const tablist = h('div', { class: 'seg tabs-seg', role: 'tablist', 'aria-label': t('nav.settings') });
+const panel = h('div', { class: 'tab-panel', role: 'tabpanel', tabindex: '-1' });
+function open(cat, focus = false) {
+  if (previewBoard && cat !== 'board') { previewBoard.destroy(); previewBoard = null; }
+  tablist.querySelectorAll('[role=tab]').forEach((b) => { const on = b.dataset.cat === cat; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+  panel.setAttribute('aria-labelledby', 'tab-' + cat);
+  panel.replaceChildren(...panels[cat]());
+  history.replaceState(null, '', '#' + cat);
+}
+cats.forEach((c) => tablist.append(h('button', { type: 'button', class: 'btn', role: 'tab', id: 'tab-' + c, 'data-cat': c, 'aria-selected': 'false', onclick: () => open(c),
+  onkeydown: (e) => { const k = cats.indexOf(c); if (e.key === 'ArrowRight') { open(cats[(k + 1) % cats.length], true); e.preventDefault(); } else if (e.key === 'ArrowLeft') { open(cats[(k + cats.length - 1) % cats.length], true); e.preventDefault(); } } }, t(cap[c]))));
+main.append(h('h1', null, t('nav.settings')), tablist, panel);
+open(cats.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'general');

@@ -14,8 +14,8 @@ Site statique **bilingue FR/EN** pour apprendre les échecs de zéro à ~2200 El
 ## Structure
 ```
 index.html level.html lesson.html lexicon.html progress.html settings.html credits.html puzzles.html play.html repertoire.html games.html   pages (coquilles vides, tout est rendu par JS)
-sw.js  manifest.webmanifest  precache.json (généré)   PWA / hors-ligne
-js/app.js          coquille commune (langue, thème, en-tête, SW)
+sw.js  manifest.webmanifest  precache.json (généré)   PWA / hors-ligne (sw.js reçoit un tampon BUILD par build-precache.js : sans lui le navigateur ne détecte jamais de mise à jour)
+js/app.js          coquille commune (langue, thème, en-tête + menu latéral rétractable, SW)
 js/i18n.js         t(clé), L({fr,en}), détection de langue
 js/storage.js      progression localStorage + export/import JSON
 js/board.js        plateau = chessground + chess.js (positionOf accepte fen OU moves)
@@ -76,3 +76,5 @@ Chaque leçon : explication courte + position interactive + 3 à 10 exercices v�
 - **Phase 3 (faite)** : niveau 3 fait (10 leçons : finales de base vérifiées avec Stockfish + 5 ouvertures, lignes théoriques connues seulement). niveau 4 fait (7 leçons + quiz + mode Répertoire : 15 arbres, explorateur, entraînement à répétition espacée). niveau 5 fait (9 leçons + quiz : structure de pions, avant-postes, colonnes, échanges, prophylaxie, attaque de roi, plan, conversion, finales ; les exercices `tap` sont calculés, les `mc` positionnels sont du savoir de manuel non vérifiable au moteur). niveau 6 fait (8 leçons + quiz : calcul, Lucena/Philidor, opposition, sacrifices positionnels, dynamique, finales de pièces légères, jeu pratique, partie de l'Opéra ; positions de finale vérifiées avec Stockfish). Phase 3 terminée.
 
 - **Grandes parties (faite)** : 6 parties commentées point par point (Immortelle, Toujours Verte, Opéra, Partie du siècle, Kasparov–Topalov 1999, Fischer–Spassky 1972 partie 6), lecteur avec évaluation Stockfish ; coups vérifiés par validate.js (légalité), commentaires appuyés sur l'analyse Stockfish. Scores saisis de mémoire : à relire si doute.
+
+- **Ergonomie (faite)** : menu latéral rétractable (remplace la barre du bas), réglages par catégories (Général / Échiquier / Données / Niveaux) avec aperçu des skins, écran Jouer en 3 sections + bouton « Commencer à jouer » fixe en bas, coordonnées de l'échiquier lisibles, mise à jour automatique du service worker.
