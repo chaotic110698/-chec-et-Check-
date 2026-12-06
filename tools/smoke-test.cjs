@@ -113,6 +113,16 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   await page.goto(base + 'settings.html#board');
   await page.click('.skin[data-skin="brown"]');
 
+  // Piece sets: choose one, check that the piece image really changes and loads
+  await page.click('.skin[data-piece="merida"]');
+  check((await page.evaluate(() => document.documentElement.dataset.pieces)) === 'merida', 'settings: piece set applied');
+  await page.goto(base + 'lesson.html?l=1&id=castling');
+  await page.waitForSelector('cg-board piece');
+  const pieceBg = await page.evaluate(() => getComputedStyle(document.querySelector('cg-board piece.white')).backgroundImage);
+  check(/pieces\/merida\//.test(pieceBg), 'piece set persists on lessons');
+  await page.goto(base + 'settings.html#board');
+  await page.click('.skin[data-piece="cburnett"]');
+
   // Side drawer menu
   await page.goto(base + 'index.html');
   check((await page.locator('.drawer').isVisible()) === false, 'drawer: closed by default');

@@ -36,6 +36,46 @@
       "file": "licenses/cburnett-pieces.txt"
     },
     {
+      "id": "pieces-merida",
+      "name": "Merida piece set",
+      "author": "Armando Hernandez Marroquin (via Lichess)",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/lichess-org/lila/tree/master/public/piece/merida",
+      "file": "licenses/merida-pieces.txt"
+    },
+    {
+      "id": "pieces-chessnut",
+      "name": "Chessnut piece set",
+      "author": "Alexis Luengas",
+      "license": "Apache-2.0",
+      "url": "https://github.com/LexLuengas/chessnut-pieces",
+      "file": "licenses/chessnut-pieces-Apache-2.0.txt"
+    },
+    {
+      "id": "pieces-chessart",
+      "name": "Fantasy, Spatial and Celtic piece sets",
+      "author": "Maurizio Monge",
+      "license": "MIT",
+      "url": "https://github.com/maurimo/chess-art",
+      "file": "licenses/chess-art-MIT.txt"
+    },
+    {
+      "id": "pieces-lichess",
+      "name": "Letter and Pixel piece sets",
+      "author": "usolando; therealqtpi (via Lichess)",
+      "license": "AGPL-3.0-or-later",
+      "url": "https://github.com/lichess-org/lila/tree/master/public/piece",
+      "file": "licenses/lichess-pieces-AGPL-3.0.txt"
+    },
+    {
+      "id": "pieces-rhosgfx",
+      "name": "RhosGFX piece set",
+      "author": "RhosGFX",
+      "license": "CC0 1.0",
+      "url": "https://rhosgfx.itch.io/",
+      "file": "licenses/rhosgfx-pieces-CC0.txt"
+    },
+    {
       "id": "puzzles",
       "name": "Lichess puzzle database",
       "author": "Lichess.org",

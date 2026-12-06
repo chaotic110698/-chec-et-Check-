@@ -18,6 +18,10 @@ const SKINS = { brown: ['#f0d9b5', '#b58863'], green: ['#ebecd0', '#739552'], bl
 const skinBtns = Object.entries(SKINS).map(([id, [l, d]]) => h('button', { type: 'button', class: 'skin', role: 'radio', 'aria-checked': String((s.board || 'brown') === id), 'data-skin': id,
   onclick: () => { store.set('board', id); applyTheme(); skinBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.skin === id))); } },
   h('span', { class: 'sw', style: '--l:' + l + ';--d:' + d, 'aria-hidden': 'true' }), t('settings.skin.' + id)));
+const PIECES = ['cburnett', 'merida', 'chessnut', 'letter', 'pixel', 'fantasy', 'spatial', 'celtic', 'rhosgfx'];
+const pieceBtns = PIECES.map((id) => h('button', { type: 'button', class: 'skin', role: 'radio', 'aria-checked': String((s.pieces || 'cburnett') === id), 'data-piece': id,
+  onclick: () => { store.set('pieces', id); applyTheme(); pieceBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.piece === id))); } },
+  h('span', { class: 'pc', 'aria-hidden': 'true' }, ['wN', 'bQ'].map((p) => h('img', { src: 'pieces/' + id + '/' + p + '.svg', alt: '', width: 32, height: 32, loading: 'lazy' }))), t('settings.piece.' + id)));
 const coordsBox = h('input', { type: 'checkbox', checked: s.coords !== false, onchange: (e) => { store.set('coords', e.target.checked); open('board'); } });
 const hintsBox = h('input', { type: 'checkbox', checked: s.hints !== false, onchange: (e) => { store.set('hints', e.target.checked); open('board'); } });
 const msg = h('p', { class: 'notice', role: 'status', hidden: true });
@@ -46,6 +50,7 @@ const panels = {
     return [
       section(t('settings.board'), h('p', null, t('settings.boardHelp')), h('div', { class: 'skin-grid', role: 'radiogroup', 'aria-label': t('settings.board') }, skinBtns),
         h('h3', null, t('settings.previewTitle')), preview),
+      section(t('settings.pieces'), h('p', null, t('settings.piecesHelp')), h('div', { class: 'skin-grid', role: 'radiogroup', 'aria-label': t('settings.pieces') }, pieceBtns)),
       section(t('settings.helpers'), h('div', { class: 'settings' }, row(t('settings.coords'), coordsBox), row(t('settings.hints'), hintsBox)), h('p', { class: 'sub' }, t('settings.reloadNote'))),
     ];
   },

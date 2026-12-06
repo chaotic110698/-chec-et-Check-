@@ -192,7 +192,20 @@
     "soundTitle": "Sons",
     "previewTitle": "Aperçu",
     "helpers": "Aides à la lecture",
-    "reloadNote": "Ces deux options s'appliquent aux plateaux ouverts à partir de maintenant."
+    "reloadNote": "Ces deux options s'appliquent aux plateaux ouverts à partir de maintenant.",
+    "piece": {
+      "cburnett": "Classique (Cburnett)",
+      "merida": "Merida",
+      "chessnut": "Chessnut",
+      "letter": "Lettres",
+      "pixel": "Pixel",
+      "fantasy": "Fantasy",
+      "spatial": "Spatial",
+      "celtic": "Celtique",
+      "rhosgfx": "RhosGFX"
+    },
+    "pieces": "Pièces",
+    "piecesHelp": "Choisis le style des pièces (valable partout dans le site)."
   },
   "credits": {
     "intro": "Ce site est libre et gratuit. Il repose sur le travail de nombreux auteurs, merci à eux.",
@@ -207,7 +220,12 @@
       "chessjs": "Règles du jeu : coups légaux, échec et mat, FEN, PGN.",
       "stockfish": "Moteur d'échecs qui tourne dans le navigateur (WebAssembly, un seul thread) : utilisé pour jouer contre l'ordinateur et analyser les parties.",
       "pieces": "Jeu de pièces affiché sur l'échiquier.",
-      "puzzles": "Base de puzzles tactiques de Lichess (domaine public, CC0) : une sélection de puzzles populaires, par thème."
+      "puzzles": "Base de puzzles tactiques de Lichess (domaine public, CC0) : une sélection de puzzles populaires, par thème.",
+      "pieces-merida": "Jeu de pièces « Merida », proposé dans les réglages.",
+      "pieces-chessnut": "Jeu de pièces « Chessnut », proposé dans les réglages.",
+      "pieces-chessart": "Jeux de pièces « Fantasy », « Spatial » et « Celtic », proposés dans les réglages.",
+      "pieces-lichess": "Jeux de pièces « Letter » et « Pixel », proposés dans les réglages.",
+      "pieces-rhosgfx": "Jeu de pièces « RhosGFX », proposé dans les réglages."
     }
   },
   "puzzle": {

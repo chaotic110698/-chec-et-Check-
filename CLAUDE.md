@@ -33,6 +33,7 @@ data/openings/<id>.json  arbres de répertoire : {id, side, title, desc, vs?, tr
 data/games/<id>.json    grandes parties : {id, white, black, year, result, title, blurb, intro, event, moves:[SAN], notes:[{ply,t{fr,en},kind?,arrows?,circles?}], ev:[cp par demi-coup, Stockfish], evalDepth, takeaways} + index.json (js/pages/games.js)
 data/lexicon/*.json     lexique (index.json liste les fichiers)
 data/credits.json
+pieces/<jeu>/wK.svg…  jeux de pièces (9, licences GPL-compatibles dans licenses/) ; CSS généré dans css/style.css, choix via data-pieces sur <html>
 i18n/fr.json en.json
 lib/               chessground, chess.js, stockfish (vendorisés)   licenses/
 tools/validate.js  porte de qualité (obligatoire avant commit)

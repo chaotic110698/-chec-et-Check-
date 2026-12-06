@@ -192,7 +192,20 @@
     "soundTitle": "Sounds",
     "previewTitle": "Preview",
     "helpers": "Reading aids",
-    "reloadNote": "These two options apply to boards opened from now on."
+    "reloadNote": "These two options apply to boards opened from now on.",
+    "piece": {
+      "cburnett": "Classic (Cburnett)",
+      "merida": "Merida",
+      "chessnut": "Chessnut",
+      "letter": "Letters",
+      "pixel": "Pixel",
+      "fantasy": "Fantasy",
+      "spatial": "Spatial",
+      "celtic": "Celtic",
+      "rhosgfx": "RhosGFX"
+    },
+    "pieces": "Pieces",
+    "piecesHelp": "Pick the piece style (used everywhere on the site)."
   },
   "credits": {
     "intro": "This site is free and open. It builds on the work of many authors, thank you to them.",
@@ -207,7 +220,12 @@
       "chessjs": "Rules of the game: legal moves, checkmate, FEN, PGN.",
       "stockfish": "Chess engine running in the browser (WebAssembly, single thread): used to play the computer and analyse games.",
       "pieces": "Piece set shown on the board.",
-      "puzzles": "Lichess tactics puzzle database (public domain, CC0): a selection of popular puzzles, by theme."
+      "puzzles": "Lichess tactics puzzle database (public domain, CC0): a selection of popular puzzles, by theme.",
+      "pieces-merida": "“Merida” piece set, offered in the settings.",
+      "pieces-chessnut": "“Chessnut” piece set, offered in the settings.",
+      "pieces-chessart": "“Fantasy”, “Spatial” and “Celtic” piece sets, offered in the settings.",
+      "pieces-lichess": "“Letter” and “Pixel” piece sets, offered in the settings.",
+      "pieces-rhosgfx": "“RhosGFX” piece set, offered in the settings."
     }
   },
   "puzzle": {

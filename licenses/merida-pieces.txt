@@ -1,0 +1,3 @@
+Chess piece set "merida"
+Author: Armando Hernandez Marroquin (via Lichess)
+License: GNU General Public License, version 2 or (at your option) any later version. https://www.gnu.org/licenses/gpl-2.0.txt
