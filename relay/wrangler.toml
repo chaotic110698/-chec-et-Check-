@@ -1,0 +1,16 @@
+# Cloudflare Worker: tiny relay for the multiplayer mode (see README.md in this folder).
+name = "chess-relay"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Sites allowed to open a room (comma separated). Everything else gets a 403.
+ALLOWED_ORIGINS = "https://chaotic110698.github.io"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

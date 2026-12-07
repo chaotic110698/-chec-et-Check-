@@ -1,5 +1,5 @@
 {
- "version": "a610f3b8235895884ea9dea9f344383dd19ac3be",
+ "version": "51ab8c030b3279de54fffcfc3ad76306d5689a44",
  "files": [
   "LICENSE",
   "credits.html",
@@ -140,6 +140,7 @@
   "data/puzzles/trappedPiece.json",
   "data/puzzles/xRayAttack.json",
   "data/puzzles/zugzwang.json",
+  "data/relay.json",
   "games.html",
   "i18n/en.json",
   "i18n/fr.json",

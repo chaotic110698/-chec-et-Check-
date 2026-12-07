@@ -23,7 +23,8 @@ js/exercise.js     moteur d'exercices : find, line, reach, tap, mc, puzzle
 js/puzzle.js       PuzzlePlayer : puzzle Lichess (1er coup = adversaire, puis le joueur)
 js/engine.js       Stockfish en Web Worker (UCI), 10 niveaux ; file d'attente des recherches
 js/glossary.js     soulignement automatique des termes du lexique + infobulle
-js/mp.js           multijoueur P2P (WebRTC, sans serveur de jeu) : codes d'invitation/réponse, salon, parties, pendules, chat ; tout message reçu est validé (taille, type, coups re-vérifiés par chess.js). Singleton `room`.
+js/mp.js           multijoueur via relais chiffré : salon, parties, pendules, chat ; tout message reçu est authentifié (AES-GCM), anti-rejeu, validé (taille, type, coups re-vérifiés par chess.js). Singleton `room`.
+relay/             Worker Cloudflare du relais (worker.js, wrangler.toml, README.md) — non précaché, non servi par le site
 js/dom.js sound.js paths.js theme-init.js
 js/pages/*.js      une page = un fichier
 css/style.css      thème clair (indigo) / sombre (or sur ardoise) via variables CSS ; ≥1000 px : menu latéral permanent + mises en page 2 colonnes (.split = plateau à gauche, reste à droite)
@@ -79,6 +80,6 @@ Chaque leçon : explication courte + position interactive + 3 à 10 exercices v�
 
 - **Grandes parties (faite)** : 6 parties commentées point par point (Immortelle, Toujours Verte, Opéra, Partie du siècle, Kasparov–Topalov 1999, Fischer–Spassky 1972 partie 6), lecteur avec évaluation Stockfish ; coups vérifiés par validate.js (légalité), commentaires appuyés sur l'analyse Stockfish. Scores saisis de mémoire : à relire si doute.
 
-- **Multijoueur (fait)** : page multiplayer.html (option A : WebRTC, échange manuel lien/code d'invitation puis code de réponse). Salon avec pseudo, l'hôte choisit cadence (sans limite, bullet/blitz/rapide/classique) et couleurs, l'invité doit se déclarer prêt ; chat, abandon, nulle. Les autres pages s'ouvrent PAR-DESSUS le salon (iframe `window.name='mp-embed'`, voir app.js) pour ne pas couper la connexion ; `window.__keepRoom`. Seul contact externe : serveurs STUN publics (désactivables : « Réseau local uniquement »). Test E2E à deux navigateurs dans smoke-test.cjs.
+- **Multijoueur (fait)** : page multiplayer.html. Les deux navigateurs passent par un petit relais Cloudflare Worker (dossier `relay/`, adresse dans `data/relay.json`) : aucune IP échangée entre joueurs, messages chiffrés de bout en bout (AES-GCM, clé dans le `#` du lien), relais aveugle. Un seul lien d'invitation `multiplayer.html#r=<salon>.<clé>`. Salon avec pseudo, l'hôte choisit cadence (sans limite, bullet/blitz/rapide/classique) et couleurs, l'invité doit se déclarer prêt ; chat, abandon, nulle. Les autres pages s'ouvrent PAR-DESSUS le salon (iframe `window.name='mp-embed'`, voir app.js) pour ne pas couper la connexion ; `window.__keepRoom`. Test E2E à deux navigateurs dans smoke-test.cjs (nécessite `MP_RELAY`, voir relay/README.md).
 
 - **Ergonomie (faite)** : menu latéral rétractable (remplace la barre du bas), réglages par catégories (Général / Échiquier / Données / Niveaux) avec aperçu des skins, écran Jouer en 3 sections + bouton « Commencer à jouer » fixe en bas, coordonnées de l'échiquier lisibles, mise à jour automatique du service worker.

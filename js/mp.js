@@ -1,25 +1,24 @@
-// Multiplayer core: two browsers talk directly over a WebRTC data channel (no game server).
-// The "signalling" (the one-time exchange that lets them find each other) is done by hand:
-// the host sends an invitation code/link, the guest sends back an answer code.
-// Everything received from the other side is untrusted: it is size-limited, type-checked and
-// every chess move is re-validated with chess.js before it is applied.
+// Multiplayer core. The two browsers talk through a tiny relay (Cloudflare Worker, see relay/) so that
+// neither player ever sees the other's IP address. Everything is end-to-end encrypted (AES-GCM) with a key that
+// lives only in the invitation link's #fragment: the relay sees opaque bytes, never moves or chat.
+// Everything received from the other side is untrusted: it is authenticated, replay-protected, size-limited,
+// type-checked, and every chess move is re-validated with chess.js before it is applied.
 import { Chess } from '../lib/chess.js/chess.js';
+import { getJSON } from './paths.js';
+import * as store from './storage.js';
 
 export const TCS = ['none', '1+0', '3+0', '3+2', '5+0', '5+3', '10+0', '15+10', '30+0'];
 export const SIDES = ['w', 'b', 'r'];
-const MAX_CODE = 9000;
-const MAX_SDP = 8000;
 const MAX_MSG = 4096;
 const MAX_CHAT = 300;
 const MAX_NAME = 20;
-const INVITE_TTL = 3600e3;
 const STALE_MS = 60e3;
-const STUN = ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'];
+const PING_MS = 20e3;
 const CTRL = '\\u0000-\\u001f\\u007f-\\u009f\\u200b-\\u200f\\u202a-\\u202e\\u2066-\\u2069';
 
 export const cleanName = (s) => String(s == null ? '' : s).replace(new RegExp('[' + CTRL + ']', 'g'), '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
 export const cleanChat = (s) => String(s == null ? '' : s).replace(new RegExp('[' + CTRL.replace('\\u0000-\\u001f', '\\u0000-\\u0009\\u000b-\\u001f') + ']', 'g'), '').trim().slice(0, MAX_CHAT);
-export const rtcSupported = () => typeof RTCPeerConnection === 'function';
+export const cryptoSupported = () => typeof WebSocket === 'function' && !!(window.crypto && crypto.subtle);
 
 // Time category (same thresholds as Lichess: base seconds + 40 x increment).
 export function tcInfo(tc) {
@@ -30,7 +29,8 @@ export function tcInfo(tc) {
   return { m, s, cat };
 }
 
-// ---------- invitation / answer codes ----------
+
+// ---------- end-to-end encryption ----------
 const toB64u = (u8) => {
   let s = '';
   for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000));
@@ -42,45 +42,40 @@ const fromB64u = (s) => {
   for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
   return u;
 };
-async function pipe(u8, stream) {
-  const w = stream.writable.getWriter();
-  w.write(u8); w.close();
-  return new Uint8Array(await new Response(stream.readable).arrayBuffer());
+export const randomId = (bytes) => toB64u(crypto.getRandomValues(new Uint8Array(bytes)));
+const importKey = (b64) => crypto.subtle.importKey('raw', fromB64u(b64), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function seal(key, obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(obj))));
+  const out = new Uint8Array(12 + ct.length);
+  out.set(iv); out.set(ct, 12);
+  return toB64u(out);
 }
-export async function encodeSignal(obj) {
-  const raw = new TextEncoder().encode(JSON.stringify(obj));
-  if (typeof CompressionStream === 'function') return 'z' + toB64u(await pipe(raw, new CompressionStream('deflate-raw')));
-  return 'p' + toB64u(raw);
+async function unseal(key, text) {
+  if (typeof text !== 'string' || text.length > MAX_MSG * 2 || !/^[A-Za-z0-9_-]+$/.test(text)) return null;
+  try {
+    const u = fromB64u(text);
+    if (u.length < 29) return null;
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12) }, key, u.subarray(12));
+    const o = JSON.parse(new TextDecoder().decode(pt));
+    return o && typeof o === 'object' ? o : null;
+  } catch (e) { return null; } // wrong key / tampered data
 }
-// Accepts a bare code or a full link (…#j=CODE). Throws on anything suspicious.
-export async function decodeSignal(input) {
-  const flat = String(input || '').replace(/\s+/g, '');
-  const m = flat.match(/#j=([A-Za-z0-9_-]+)$/) || flat.match(/^([zp][A-Za-z0-9_-]+)$/);
-  if (!m || m[1].length > MAX_CODE) throw new Error('code');
-  const body = m[1];
-  let raw = fromB64u(body.slice(1));
-  if (body[0] === 'z') {
-    if (typeof DecompressionStream !== 'function') throw new Error('code');
-    raw = await pipe(raw, new DecompressionStream('deflate-raw'));
-  }
-  if (raw.length > 20000) throw new Error('code');
-  const o = JSON.parse(new TextDecoder().decode(raw));
-  if (!o || (o.k !== 'o' && o.k !== 'a') || typeof o.s !== 'string' || typeof o.t !== 'number') throw new Error('code');
-  if (o.s.length > MAX_SDP || !/^v=0\r?\n/.test(o.s) || !/^[\x20-\x7e\r\n]+$/.test(o.s)) throw new Error('code');
-  return { kind: o.k, sdp: o.s, name: cleanName(o.n), time: o.t };
+// Invitation = "<room id>.<key>" (22 + 43 characters), usually inside a link ...multiplayer.html#r=<room id>.<key>
+export function parseInvite(input) {
+  const m = String(input || '').replace(/\s+/g, '').match(/(?:#r=)?([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/);
+  if (!m) throw new Error('code');
+  return { room: m[1], key: m[2] };
 }
-
-function newPC(useStun) {
-  return new RTCPeerConnection({ iceServers: useStun ? [{ urls: STUN }] : [] });
+// Relay address: data/relay.json (set once after deploying the Worker); localStorage "mpRelay" overrides it (tests).
+async function relayBase() {
+  const own = store.get().mpRelay;
+  let base = typeof own === 'string' && own ? own : '';
+  if (!base) { try { base = (await getJSON('data/relay.json')).url || ''; } catch (e) { base = ''; } }
+  base = base.replace(/^https:/, 'wss:').replace(/^http:/, 'ws:').replace(/\/+$/, '');
+  return /^wss?:\/\/[A-Za-z0-9.:_-]+$/.test(base) ? base : '';
 }
-function gathered(pc) {
-  return new Promise((res) => {
-    if (pc.iceGatheringState === 'complete') { res(); return; }
-    const done = () => { if (pc.iceGatheringState === 'complete') res(); };
-    pc.addEventListener('icegatheringstatechange', done);
-    setTimeout(res, 4500);
-  });
-}
+export const relayConfigured = async () => !!(await relayBase());
 
 // ---------- the room ----------
 class Room {
@@ -90,76 +85,69 @@ class Room {
 
   reset() {
     if (this.timer) clearInterval(this.timer);
-    if (this.pc) { try { this.pc.close(); } catch (e) { /* already closed */ } }
+    if (this.ws) { const w = this.ws; this.ws = null; try { w.close(); } catch (e) { /* already closed */ } }
     Object.assign(this, {
-      // idle | hosting | connecting | joining | lobby | game | closed
-      state: 'idle', role: null, pc: null, dc: null, timer: null, name: '', peerName: '',
-      cfg: { tc: '5+0', side: 'r' }, ready: false, game: null, chat: [], invite: '', answer: '',
-      error: '', lost: false, lastSeen: 0, lastPing: 0, burst: [], opened: false, invitedBy: '',
+      // idle | hosting | joining | lobby | game | closed
+      state: 'idle', role: null, ws: null, timer: null, key: null, roomId: '', keyB64: '', name: '', peerName: '',
+      cfg: { tc: '5+0', side: 'r' }, ready: false, game: null, chat: [], invite: '',
+      error: '', lost: false, lastSeen: 0, lastPing: 0, burst: [], opened: false,
+      sid: randomId(8), seq: 0, peerSid: null, peerSeq: 0, tx: Promise.resolve(), rx: Promise.resolve(),
     });
   }
   get active() { return this.state !== 'idle' && this.state !== 'closed'; }
   send(obj) {
-    if (this.dc && this.dc.readyState === 'open') { try { this.dc.send(JSON.stringify(obj)); } catch (e) { /* closing */ } }
+    if (!this.ws || this.ws.readyState !== 1 || !this.key) return;
+    const msg = Object.assign({}, obj, { s: this.sid, q: ++this.seq });
+    const ws = this.ws, key = this.key;
+    this.tx = this.tx.then(async () => { try { const body = await seal(key, msg); if (ws.readyState === 1) ws.send(body); } catch (e) { /* closing */ } });
   }
   sys(key, vars) { this.chat.push({ from: 'sys', key, vars }); }
 
   // ----- connection set-up -----
-  async host(name, useStun) {
+  async host(name) {
     this.reset();
-    this.role = 'host'; this.name = cleanName(name); this.state = 'hosting'; this.emit();
-    try {
-      const pc = newPC(useStun); this.pc = pc;
-      this.#wirePC(pc);
-      this.#wireDC(pc.createDataChannel('chess', { ordered: true }));
-      await pc.setLocalDescription(await pc.createOffer());
-      await gathered(pc);
-      this.invite = await encodeSignal({ k: 'o', s: pc.localDescription.sdp, n: this.name, t: Date.now() });
-    } catch (e) { this.#fail('connect'); return; }
+    this.role = 'host'; this.name = cleanName(name); this.state = 'hosting';
+    this.roomId = randomId(16); this.keyB64 = randomId(32);
+    this.invite = new URL('multiplayer.html', location.href).href + '#r=' + this.roomId + '.' + this.keyB64;
     this.emit();
+    await this.#connect();
   }
-  async acceptAnswer(code) {
-    if (this.role !== 'host' || this.state !== 'hosting' || !this.pc) throw new Error('state');
-    const sig = await decodeSignal(code);
-    if (sig.kind !== 'a') throw new Error('kind');
-    await this.pc.setRemoteDescription({ type: 'answer', sdp: sig.sdp });
-    this.state = 'connecting'; this.emit();
-  }
-  async join(code, name, useStun) {
-    const sig = await decodeSignal(code);
-    if (sig.kind !== 'o') throw new Error('kind');
-    if (Date.now() - sig.time > INVITE_TTL || sig.time > Date.now() + 5 * 60e3) throw new Error('expired');
+  async join(input, name) {
+    const inv = parseInvite(input);
     this.reset();
-    this.role = 'guest'; this.name = cleanName(name); this.invitedBy = sig.name; this.state = 'joining'; this.emit();
-    try {
-      const pc = newPC(useStun); this.pc = pc;
-      this.#wirePC(pc);
-      pc.ondatachannel = (e) => { if (e.channel && e.channel.label === 'chess' && !this.dc) this.#wireDC(e.channel); };
-      await pc.setRemoteDescription({ type: 'offer', sdp: sig.sdp });
-      await pc.setLocalDescription(await pc.createAnswer());
-      await gathered(pc);
-      this.answer = await encodeSignal({ k: 'a', s: pc.localDescription.sdp, n: this.name, t: Date.now() });
-    } catch (e) { this.#fail('connect'); return; }
+    this.role = 'guest'; this.name = cleanName(name); this.state = 'joining';
+    this.roomId = inv.room; this.keyB64 = inv.key;
     this.emit();
+    await this.#connect();
+  }
+  async #connect() {
+    const base = await relayBase();
+    if (!base) { this.#fail('norelay'); return; }
+    try { this.key = await importKey(this.keyB64); } catch (e) { this.#fail('connect'); return; }
+    let ws;
+    try { ws = new WebSocket(base + '/room/' + this.roomId); } catch (e) { this.#fail('connect'); return; }
+    this.ws = ws;
+    ws.onopen = () => { this.lastSeen = Date.now(); this.timer = setInterval(() => this.#tick(), 250); };
+    ws.onmessage = (e) => this.#frame(e.data);
+    ws.onclose = () => { if (ws !== this.ws) return; if (this.opened) this.#lost(); else this.#fail('connect'); };
   }
   #fail(err) { const was = this.name; this.reset(); this.name = was; this.error = err; this.emit(); }
-  #wirePC(pc) {
-    pc.onconnectionstatechange = () => {
-      if (pc !== this.pc) return;
-      if (pc.connectionState === 'failed') { if (this.opened) this.#lost(); else this.#fail('connect'); }
-    };
-  }
-  #wireDC(dc) {
-    this.dc = dc;
-    dc.onopen = () => {
-      if (dc !== this.dc) return;
-      this.opened = true; this.state = 'lobby'; this.lastSeen = Date.now();
-      this.send({ t: 'hello', name: this.name });
-      this.timer = setInterval(() => this.#tick(), 250);
-      this.emit();
-    };
-    dc.onmessage = (e) => this.#receive(e.data);
-    dc.onclose = () => { if (dc === this.dc) this.#lost(); };
+  // Frames from the relay: "!{json}" = relay control, ">data" = opaque data from the other browser.
+  #frame(data) {
+    if (typeof data !== 'string') return;
+    this.lastSeen = Date.now();
+    if (data === 'pong') return;
+    if (data[0] === '!') {
+      let c; try { c = JSON.parse(data.slice(1)); } catch (e) { return; }
+      if (c && typeof c.n === 'number') {
+        if (c.n >= 2) this.send({ t: 'hello', name: this.name });
+        else if (this.opened) { this.#lost(); }
+      }
+      return;
+    }
+    if (data[0] !== '>') return;
+    const key = this.key, body = data.slice(1);
+    this.rx = this.rx.then(async () => { const m = await unseal(key, body); if (m && key === this.key) this.#receive(m); });
   }
   #lost() {
     if (!this.opened || this.state === 'closed' || this.state === 'idle') return;
@@ -167,25 +155,27 @@ class Room {
     if (this.game && !this.game.over) this.#finish({ winner: null, reason: 'disconnect' });
     this.state = this.game ? 'game' : 'closed';
     this.lost = true;
+    if (this.ws) { const w = this.ws; this.ws = null; try { w.close(); } catch (e) { /* closed */ } }
     this.emit();
   }
-  leave() { this.send({ t: 'bye' }); this.reset(); this.emit(); }
+  leave() { this.send({ t: 'bye' }); const w = this.ws; this.tx.then(() => { try { w.close(); } catch (e) { /* closed */ } }); this.ws = null; this.reset(); this.emit(); }
   dismiss() { this.reset(); this.emit(); }
 
   // ----- incoming messages (all untrusted) -----
-  #receive(raw) {
-    if (typeof raw !== 'string' || raw.length > MAX_MSG) return;
+  #receive(m) {
     const now = Date.now();
     this.burst = this.burst.filter((x) => now - x < 1000);
     if (this.burst.push(now) > 40) return;
-    let m; try { m = JSON.parse(raw); } catch (e) { return; }
-    if (!m || typeof m !== 'object' || typeof m.t !== 'string') return;
+    if (typeof m.t !== 'string' || typeof m.s !== 'string' || m.s.length > 16 || typeof m.q !== 'number') return;
+    // Authenticity comes from the key; ordering/replay protection from the per-session counter.
+    if (this.peerSid == null) { if (m.t !== 'hello') return; this.peerSid = m.s; this.peerSeq = m.q; }
+    else { if (m.s !== this.peerSid || !(m.q > this.peerSeq)) return; this.peerSeq = m.q; }
     this.lastSeen = now;
     const g = this.game;
     switch (m.t) {
       case 'hello':
         this.peerName = cleanName(m.name);
-        this.sys('mp.sys.joined', { name: this.peerName });
+        if (!this.opened) { this.opened = true; this.state = 'lobby'; this.sys('mp.sys.joined', { name: this.peerName }); }
         if (this.role === 'host') this.#sendCfg();
         break;
       case 'cfg':
@@ -352,7 +342,7 @@ class Room {
 
   #tick() {
     const now = Date.now();
-    if (now - this.lastPing > 4000) { this.lastPing = now; this.send({ t: 'ping' }); }
+    if (now - this.lastPing > PING_MS && this.ws && this.ws.readyState === 1) { this.lastPing = now; this.ws.send('ping'); }
     if (now - this.lastSeen > STALE_MS) { this.#lost(); return; }
     const g = this.game;
     if (g && !g.over && g.base && g.since != null) {

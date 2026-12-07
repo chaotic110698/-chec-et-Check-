@@ -6,14 +6,15 @@ const shots = process.env.SHOTS || '/tmp';
 let failed = 0;
 const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if (!ok) failed++; };
 
-// Multiplayer end to end: two real browser contexts connect over WebRTC (local network only), lobby, game, chat, overlay.
+// Multiplayer end to end: two real browser contexts meet through the relay (run locally with wrangler dev), lobby, game, chat, overlay.
 async function multiplayerTest() {
-  const browser = await chromium.launch({ args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  if (!process.env.MP_RELAY) { console.log('  --   multiplayer: skipped (start the relay with `npx wrangler dev --config relay/wrangler.toml --var ALLOWED_ORIGINS:<site origin>` and set MP_RELAY=ws://localhost:8787)'); return 0; }
+  const browser = await chromium.launch();
   let mpFail = 0;
   const mpCheck = (ok, msg) => { check(ok, 'multiplayer: ' + msg); if (!ok) mpFail++; };
   const mk = async (name, lang) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: lang });
-    await ctx.addInitScript((n) => { try { if (!localStorage.getItem('chessLearn.v1')) localStorage.setItem('chessLearn.v1', JSON.stringify({ mpName: n, mpLocal: true })); } catch (e) {} }, name);
+    await ctx.addInitScript(([n, relay]) => { try { if (!localStorage.getItem('chessLearn.v1')) localStorage.setItem('chessLearn.v1', JSON.stringify({ mpName: n, mpRelay: relay })); } catch (e) {} }, [name, process.env.MP_RELAY]);
     const p = await ctx.newPage(); p.on('pageerror', (e) => { console.log('PAGEERR', name, e.message); failed++; }); p.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE', name, m.text()); });
     return p;
   };
@@ -22,17 +23,13 @@ async function multiplayerTest() {
   await A.click('.mp-home .btn.big');
   await A.waitForSelector('input.mp-code', { timeout: 15000 });
   const link = await A.inputValue('input.mp-code');
-  mpCheck(/#j=z/.test(link) && link.length < 2500, 'host: invitation link generated (' + link.length + ' chars)');
+  mpCheck(/#r=[\w-]{22}\.[\w-]{43}$/.test(link), 'host: invitation link generated (room id + key, no IP)');
   await B.goto(link); await B.waitForSelector('.mp-home textarea');
-  mpCheck((await B.inputValue('.mp-home textarea')).includes('#j='), 'guest: link prefilled in the join box');
-  mpCheck(!(await B.url()).includes('#j='), 'guest: code removed from the address bar');
+  mpCheck((await B.inputValue('.mp-home textarea')).includes('#r='), 'guest: link prefilled in the join box');
+  mpCheck(!(await B.url()).includes('#r='), 'guest: code removed from the address bar');
   await B.click('.mp-two .setup-card:nth-child(2) .btn.primary');
-  await B.waitForSelector('textarea.mp-code[readonly]', { timeout: 15000 });
-  const answer = await B.inputValue('textarea.mp-code[readonly]');
-  await A.fill('textarea.mp-code:not([readonly])', answer);
-  await A.click('.setup-card .btn.primary');
   await A.waitForSelector('.mp-lobby', { timeout: 20000 }); await B.waitForSelector('.mp-lobby', { timeout: 20000 });
-  mpCheck(true, 'both in the lobby (WebRTC connected)');
+  mpCheck(true, 'both in the lobby (through the relay)');
   mpCheck((await B.textContent('.mp-players')).includes('Alice') && (await A.textContent('.mp-players')).includes('Bob'), 'pseudos exchanged');
   mpCheck(await A.locator('.mp-lobby .btn.big').isDisabled(), 'host cannot start before guest is ready');
   await A.click('[data-tc="3+2"]'); await A.click('[data-side="w"]');

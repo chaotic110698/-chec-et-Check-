@@ -1,7 +1,7 @@
 // Progress and preferences, kept in localStorage (no account). Export/import as JSON.
 const KEY = 'chessLearn.v1';
 const fresh = () => ({
-  v: 1, lang: null, theme: 'auto', sound: false, board: 'brown', pieces: 'cburnett', coords: true, hints: true, mpName: '', mpLocal: false,
+  v: 1, lang: null, theme: 'auto', sound: false, board: 'brown', pieces: 'cburnett', coords: true, hints: true, mpName: '',
   lessons: {}, exercises: {}, quizzes: {}, unlocked: {}, activity: {}, tags: {},
   puzzle: { rating: 800, solved: 0, failed: 0, seen: [] },
   rep: {},

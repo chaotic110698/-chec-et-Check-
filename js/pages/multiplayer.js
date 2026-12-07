@@ -6,13 +6,13 @@ import { h } from '../dom.js';
 import { Board, START_FEN } from '../board.js';
 import * as store from '../storage.js';
 import * as sound from '../sound.js';
-import { room, TCS, SIDES, tcInfo, cleanName, rtcSupported } from '../mp.js';
+import { room, TCS, SIDES, tcInfo, cleanName, cryptoSupported, relayConfigured } from '../mp.js';
 
 const { main } = await boot('multiplayer', { titleKey: 'nav.multiplayer', glossary: false });
 
 const errText = (e) => {
   const m = e && e.message;
-  return t(m === 'kind' ? 'mp.errKind' : m === 'expired' ? 'mp.errExpired' : m === 'connect' ? 'mp.errConnect' : 'mp.errCode');
+  return t(m === 'connect' ? 'mp.errConnect' : m === 'norelay' ? 'mp.errNoRelay' : 'mp.errCode');
 };
 const nameOf = (who) => (who === 'me' ? room.name : room.peerName) || t(who === 'me' ? (room.role === 'host' ? 'mp.hostName' : 'mp.guestName') : (room.role === 'host' ? 'mp.guestName' : 'mp.hostName'));
 const tcLabel = (tc) => {
@@ -65,84 +65,52 @@ const showErr = (txt) => { errBox.hidden = !txt; errBox.textContent = txt || '';
 
 // ---------- screens ----------
 function homeScreen() {
-  const hash = location.hash.match(/#j=([A-Za-z0-9_-]+)/);
+  const hash = location.hash.match(/#r=([A-Za-z0-9_.-]+)/);
   const pre = hash ? location.href : '';
   if (hash) history.replaceState(null, '', location.pathname + location.search);
   const name = h('input', { type: 'text', id: 'mpName', maxlength: 20, placeholder: t('mp.namePh'), value: store.get().mpName || '', autocomplete: 'nickname' });
-  const local = h('input', { type: 'checkbox', id: 'mpLocal', checked: store.get().mpLocal === true, onchange: (e) => store.set('mpLocal', e.target.checked) });
   const code = h('textarea', { rows: 3, class: 'mp-code', placeholder: t('mp.joinPh'), 'aria-label': t('mp.joinPh') });
   code.value = pre;
   const need = () => {
     const n = cleanName(name.value);
     if (!n) { showErr(t('mp.errName')); name.focus(); return null; }
-    if (!rtcSupported()) { showErr(t('mp.errNoRtc')); return null; }
+    if (!cryptoSupported()) { showErr(t('mp.errNoRtc')); return null; }
     store.set('mpName', n);
     showErr('');
     return n;
   };
-  const create = h('button', { type: 'button', class: 'btn primary big', onclick: () => { const n = need(); if (n) room.host(n, !local.checked); } }, t('mp.create'));
+  const create = h('button', { type: 'button', class: 'btn primary big', onclick: () => { const n = need(); if (n) room.host(n); } }, t('mp.create'));
   const join = h('button', { type: 'button', class: 'btn primary', onclick: async () => {
     const n = need(); if (!n) return;
-    try { await room.join(code.value, n, !local.checked); } catch (e) { showErr(errText(e)); }
+    try { await room.join(code.value, n); } catch (e) { showErr(errText(e)); }
   } }, t('mp.joinBtn'));
   const el = h('div', { class: 'mp-home' },
     h('h1', null, t('mp.title')), h('p', { class: 'lead' }, t('mp.lead')), h('p', { class: 'notice' }, t('mp.how')), errBox,
-    h('section', { class: 'setup-card' }, h('div', { class: 'field' }, h('label', { for: 'mpName' }, t('mp.name')), name),
-      h('label', { class: 'set-row', for: 'mpLocal' }, h('span', null, t('mp.local'), h('small', { class: 'sub' }, t('mp.localHelp'))), local)),
+    h('section', { class: 'setup-card' }, h('div', { class: 'field' }, h('label', { for: 'mpName' }, t('mp.name')), name)),
     h('div', { class: 'mp-two' },
       h('section', { class: 'setup-card' }, h('h2', null, t('mp.create')), h('p', null, t('mp.createHelp')), create),
       h('section', { class: 'setup-card' }, h('h2', null, t('mp.join')), h('p', null, t('mp.joinHelp')), code, h('div', { class: 'row' }, join))));
-  if (room.error) { showErr(t(room.error === 'connect' ? 'mp.errConnect' : 'mp.errCode')); room.error = ''; }
-  else showErr('');
+  if (room.error) { showErr(errText({ message: room.error })); room.error = ''; } else showErr('');
+  relayConfigured().then((ok) => { if (!ok) { showErr(t('mp.errNoRelay')); create.disabled = true; join.disabled = true; } });
   if (hash) name.focus();
   return { el };
 }
 
 function hostingScreen() {
-  const box = h('div');
-  const reply = h('textarea', { rows: 3, class: 'mp-code', placeholder: t('mp.replyPh'), 'aria-label': t('mp.replyPh') });
-  const connect = h('button', { type: 'button', class: 'btn primary', onclick: async () => {
-    showErr('');
-    try { await room.acceptAnswer(reply.value); } catch (e) { showErr(errText(e)); }
-  } }, t('mp.connect'));
-  const el = h('div', null, h('h1', null, t('mp.roomTitle')), errBox, box);
-  let built = false;
-  const update = () => {
-    if (room.state === 'connecting') { box.replaceChildren(h('p', { class: 'notice', role: 'status' }, t('mp.connecting'))); built = false; return; }
-    if (!room.invite) { box.replaceChildren(h('p', { class: 'notice', role: 'status' }, t('mp.invPreparing'))); return; }
-    if (built) return;
-    built = true;
-    const link = new URL('multiplayer.html', location.href).href + '#j=' + room.invite;
-    const share = navigator.share ? h('button', { type: 'button', class: 'btn small', onclick: () => navigator.share({ url: link }).catch(() => {}) }, t('mp.share')) : null;
-    box.replaceChildren(
-      h('section', { class: 'setup-card' }, h('h2', null, t('mp.invTitle')), h('p', null, t('mp.invHelp')),
-        roField(t('mp.linkLabel'), link, false), h('div', { class: 'row' }, copyBtn(() => link), share),
-        roField(t('mp.codeLabel'), room.invite, true), h('div', { class: 'row' }, copyBtn(() => room.invite))),
-      h('section', { class: 'setup-card' }, h('h2', null, t('mp.replyTitle')), h('p', null, t('mp.replyHelp')), reply, h('div', { class: 'row' }, connect)),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => room.dismiss() }, t('mp.cancel'))));
-  };
-  update();
-  return { el, update };
+  const share = navigator.share ? h('button', { type: 'button', class: 'btn small', onclick: () => navigator.share({ url: room.invite }).catch(() => {}) }, t('mp.share')) : null;
+  const el = h('div', null, h('h1', null, t('mp.roomTitle')), errBox,
+    h('section', { class: 'setup-card' }, h('h2', null, t('mp.invTitle')), h('p', null, t('mp.invHelp')),
+      roField(t('mp.linkLabel'), room.invite, false), h('div', { class: 'row' }, copyBtn(() => room.invite), share)),
+    h('p', { class: 'notice', role: 'status' }, t('mp.waitingGuest')),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => room.dismiss() }, t('mp.cancel'))));
+  return { el };
 }
 
 function joiningScreen() {
-  const box = h('div');
-  const el = h('div', null, h('h1', null, t('mp.roomTitle')), box);
-  let built = false;
-  const update = () => {
-    if (!room.answer) { box.replaceChildren(h('p', { class: 'notice', role: 'status' }, t('mp.invPreparing'))); return; }
-    if (built) return;
-    built = true;
-    box.replaceChildren(
-      room.invitedBy ? h('p', { class: 'lead' }, t('mp.invitedBy', { name: room.invitedBy })) : null,
-      h('section', { class: 'setup-card' }, h('h2', null, t('mp.ansTitle')),
-        h('p', null, room.invitedBy ? t('mp.ansHelp', { name: room.invitedBy }) : t('mp.ansHelpNoName')),
-        roField(t('mp.answerLabel'), room.answer, true), h('div', { class: 'row' }, copyBtn(() => room.answer))),
-      h('p', { class: 'notice', role: 'status' }, t('mp.waitingHost')),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => room.dismiss() }, t('mp.cancel'))));
-  };
-  update();
-  return { el, update };
+  const el = h('div', null, h('h1', null, t('mp.roomTitle')),
+    h('p', { class: 'notice', role: 'status' }, t('mp.waitingHost')),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn', onclick: () => room.dismiss() }, t('mp.cancel'))));
+  return { el };
 }
 
 function leaveBtn() {
@@ -270,7 +238,7 @@ function closedScreen() {
 let cur = null, curKey = null;
 function sync() {
   const s = room.state;
-  const key = s === 'game' ? 'game' + room.game.id : s === 'connecting' ? 'hosting' : s;
+  const key = s === 'game' ? 'game' + room.game.id : s;
   if (key !== curKey) {
     if (cur && cur.destroy) cur.destroy();
     const make = { idle: homeScreen, hosting: hostingScreen, joining: joiningScreen, lobby: lobbyScreen, closed: closedScreen }[key] || gameScreen;

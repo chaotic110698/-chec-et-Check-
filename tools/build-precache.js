@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tools']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tools', 'relay']);
 const SKIP_FILES = new Set(['package.json', 'README.md', 'CLAUDE.md', 'precache.json', '.gitignore']);
 
 export function buildPrecache(root) {
