@@ -1,7 +1,7 @@
 // Progress and preferences, kept in localStorage (no account). Export/import as JSON.
 const KEY = 'chessLearn.v1';
 const fresh = () => ({
-  v: 1, lang: null, theme: 'auto', sound: false, board: 'brown', pieces: 'cburnett', coords: true, hints: true,
+  v: 1, lang: null, theme: 'auto', sound: false, board: 'brown', pieces: 'cburnett', coords: true, hints: true, mpName: '', mpLocal: false,
   lessons: {}, exercises: {}, quizzes: {}, unlocked: {}, activity: {}, tags: {},
   puzzle: { rating: 800, solved: 0, failed: 0, seen: [] },
   rep: {},
@@ -15,6 +15,16 @@ try {
 } catch (e) { /* storage unavailable: memory only */ }
 
 export const get = () => state;
+// Settings can be changed in another document of the same site (a tab, or the page opened over a multiplayer room): re-read them.
+export function reload() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    state = Object.assign(fresh(), raw ? JSON.parse(raw) : {});
+    if (!state.puzzle) state.puzzle = fresh().puzzle;
+    if (!state.rep) state.rep = {};
+  } catch (e) { /* keep memory state */ }
+}
+window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) { reload(); window.dispatchEvent(new Event('store-reloaded')); } });
 export function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
 }

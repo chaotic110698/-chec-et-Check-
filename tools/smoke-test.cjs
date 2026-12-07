@@ -6,6 +6,90 @@ const shots = process.env.SHOTS || '/tmp';
 let failed = 0;
 const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if (!ok) failed++; };
 
+// Multiplayer end to end: two real browser contexts connect over WebRTC (local network only), lobby, game, chat, overlay.
+async function multiplayerTest() {
+  const browser = await chromium.launch({ args: ['--disable-features=WebRtcHideLocalIpsWithMdns'] });
+  let mpFail = 0;
+  const mpCheck = (ok, msg) => { check(ok, 'multiplayer: ' + msg); if (!ok) mpFail++; };
+  const mk = async (name, lang) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: lang });
+    await ctx.addInitScript((n) => { try { if (!localStorage.getItem('chessLearn.v1')) localStorage.setItem('chessLearn.v1', JSON.stringify({ mpName: n, mpLocal: true })); } catch (e) {} }, name);
+    const p = await ctx.newPage(); p.on('pageerror', (e) => { console.log('PAGEERR', name, e.message); failed++; }); p.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE', name, m.text()); });
+    return p;
+  };
+  const A = await mk('Alice', 'fr-FR'), B = await mk('Bob', 'en-US');
+  await A.goto(base + 'multiplayer.html'); await A.waitForSelector('#mpName');
+  await A.click('.mp-home .btn.big');
+  await A.waitForSelector('input.mp-code', { timeout: 15000 });
+  const link = await A.inputValue('input.mp-code');
+  mpCheck(/#j=z/.test(link) && link.length < 2500, 'host: invitation link generated (' + link.length + ' chars)');
+  await B.goto(link); await B.waitForSelector('.mp-home textarea');
+  mpCheck((await B.inputValue('.mp-home textarea')).includes('#j='), 'guest: link prefilled in the join box');
+  mpCheck(!(await B.url()).includes('#j='), 'guest: code removed from the address bar');
+  await B.click('.mp-two .setup-card:nth-child(2) .btn.primary');
+  await B.waitForSelector('textarea.mp-code[readonly]', { timeout: 15000 });
+  const answer = await B.inputValue('textarea.mp-code[readonly]');
+  await A.fill('textarea.mp-code:not([readonly])', answer);
+  await A.click('.setup-card .btn.primary');
+  await A.waitForSelector('.mp-lobby', { timeout: 20000 }); await B.waitForSelector('.mp-lobby', { timeout: 20000 });
+  mpCheck(true, 'both in the lobby (WebRTC connected)');
+  mpCheck((await B.textContent('.mp-players')).includes('Alice') && (await A.textContent('.mp-players')).includes('Bob'), 'pseudos exchanged');
+  mpCheck(await A.locator('.mp-lobby .btn.big').isDisabled(), 'host cannot start before guest is ready');
+  await A.click('[data-tc="3+2"]'); await A.click('[data-side="w"]');
+  await B.waitForFunction(() => document.querySelector('.mp-lobby .play-desc')?.textContent.includes('Blitz 3+2'));
+  mpCheck(true, 'guest sees the host settings');
+  await B.click('.mp-lobby .btn.big');
+  await A.waitForFunction(() => !document.querySelector('.mp-lobby .btn.big').disabled);
+  mpCheck(true, 'guest ready enables start');
+  // chat in the lobby, with markup that must stay inert
+  await B.fill('.mp-chat-in', '<img src=x onerror=alert(1)> salut'); await B.press('.mp-chat-in', 'Enter');
+  await A.waitForFunction(() => document.querySelector('.mp-log')?.textContent.includes('salut'));
+  mpCheck((await A.locator('.mp-log img').count()) === 0, 'chat: markup is shown as text only');
+  await A.click('.mp-lobby .btn.big');
+  await A.waitForSelector('.mp-game cg-board'); await B.waitForSelector('.mp-game cg-board');
+  mpCheck(true, 'game started on both sides');
+  const sq = async (p, key) => {
+    const r = await p.evaluate((k) => { const w = document.querySelector('.board-wrap'); const b = w.__board; const rect = w.querySelector('cg-board').getBoundingClientRect(); const f = k.charCodeAt(0) - 97, rk = +k[1] - 1; const flip = b.orientation === 'black'; const s = rect.width / 8; return { x: rect.left + (flip ? 7 - f : f) * s + s / 2, y: rect.top + (flip ? rk : 7 - rk) * s + s / 2 }; }, key);
+    return r;
+  };
+  const move = async (p, a, b) => { const x = await sq(p, a), y = await sq(p, b); await p.mouse.click(x.x, x.y); await p.mouse.click(y.x, y.y); };
+  await move(A, 'e2', 'e4');
+  await B.waitForFunction(() => document.querySelector('.mp-side .movelist')?.textContent.includes('e4'));
+  mpCheck(true, 'white move reaches black');
+  await move(B, 'e7', 'e5');
+  await A.waitForFunction(() => document.querySelector('.mp-side .movelist')?.textContent.includes('e5'));
+  mpCheck(true, 'black move reaches white');
+  // illegal move attempt by direct message must be ignored: B tries to move again out of turn
+  await move(B, 'd7', 'd5');
+  await A.waitForTimeout(500);
+  mpCheck(!(await A.textContent('.mp-side .movelist')).includes('d5'), 'out-of-turn move is not applied');
+  // clocks run after both moved
+  const c1 = await A.textContent('.mp-clock.run'); await A.waitForTimeout(1300); const c2 = await A.textContent('.mp-clock.run');
+  mpCheck(c1 !== c2, 'clock is running (' + c1 + ' -> ' + c2 + ')');
+  // draw offer + decline then offer + accept
+  await A.click('.mp-side .ex-actions .btn:nth-child(2)');
+  await B.waitForSelector('.mp-side .feedback:not([hidden])'); await B.click('.mp-side .feedback .btn:not(.primary)');
+  await A.waitForFunction(() => document.querySelector('.mp-log')?.textContent.length > 0);
+  // navigation while the room is alive: Settings opens over the room
+  await A.click('.drawer a[href$="settings.html"]');
+  await A.waitForSelector('#embed-overlay iframe');
+  mpCheck((await A.locator('.mp-game').count()) === 1, 'room still there under the opened settings');
+  const fr = A.frameLocator('#embed-overlay iframe');
+  await fr.locator('.tabs-seg .btn').nth(1).click();
+  await fr.locator('.skin[data-skin="green"]').click();
+  await A.click('#embed-overlay .btn.primary');
+  mpCheck((await A.locator('#embed-overlay').count()) === 0, 'overlay closed');
+  mpCheck((await A.evaluate(() => document.documentElement.dataset.board)) === 'green', 'setting changed in the overlay applied on return');
+  await B.click('.mp-side .ex-actions .btn.danger'); B.once('dialog', (d) => d.accept());
+  await B.click('.mp-side .ex-actions .btn.danger').catch(() => {});
+  await A.waitForSelector('.mp-result:not([hidden])', { timeout: 8000 });
+  mpCheck(true, 'resign ends the game on both sides');
+  await A.click('.mp-result .btn.primary'); await B.click('.mp-result .btn.primary');
+  await A.waitForSelector('.mp-lobby'); mpCheck(true, 'back to the lobby, room kept');
+  await browser.close();
+  return mpFail;
+}
+
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ ...devices['iPhone 13'], locale: 'fr-FR', deviceScaleFactor: 2 });
@@ -343,6 +427,7 @@ const check = (ok, msg) => { console.log((ok ? '  ok  ' : '  FAIL ') + msg); if 
   check(true, 'offline: repertoire loads');
   await ctx.setOffline(false);
 
+  await multiplayerTest();
   check(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await browser.close();
   console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');

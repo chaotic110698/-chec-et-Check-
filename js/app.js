@@ -5,6 +5,25 @@ import { url, getJSON } from './paths.js';
 import { h } from './dom.js';
 import { initGlossaryPopover, loadLexicon } from './glossary.js';
 
+// Pages opened over a live multiplayer room run inside an iframe with this name (no header/menu of their own).
+export const isEmbed = window.name === 'mp-embed';
+window.addEventListener('store-reloaded', () => applyTheme());
+
+function closeEmbed() {
+  const ov = document.getElementById('embed-overlay');
+  if (ov) { ov.remove(); window.dispatchEvent(new Event('embed-closed')); }
+}
+function openEmbed(href) {
+  let ov = document.getElementById('embed-overlay');
+  if (!ov) {
+    ov = h('div', { id: 'embed-overlay', class: 'embed-overlay' },
+      h('div', { class: 'embed-bar' }, h('button', { type: 'button', class: 'btn primary', onclick: closeEmbed }, '← ' + t('mp.backToRoom')), h('span', { class: 'sub' }, t('mp.embedNote'))),
+      h('iframe', { name: 'mp-embed', class: 'embed-frame', title: t('mp.embedTitle') }));
+    document.body.append(ov);
+  }
+  ov.querySelector('iframe').src = href;
+}
+
 export async function boot(page, { titleKey, glossary = true } = {}) {
   await initI18n();
   applyTheme();
@@ -29,9 +48,10 @@ const isDark = () => document.documentElement.dataset.theme === 'dark'
   || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 
 function buildShell(page, main) {
+  if (isEmbed) { document.body.classList.add('embed'); return; }
   const groups = [
     ['nav.groupLearn', [['index', 'index.html', 'nav.home', '♞'], ['games', 'games.html', 'nav.games', '♕'], ['lexicon', 'lexicon.html', 'nav.lexicon', 'Aa']]],
-    ['nav.groupTrain', [['puzzles', 'puzzles.html', 'nav.puzzles', '♟'], ['play', 'play.html', 'nav.play', '⚔'], ['repertoire', 'repertoire.html', 'nav.repertoire', '♗']]],
+    ['nav.groupTrain', [['puzzles', 'puzzles.html', 'nav.puzzles', '♟'], ['play', 'play.html', 'nav.play', '⚔'], ['multiplayer', 'multiplayer.html', 'nav.multiplayer', '⚑'], ['repertoire', 'repertoire.html', 'nav.repertoire', '♗']]],
     ['nav.groupMe', [['progress', 'progress.html', 'nav.progress', '★'], ['settings', 'settings.html', 'nav.settings', '⚙'], ['credits', 'credits.html', 'nav.credits', 'ⓘ']]],
   ];
   const link = ([key, href, label, icon]) => h('a', { href: url(href), 'aria-current': key === page ? 'page' : null },
@@ -53,13 +73,23 @@ function buildShell(page, main) {
   const soundBtn = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('nav.sound'), 'aria-pressed': String(store.get().sound), title: t('nav.sound'),
     onclick: () => { const on = !store.get().sound; store.set('sound', on); soundBtn.setAttribute('aria-pressed', String(on)); soundBtn.textContent = on ? '🔊' : '🔈'; } }, store.get().sound ? '🔊' : '🔈');
   const other = lang === 'fr' ? 'en' : 'fr';
-  const langBtn = h('button', { type: 'button', class: 'icon-btn lang', 'aria-label': t('nav.language'), title: t('nav.language'), onclick: () => setLang(other) }, other.toUpperCase());
+  const langBtn = h('button', { type: 'button', class: 'icon-btn lang', 'aria-label': t('nav.language'), title: t('nav.language'), onclick: () => { if (window.__keepRoom && !confirm(t('mp.leaveConfirm'))) return; setLang(other); } }, other.toUpperCase());
   const header = h('header', { class: 'site-header' },
     menuBtn,
     h('a', { class: 'brand', href: url('index.html') }, h('span', { 'aria-hidden': 'true' }, '♞ '), t('app.name')),
     h('div', { class: 'tools' }, soundBtn, themeBtn, langBtn));
   const footer = h('footer', { class: 'site-footer' },
     h('a', { href: url('credits.html') }, t('nav.credits')), ' · GPL-3.0');
+  // While a multiplayer room is alive, leaving the page would drop the connection: open other pages over it instead.
+  for (const el of [drawer, header, footer]) {
+    el.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a || !window.__keepRoom || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      setOpen(false);
+      if (new URL(a.href).pathname.endsWith('/multiplayer.html')) closeEmbed(); else openEmbed(a.href);
+    });
+  }
   document.body.prepend(h('a', { class: 'skip', href: '#main' }, t('nav.skip')), header, scrim, drawer);
   main.after(footer);
 }
