@@ -21,8 +21,8 @@ const promptEl = h('div', { class: 'ex-prompt' });
 const feedback = h('div', { class: 'feedback', role: 'status', 'aria-live': 'polite' });
 const actions = h('div', { class: 'ex-actions' });
 main.append(h('h1', null, t('puzzles.title')), h('p', { class: 'lead' }, t('puzzles.lead')),
-  stats, h('div', { class: 'field' }, h('label', { for: 'theme' }, t('puzzles.theme')), select),
-  promptEl, boardHost, feedback, actions);
+  h('div', { class: 'split' }, stats, h('div', { class: 'field' }, h('label', { for: 'theme' }, t('puzzles.theme')), select),
+    promptEl, boardHost, feedback, actions));
 
 const say = (msg, kind) => { feedback.className = 'feedback ' + (kind || ''); feedback.textContent = msg || ''; };
 function drawStats() {

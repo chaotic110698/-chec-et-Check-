@@ -11,7 +11,7 @@ const { main } = await boot('play', { titleKey: 'nav.play', glossary: false });
 let engine = null, board = null, userColor = 'w', gen = 0, over = false, thinking = false;
 let levelIdx = store.get().playLevel || 4, colorPick = 'w';
 
-const root = h('div');
+const root = h('div', { class: 'play-root' });
 main.append(h('h1', null, t('play.title')), root);
 
 const san2uci = (m) => m.from + m.to + (m.promotion || '');
@@ -55,6 +55,7 @@ function setup() {
     err.hidden = true;
     start(colorPick === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : colorPick);
   } }, t('play.start'));
+  root.className = 'play-root play-setup';
   root.replaceChildren(
     h('p', { class: 'lead' }, t('play.lead')),
     h('section', { class: 'setup-card' }, h('h2', null, '1 · ' + t('play.sectionSide')), sideGrid, sideDesc),
@@ -82,7 +83,8 @@ function start(color) {
   const flipBtn = h('button', { type: 'button', class: 'btn', onclick: () => board.flip() }, t('play.flip'));
   const copyBtn = h('button', { type: 'button', class: 'btn', onclick: copyPgn }, t('play.copy'));
   const newBtn = h('button', { type: 'button', class: 'btn', onclick: setup }, t('play.newGame'));
-  root.replaceChildren(statusEl, host, h('div', { class: 'ex-actions' }, undoBtn, resignBtn, flipBtn, copyBtn, newBtn, analyzeBtn), h('h2', null, t('play.moves')), listEl);
+  root.className = 'play-root';
+  root.replaceChildren(h('div', { class: 'split' }, statusEl, host, h('div', { class: 'ex-actions' }, undoBtn, resignBtn, flipBtn, copyBtn, newBtn, analyzeBtn), h('h2', null, t('play.moves')), listEl));
   board = new Board(host, {
     fen: START_FEN, mode: 'play', orientation: sideName(color),
     onMove: () => { if (thinking || over) return false; afterMove(); return true; },

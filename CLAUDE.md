@@ -25,7 +25,7 @@ js/engine.js       Stockfish en Web Worker (UCI), 10 niveaux ; file d'attente de
 js/glossary.js     soulignement automatique des termes du lexique + infobulle
 js/dom.js sound.js paths.js theme-init.js
 js/pages/*.js      une page = un fichier
-css/style.css      thème clair/sombre via variables CSS
+css/style.css      thème clair (indigo) / sombre (or sur ardoise) via variables CSS ; ≥1000 px : menu latéral permanent + mises en page 2 colonnes (.split = plateau à gauche, reste à droite)
 data/levels.json   les 6 niveaux (titre, Elo, liste ordonnée des leçons, statut ready|soon)
 data/levelN/<id>.json   leçons ; data/levelN/quiz.json = quiz de fin de niveau
 data/puzzles/<theme>.json  puzzles Lichess (CC0) : {theme, puzzles:[[id,fen,"uci uci",rating]]} + index.json

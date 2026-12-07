@@ -46,7 +46,7 @@ function detail(g) {
   const ctrl = h('div', { class: 'game-ctrl' },
     btn('⏮', 'first', () => go(0)), btn('◀', 'prev', () => go(ply - 1)), playBtn, btn('▶|', 'next', () => go(ply + 1)), btn('⏭', 'last', () => go(total)));
   const moments = h('div', { class: 'moments' });
-  main.append(host, h('div', { class: 'evrow' }, evBar, evTxt), ctrl, label, noteBox, h('h2', null, t('games.keyMoments')), moments, h('h2', null, t('games.moves')), list);
+  main.append(h('div', { class: 'split' }, host, h('div', { class: 'evrow' }, evBar, evTxt), ctrl, label, noteBox, h('h2', null, t('games.keyMoments')), moments, h('h2', null, t('games.moves')), list));
 
   const moveBtns = g.moves.map((m, i) => h('button', { type: 'button', 'data-ply': i + 1, class: notes.has(i + 1) ? 'has-note' : '', onclick: () => go(i + 1) },
     (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + m + (notes.has(i + 1) ? ' ★' : '')));
